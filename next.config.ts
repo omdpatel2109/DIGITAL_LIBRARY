@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-    
+
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/login",
+        permanent: false,
+      },
+    ];
   },
 };
 
