@@ -1,8 +1,4 @@
-import Link from "next/link";
-import { BookOpen } from "lucide-react";
 import LoginForm from "@/features/auth/components/LoginForm";
-import SideBar from "@/components/SideBar";
-import Header from "@/components/Header";
 
 export default function LoginPage() {
     return (

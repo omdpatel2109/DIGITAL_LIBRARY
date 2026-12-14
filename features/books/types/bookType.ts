@@ -1,0 +1,76 @@
+//Represents one book returned by the search API
+export interface BookSearchItem {
+    key: string;
+    title: string;
+    author_name?: string[];
+    author_key?: string[];
+    first_publish_year?: number;
+    cover_i?: number;
+    edition_count?: number;
+    isbn?: string[];
+    language?: string[];
+    subject?: string[];
+}
+
+//Represents the complete search response
+export interface BookSearchResponse {
+    numFound: number;
+    numFoundExact?: boolean;
+    start: number;
+    docs: BookSearchItem[];
+}
+
+export interface BookAuthor {
+    author: {
+        key: string;
+    };
+}
+
+//BookDetails
+export interface BookDetails {
+    key: string;
+    title: string;
+    description?: string | {
+        type?: {
+            key?: string;
+        };
+        value: string;
+    };
+    covers?: number[];
+    authors?: BookAuthor[];
+    subjects?: string[];
+    subject_places?: string[];
+    subject_people?: string[];
+}
+
+//BookEdition
+export interface BookEdition {
+    key: string;
+    title: string;
+    isbn_10?: string[];
+    isbn_13?: string[];
+    publishers?: string[];
+    publish_date?: string;
+    number_of_pages?: number;
+    covers?: number[];
+}
+
+export interface BookEditionsResponse {
+    size: number;
+    entries: BookEdition[];
+}
+
+export interface SubjectBook {
+    key: string;
+    title: string;
+    edition_count?: number;
+    cover_id?: number;
+}
+
+export interface SubjectBooksResponse {
+    key: string;
+    name: string;
+    subject_type?: string;
+    work_count: number;
+    works: SubjectBook[];
+}
