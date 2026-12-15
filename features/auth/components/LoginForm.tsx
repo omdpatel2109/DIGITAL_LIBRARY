@@ -55,6 +55,7 @@ export default function LoginForm() {
             <div className="relative min-h-[300px] w-full overflow-hidden md:min-h-screen">
                 <Image src={images} alt="Login Hero Image"
                     fill priority
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover object-center"
                     placeholder="blur"/>
             </div>

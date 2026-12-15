@@ -14,7 +14,7 @@
   /* primary */
   --color-primary: var(--color-olive-700);
   --color-primary-hover: var(--color-olive-800);
-  --color-primary-dark: #1d4ed8;
+  /* --color-primary-dark: #1d4ed8; */
 }
 
 @media (prefers-color-scheme: dark) {

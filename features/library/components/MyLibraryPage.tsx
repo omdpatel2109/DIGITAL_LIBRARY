@@ -100,7 +100,7 @@ export default function MyLibrary() {
                             <Link href={`/books/${book.id}`}
                                 className="relative block aspect-[2/3] bg-olive-100">
                                 <Image src={getBookCoverUrl(book.coverId, "M")}
-                                    alt={`${book.title} book cover`} fill
+                                    alt={`${book.title} book cover`} fill unoptimized
                                     sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px" className="object-cover"/>
                             </Link>
 

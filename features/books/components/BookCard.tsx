@@ -18,8 +18,9 @@ export default function BookCard({ id, title, authors = [], coverId, year }: Boo
         {/* Book details link */}
         <Link href={`/books/${id}`} className="flex flex-1 flex-col">
             <div className="relative aspect-[2/3] overflow-hidden bg-olive-100">
-                <Image src={getBookCoverUrl(coverId, "M")} alt={`${title} book cover`}
-                    fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px"
+                <Image src={getBookCoverUrl(coverId, "M")} 
+                    alt={`${title} book cover`} fill unoptimized 
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px"
                     className="object-cover transition duration-300 group-hover:scale-105"/>
             </div>
 
