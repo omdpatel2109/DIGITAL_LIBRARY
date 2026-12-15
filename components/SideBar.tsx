@@ -23,9 +23,9 @@ export default function SideBar() {
                 isExpanded ? "justify-between px-5" : "flex-row justify-center gap-2 py-3"}`}>
                 <Link href="/home" className="flex items-center gap-2.5"
                     title="BookNest Home">
-                    <BookOpen className="h-7 w-7 shrink-0 text-olive-700" />
+                    <BookOpen className="h-7 w-7 shrink-0 text-primary" />
                     {isExpanded && (
-                        <span className="text-2xl font-bold text-olive-700">
+                        <span className="text-2xl font-bold text-primary">
                             <span className="text-olive-500">Book</span>Nest
                         </span>
                     )}
@@ -56,7 +56,7 @@ export default function SideBar() {
 
                             {/* Section Heading */}
                             {isExpanded && (
-                                <p className="px-3 pb-1 text-sm font-semibold  text-olive-700">
+                                <p className="px-3 pb-1 text-sm font-semibold  text-primary">
                                     {section}
                                 </p>
                             )}
@@ -75,17 +75,17 @@ export default function SideBar() {
                                         aria-current={isActive ? "page" : undefined}
                                         className={`group relative flex items-center rounded-xl py-3 text-sm font-medium transition-all duration-200 ${ isExpanded
                                         ? "gap-3 px-3" : "justify-center px-0"} 
-                                        ${isActive ? "bg-olive-500/30 text-olive-700"
-                                            : "text-olive-700/80 hover:bg-olive-300 hover:text-olive-700"
+                                        ${isActive ? "bg-olive-500/30 text-primary"
+                                            : "text-primary/80 hover:bg-olive-300 hover:text-primary"
                                         }`}>
                                         {/* Active Indicator */}
                                         {isActive && (
-                                            <span className="absolute left-0 h-6 w-1 rounded-r-full bg-olive-700" />
+                                            <span className="absolute left-0 h-6 w-1 rounded-r-full bg-primary" />
                                         )}
 
                                         <Icon size={20}
                                             className={`shrink-0 ${ isActive
-                                            ? "text-olive-700" : "text-olive-500 group-hover:text-olive-700"
+                                            ? "text-primary" : "text-olive-500 group-hover:text-primary"
                                             }`}
                                         />
 

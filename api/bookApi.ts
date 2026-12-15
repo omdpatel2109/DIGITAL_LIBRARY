@@ -1,20 +1,38 @@
 import api from "@/lib/api";
 import type { BookSearchResponse, BookDetails, BookEditionsResponse, SubjectBooksResponse} from "@/features/books/types/bookType";
+import axios from "axios";
 
 // Search books
-export async function searchBooks( query: string, page: number = 1, limit: number = 20): Promise<BookSearchResponse> {
-    const response = await api.get<BookSearchResponse>(
-        "/search.json", {
-            params: {
-                q: query,
-                page,
-                limit,
-            },
-        }
-    );
+export async function searchBooks(
+    query: string,
+    page: number = 1,
+    limit: number = 20
+): Promise<BookSearchResponse> {
+    try {
+        const response = await api.get<BookSearchResponse>(
+            "/search.json",
+            {
+                params: {
+                    q: query.trim(),
+                    page,
+                    limit,
+                },
+            }
+        );
 
-    return response.data;
+        return response.data;
+    }catch(error){
+        if(axios.isAxiosError(error)){
+            console.log("Status:", error.response?.status);
+            console.log("Error response:", error.response?.data);
+            console.log("Request URL:", error.config?.url);
+            console.log("Request params:", error.config?.params);
+        }
+
+        throw error;
+    }
 }
+
 
 // Get book details
 export async function getBookDetails( workId: string ): Promise<BookDetails> {

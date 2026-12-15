@@ -10,7 +10,7 @@ export default function Loader({
             role="status"
             aria-live="polite"
         >
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-olive-200 border-t-olive-700" />
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-olive-200 border-t-primary" />
 
             <p className="text-sm text-olive-500">
                 {message}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
+import AddToLibraryButton from "@/features/library/components/AddToLibraryButton";
 
 interface BookCardProps {
     id: string;
@@ -10,21 +11,20 @@ interface BookCardProps {
     year?: number;
 }
 
-export default function BookCard({id, title, authors = [], coverId, year}: BookCardProps) {
+export default function BookCard({ id, title, authors = [], coverId, year }: BookCardProps) {
     return (
-        <Link href={`/books/${id}`}
-            className="group block overflow-hidden rounded-xl border border-olive-200 bg-white transition hover:-translate-y-1 hover:shadow-md">
+        <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-olive-200 bg-white transition hover:-translate-y-1 hover:shadow-md">
+
+        {/* Book details link */}
+        <Link href={`/books/${id}`} className="flex flex-1 flex-col">
             <div className="relative aspect-[2/3] overflow-hidden bg-olive-100">
-                <Image src={getBookCoverUrl(coverId, "M")}
-                    alt={`${title} book cover`}
-                    fill
-                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px"
-                    className="object-cover transition duration-300 group-hover:scale-105"
-                />
+                <Image src={getBookCoverUrl(coverId, "M")} alt={`${title} book cover`}
+                    fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px"
+                    className="object-cover transition duration-300 group-hover:scale-105"/>
             </div>
 
-            <div className="p-3">
-                <h3 className="line-clamp-2 font-semibold text-olive-800">
+            <div className="flex-1 pt-3 px-3 pb-2 ">
+                <h3 className="line-clamp-2 font-semibold text-primary">
                     {title}
                 </h3>
 
@@ -39,5 +39,12 @@ export default function BookCard({id, title, authors = [], coverId, year}: BookC
                 )}
             </div>
         </Link>
+
+        {/* Add to Library button */}
+        <div className="flex items-center justify-end px-3 py-2">
+            <AddToLibraryButton id={id} title={title} authors={authors}
+                coverId={coverId} firstPublishYear={year}/>
+        </div>
+    </div>
     );
 }

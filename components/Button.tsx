@@ -11,8 +11,8 @@ export default function Button({
     ...props
 }: ButtonProps) {
     const variants = {
-        primary: "bg-olive-700 text-white hover:bg-olive-800",
-        secondary: "border border-olive-500 text-olive-700 hover:bg-olive-200",
+        primary: "bg-primary text-white hover:bg-primary-hover",
+        secondary: "border border-olive-500 text-primary hover:bg-olive-200",
         danger: "bg-red-600 text-white hover:bg-red-700",
     };
 

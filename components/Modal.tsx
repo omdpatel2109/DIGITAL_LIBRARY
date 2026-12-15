@@ -24,13 +24,13 @@ export default function Modal({isOpen, onClose, title, children}: ModalProps) {
                 className="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">
                 <div className="mb-5 flex items-center justify-between">
                     <h2 id="modal-title"
-                        className="text-xl font-semibold text-olive-700">
+                        className="text-xl font-semibold text-primary">
                         {title}
                     </h2>
 
                     <button type="button" onClick={onClose}
                         aria-label="Close modal"
-                        className="rounded-md p-1 text-olive-500 hover:bg-olive-200 hover:text-olive-700">
+                        className="rounded-md p-1 text-olive-500 hover:bg-olive-200 hover:text-primary">
                         <X size={20} />
                     </button>
                 </div>

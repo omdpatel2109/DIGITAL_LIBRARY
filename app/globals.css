@@ -12,7 +12,8 @@
   --font-mono: var(--font-geist-mono);
 
   /* primary */
-  --color-primary: #3b82f6;
+  --color-primary: var(--color-olive-700);
+  --color-primary-hover: var(--color-olive-800);
   --color-primary-dark: #1d4ed8;
 }
 

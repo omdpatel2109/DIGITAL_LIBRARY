@@ -29,6 +29,8 @@ export default function LoginForm() {
                 const loginResponse = await loginUser(values);
                 localStorage.setItem("access_token", loginResponse.accessToken);
 
+                document.cookie = `access_token=${loginResponse.accessToken}; path=/; max-age=604800; SameSite=Lax`;
+                
                 const user = await getAuthenticatedUser();
                 localStorage.setItem("auth_user", JSON.stringify(user));
 
@@ -60,18 +62,18 @@ export default function LoginForm() {
             {/* Login Form Section */}
             <div className="mx-auto w-full max-w-md">
                 <div className="mb-8 flex items-center justify-center gap-2">
-                    <BookOpen className="h-8 w-8 text-olive-700" />
-                    <span className="text-5xl font-semibold text-olive-700">
+                    <BookOpen className="h-8 w-8 text-primary" />
+                    <span className="text-5xl font-semibold text-primary">
                         <span className="text-olive-600">Book</span>Nest
                     </span>
                 </div>
 
                 <div className="mb-8">
-                    <h1 className="mb-2 flex justify-center text-3xl font-semibold text-olive-700">
+                    <h1 className="mb-2 flex justify-center text-3xl font-semibold text-primary">
                         Log in
                     </h1>
 
-                    <h2 className="mb-2 flex justify-center text-sm text-olive-700">
+                    <h2 className="mb-2 flex justify-center text-sm text-primary">
                         Log in to explore our digital collection and manage your borrowed titles.
                     </h2>
                 </div>
@@ -80,7 +82,7 @@ export default function LoginForm() {
                     {/* Username */}
                     <div>
                         <label htmlFor="username"
-                            className="mb-1.5 block text-sm font-medium text-olive-700">
+                            className="mb-1.5 block text-sm font-medium text-primary">
                             Username
                         </label>
 
@@ -89,7 +91,7 @@ export default function LoginForm() {
                             value={formik.values.username}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            className="w-full rounded-md border border-olive-300 bg-white px-3 py-3 text-sm outline-none placeholder:text-olive-500 focus:border-olive-700 focus:ring-2 focus:ring-olive-700/10"/>
+                            className="w-full rounded-md border border-olive-300 bg-white px-3 py-3 text-sm outline-none placeholder:text-olive-500 focus:border-primary focus:ring-2 focus:ring-primary/10"/>
 
                         {formik.touched.username && formik.errors.username && (
                             <p className="mt-1 text-xs text-red-500">
@@ -101,7 +103,7 @@ export default function LoginForm() {
                     {/* Password */}
                     <div>
                         <label htmlFor="password"
-                            className="mb-1.5 block text-sm font-medium text-olive-700">
+                            className="mb-1.5 block text-sm font-medium text-primary">
                             Password
                         </label>
 
@@ -112,12 +114,12 @@ export default function LoginForm() {
                                 value={formik.values.password}
                                 onChange={formik.handleChange}
                                 onBlur={formik.handleBlur}
-                                className="w-full rounded-md border border-olive-300 bg-white px-3 py-3 pr-11 text-sm outline-none placeholder:text-olive-500 focus:border-olive-700 focus:ring-2 focus:ring-olive-700/10"/>
+                                className="w-full rounded-md border border-olive-300 bg-white px-3 py-3 pr-11 text-sm outline-none placeholder:text-olive-500 focus:border-primary focus:ring-2 focus:ring-primary/10"/>
 
                             <button type="button" onClick={() =>
                                     setShowPassword((previous) => !previous)
                                 }
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-olive-500 hover:text-olive-700">
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-olive-500 hover:text-primary">
                                 {showPassword ? ( <EyeOff size={18} />) : ( <Eye size={18} />)}
                             </button>
                         </div>
@@ -136,7 +138,7 @@ export default function LoginForm() {
 
                     {/* Submit Button */}
                     <button type="submit" disabled={formik.isSubmitting}
-                        className="mt-7 flex w-full items-center justify-center rounded-md bg-olive-700 px-4 py-3 text-md font-bold text-white hover:bg-olive-800 disabled:cursor-not-allowed disabled:opacity-60">
+                        className="mt-7 flex w-full items-center justify-center rounded-md bg-primary px-4 py-3 text-md font-bold text-white hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
                         {formik.isSubmitting ? "Logging in..." : "Log In"}
                     </button>
                 </form>

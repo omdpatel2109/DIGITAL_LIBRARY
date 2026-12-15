@@ -1,7 +1,12 @@
-export default function MyLibrary() {
+//first page after login
+import Home from "@/features/home/components/Home";
+import MyLibrary from "@/features/library/components/MyLibraryPage";
+
+export default function HomePage() {
+
     return (
-        <div className="flex h-screen w-full overflow-hidden bg-gray-100 dark:bg-slate-950">
-            hii
+        <div className="space-y-10">
+            <MyLibrary />
         </div>
     );
 }
