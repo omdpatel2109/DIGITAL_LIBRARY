@@ -10,6 +10,8 @@ export interface BookSearchItem {
     isbn?: string[];
     language?: string[];
     subject?: string[];
+    ratings_average?: number;
+    ratings_count?: number;
 }
 
 //Represents the complete search response

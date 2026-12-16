@@ -2,6 +2,9 @@
 "use client";
 import { useBooksBySubject } from "@/features/books/hooks/useBooksBySubject";
 import BookSection from "./BookSection";
+import ContinueReading from "./ContinueReading";
+import RecentlyViewed from "./RecentlyViewed";
+import FeaturedBooks from "./FeaturedBooks";
 
 export default function Home() {
     const fiction = useBooksBySubject("fiction", 10);
@@ -22,6 +25,15 @@ export default function Home() {
                 </p>
 
             </section>
+
+            {/* Featured & Popular Books */}
+            <FeaturedBooks />
+
+            {/* Continue Reading */}
+            <ContinueReading />
+
+            {/* Recently Viewed */}
+            <RecentlyViewed />
 
             {/* Fiction Section */}
             <BookSection

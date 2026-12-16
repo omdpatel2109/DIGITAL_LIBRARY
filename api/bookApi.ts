@@ -56,3 +56,19 @@ export async function getBooksBySubject( subject: string, limit: number = 20): P
     );
     return response.data;
 }
+
+// Get popular and highly rated books
+export async function getPopularBooks(
+    limit: number = 10
+): Promise<BookSearchResponse> {
+    const response = await api.get<BookSearchResponse>("/search.json", {
+        params: {
+            q: "ratings_count:[100 TO *]",
+            sort: "rating desc",
+            limit,
+            fields: "key,title,author_name,first_publish_year,cover_i,ratings_average,ratings_count",
+        },
+    });
+
+    return response.data;
+}

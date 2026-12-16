@@ -53,7 +53,7 @@ export default function BookFavoriteButton({
             onClick={handleFavorite}
             aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
             aria-pressed={isFavorite}
-            className={`flex items-center justify-center gap-2 rounded-lg border px-4 py-2 font-medium transition ${
+            className={`flex items-center justify-center gap-2 rounded-lg border px-4 py-2 font-medium transition cursor-pointer ${
                 isFavorite
                     ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
                     : "border-olive-200 bg-white text-olive-700 hover:bg-olive-100"

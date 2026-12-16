@@ -9,6 +9,8 @@ export interface LibraryBook {
     authors: string[];
     coverId?: number;
     firstPublishYear?: number;
+    rating?: number;
+    ratingsCount?: number;
     status: ReadingStatus;
     isFavorite: boolean;
     collectionIds: string[];

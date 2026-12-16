@@ -105,11 +105,15 @@ export default function Explore() {
                                         book.key.split("/").pop() ?? "";
 
                                     return (
-                                        <BookCard key={book.key}
-                                            id={workId} title={book.title}
+                                        <BookCard
+                                            key={book.key}
+                                            id={workId}
+                                            title={book.title}
                                             authors={book.author_name}
                                             coverId={book.cover_i}
                                             year={book.first_publish_year}
+                                            rating={book.ratings_average}
+                                            ratingsCount={book.ratings_count}
                                         />
                                     );
                                 })}

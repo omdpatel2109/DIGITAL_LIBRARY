@@ -12,6 +12,8 @@ import BookEditions from "@/features/books/components/BookEditions";
 import SimilarBooks from "@/features/books/components/SimilarBooks";
 import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
 import { useBookEditions } from "@/features/books/hooks/useBookEditions";
+import { useEffect } from "react";
+import { addRecentlyViewedBook } from "@/features/home/utils/recentlyViewedStorage";
 
 export default function BookDetails(){
     const params = useParams<{ id: string }>();
@@ -22,11 +24,26 @@ export default function BookDetails(){
 
     const firstEdition = editions?.entries?.[0];
 
+    const description = typeof book?.description === "string" ? book.description : book?.description?.value;
+    const coverId = book?.covers?.[0];
+
+    // Save recently viewed book
+    useEffect(() => {
+        if (!book || !workId) return;
+
+        addRecentlyViewedBook({
+            id: workId,
+            title: book.title,
+            authors: authorNames,
+            coverId,
+        });
+    }, [workId, book, authorNames, coverId]);
+
     if(isLoading){
         return <Loader />;
     }
 
-    if(isError || !book){
+        if(isError || !book){
         return (
             <div className="">
                 <p className="text-red-600">
@@ -39,9 +56,6 @@ export default function BookDetails(){
             </div>
         );
     }
-
-    const description = typeof book.description === "string" ? book.description : book.description?.value;
-    const coverId = book.covers?.[0];
 
     return (
         <div className="">

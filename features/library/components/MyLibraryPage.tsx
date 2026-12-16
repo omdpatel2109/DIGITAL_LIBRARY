@@ -7,6 +7,7 @@ import type { ReadingStatus } from "@/features/library/types/libraryType";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import Loader from "@/components/Loader";
 import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
+import { Star } from "lucide-react";
 
 type LibraryFilter = "all" | "favorites" | ReadingStatus;
 
@@ -118,6 +119,29 @@ export default function MyLibrary() {
                                         {book.authors.length > 0 ? book.authors.join(", ")
                                             : "Unknown author"}
                                     </p>
+
+                                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                        Published: {book.firstPublishYear ?? "Year unavailable"}
+                                    </p>
+
+                                    <div className="mt-2 flex items-center gap-1 text-sm">
+                                        <Star
+                                            size={15}
+                                            className="fill-yellow-400 text-yellow-500"
+                                        />
+
+                                        <span className="font-medium text-olive-800 dark:text-white">
+                                            {book.rating !== undefined
+                                                ? book.rating.toFixed(1)
+                                                : "N/A"}
+                                        </span>
+
+                                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                                            ({book.ratingsCount !== undefined
+                                                ? `${book.ratingsCount.toLocaleString()} ratings`
+                                                : "No ratings"})
+                                        </span>
+                                    </div>
                                 </div>
 
                                 {/* Bottom controls pinned to the end */}
@@ -131,7 +155,7 @@ export default function MyLibrary() {
                                             updateBook(book.id, {
                                                 status: event.target.value as ReadingStatus,
                                             })
-                                        } className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-gray-700 outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+                                        } className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-gray-700 outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white cursor-pointer">
                                         <option value="want-to-read">Want to Read</option>
                                         <option value="currently-reading">Currently Reading</option>
                                         <option value="completed">Completed</option>

@@ -1,13 +1,15 @@
+
 import type { LibraryBook } from "@/features/library/types/libraryType";
+
 const LIBRARY_STORAGE_KEY = "booknest-library";
 
 // Get all saved books
 export function getLibraryBooks(): LibraryBook[] {
-    if(typeof window === "undefined"){
+    if (typeof window === "undefined") {
         return [];
     }
 
-    try{
+    try {
         const storedBooks = localStorage.getItem(LIBRARY_STORAGE_KEY);
         return storedBooks ? JSON.parse(storedBooks) : [];
     } catch (error) {
@@ -17,14 +19,17 @@ export function getLibraryBooks(): LibraryBook[] {
 }
 
 // Add a book to the library
-export function addBookToLibrary(book: Omit<LibraryBook, "status" | "isFavorite" | "collectionIds" | "dateAdded">
+export function addBookToLibrary(
+    book: Omit<
+        LibraryBook,
+        "status" | "isFavorite" | "collectionIds" | "dateAdded"
+    >
 ): LibraryBook[] {
     const books = getLibraryBooks();
 
-    // Prevent duplicate books
     const existingBook = books.find((item) => item.id === book.id);
 
-    if(existingBook){
+    if (existingBook) {
         return books;
     }
 
@@ -38,7 +43,10 @@ export function addBookToLibrary(book: Omit<LibraryBook, "status" | "isFavorite"
 
     const updatedBooks = [...books, newBook];
 
-    localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(updatedBooks));
+    localStorage.setItem(
+        LIBRARY_STORAGE_KEY,
+        JSON.stringify(updatedBooks)
+    );
 
     return updatedBooks;
 }
@@ -49,13 +57,27 @@ export function removeBookFromLibrary(id: string): LibraryBook[] {
 
     const updatedBooks = books.filter((book) => book.id !== id);
 
-    localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(updatedBooks));
+    localStorage.setItem(
+        LIBRARY_STORAGE_KEY,
+        JSON.stringify(updatedBooks)
+    );
+
     return updatedBooks;
 }
 
 // Update a saved book
-export function updateLibraryBook( id: string,
-    updates: Partial<Pick<LibraryBook, "status" | "isFavorite" | "collectionIds">>
+export function updateLibraryBook(
+    id: string,
+    updates: Partial<
+        Pick<
+            LibraryBook,
+            | "status"
+            | "isFavorite"
+            | "collectionIds"
+            | "rating"
+            | "ratingsCount"
+        >
+    >
 ): LibraryBook[] {
     const books = getLibraryBooks();
 
@@ -63,6 +85,10 @@ export function updateLibraryBook( id: string,
         book.id === id ? { ...book, ...updates } : book
     );
 
-    localStorage.setItem( LIBRARY_STORAGE_KEY, JSON.stringify(updatedBooks));
+    localStorage.setItem(
+        LIBRARY_STORAGE_KEY,
+        JSON.stringify(updatedBooks)
+    );
+
     return updatedBooks;
 }

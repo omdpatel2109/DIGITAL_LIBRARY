@@ -37,8 +37,8 @@ export default function SideBar() {
                     aria-label={
                         isExpanded ? "Collapse sidebar" : "Expand sidebar"
                     }
-                    className="rounded-lg p-1 text-olive-500 transition hover:bg-olive-300 hover:text-olive-600 absolute -right-4">
-                    {isExpanded ? (<PanelLeftClose className="h-6 w-6 cursor-pointer" />
+                    className="rounded-lg p-1 text-olive-500 transition hover:bg-olive-300 hover:text-olive-600 absolute -right-4 cursor-pointer">
+                    {isExpanded ? (<PanelLeftClose className="h-6 w-6" />
                     ) : (<PanelLeftOpen className="h-6 w-6" />)}
                 </button>
             </div>
