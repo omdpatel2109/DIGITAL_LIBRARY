@@ -3,6 +3,7 @@ import Loader from "@/components/Loader";
 import ErrorMessage from "@/components/ErrorMessage";
 import Link from "next/link";
 import { useBooksBySubject } from "@/features/books/hooks/useBooksBySubject";
+import { ArrowRight } from "lucide-react";
 
 export default function BookSection({title, query}: {
     title: string;
@@ -19,8 +20,9 @@ export default function BookSection({title, query}: {
 
                 <Link
                     href={`/explore?subject=${encodeURIComponent(title.toLowerCase().replaceAll(" ", "_"))}`}
-                    className="text-sm font-medium text-primary hover:underline">
-                    Explore more
+                    className="group inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    <span className="hover:underline"> Explore more </span>
+                    <ArrowRight size={15}/>
                 </Link>
             </div>
 

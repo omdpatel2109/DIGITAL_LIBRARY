@@ -37,8 +37,7 @@ export default function SideBar() {
                     aria-label={
                         isExpanded ? "Collapse sidebar" : "Expand sidebar"
                     }
-                    className="rounded-lg p-1 text-olive-500 transition hover:bg-olive-300 hover:text-olive-600 absolute -right-4"
-                >
+                    className="rounded-lg p-1 text-olive-500 transition hover:bg-olive-300 hover:text-olive-600 absolute -right-4">
                     {isExpanded ? (<PanelLeftClose className="h-6 w-6 cursor-pointer" />
                     ) : (<PanelLeftOpen className="h-6 w-6" />)}
                 </button>
@@ -64,17 +63,14 @@ export default function SideBar() {
                             {/* Navigation Items */}
                             {sectionItems.map((item) => {
                                 const Icon = item.icon;
-                                const isActive =
-                                    pathName === item.href ||
-                                    (item.href !== "/" &&
-                                        pathName.startsWith(`${item.href}/`));
+                                const isActive = pathName === item.href ||
+                                    (item.href !== "/" && pathName.startsWith(`${item.href}/`));
 
                                 return (
                                     <Link key={item.href} href={item.href}
                                         title={!isExpanded ? item.title : undefined}
                                         aria-current={isActive ? "page" : undefined}
-                                        className={`group relative flex items-center rounded-xl py-3 text-sm font-medium transition-all duration-200 ${ isExpanded
-                                        ? "gap-3 px-3" : "justify-center px-0"} 
+                                        className={`group relative flex items-center rounded-xl py-3 text-sm font-medium transition-all duration-200 ${ isExpanded ? "gap-3 px-3" : "justify-center px-0"} 
                                         ${isActive ? "bg-olive-500/30 text-primary"
                                             : "text-primary/80 hover:bg-olive-300 hover:text-primary"
                                         }`}>

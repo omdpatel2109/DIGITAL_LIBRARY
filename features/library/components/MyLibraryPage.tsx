@@ -6,6 +6,7 @@ import { useLibrary } from "@/features/library/hooks/useLibrary";
 import type { ReadingStatus } from "@/features/library/types/libraryType";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import Loader from "@/components/Loader";
+import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
 
 type LibraryFilter = "all" | "favorites" | ReadingStatus;
 
@@ -58,7 +59,7 @@ export default function MyLibrary() {
                 {filters.map((filter) => (
                     <button key={filter.value} type="button"
                         onClick={() => setSelectedFilter(filter.value)}
-                        className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+                        className={`rounded-lg px-4 py-2 text-sm font-medium transition cursor-pointer ${
                             selectedFilter === filter.value
                                 ? "bg-olive-700 text-white"
                                 : "bg-white text-olive-700 hover:bg-olive-100 dark:bg-slate-800 dark:text-gray-200"
@@ -137,20 +138,15 @@ export default function MyLibrary() {
                                     </select>
 
                                     {/* Favourite button */}
-                                    <button type="button" onClick={() =>
-                                            updateBook(book.id, {
-                                                isFavorite: !book.isFavorite,
-                                            })
-                                        } className={`mt-3 flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                                            book.isFavorite ? "border-red-200 bg-red-50 text-red-600" : "border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-slate-600 dark:text-gray-300"
-                                        }`}>
-                                        <span>{book.isFavorite ? "♥" : "♡"}</span>
-                                        {book.isFavorite ? "Remove Favourite" : "Add to Favourites"}
-                                    </button>
+                                    <div className="mt-2">    
+                                        <BookFavoriteButton
+                                            id={book.id} title={book.title}
+                                            authors={book.authors} coverId={book.coverId}/>
+                                    </div>
 
                                     {/* Remove book */}
                                     <button type="button" onClick={() => removeBook(book.id)}
-                                        className="mt-3 w-full rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950">
+                                        className="mt-3 w-full rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 cursor-pointer dark:hover:bg-red-950">
                                             Remove from the library
                                     </button>
                                 </div>

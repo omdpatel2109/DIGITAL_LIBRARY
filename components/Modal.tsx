@@ -30,7 +30,7 @@ export default function Modal({isOpen, onClose, title, children}: ModalProps) {
 
                     <button type="button" onClick={onClose}
                         aria-label="Close modal"
-                        className="rounded-md p-1 text-olive-500 hover:bg-olive-200 hover:text-primary">
+                        className="rounded-md p-1 text-olive-500 hover:bg-olive-200 hover:text-primary cursor-pointer">
                         <X size={20} />
                     </button>
                 </div>

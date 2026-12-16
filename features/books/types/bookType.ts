@@ -53,6 +53,10 @@ export interface BookEdition {
     publish_date?: string;
     number_of_pages?: number;
     covers?: number[];
+    languages?: {
+        key: string;
+    }[];
+    physical_format?: string;
 }
 
 export interface BookEditionsResponse {

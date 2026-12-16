@@ -55,7 +55,7 @@ export default function Explore() {
                 </div>
 
                 <button type="submit" disabled={!input.trim()}
-                    className="rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white hover:bg-primary disabled:cursor-not-allowed disabled:opacity-50">
+                    className="rounded-lg bg-primary px-6 py-2 text-sm font-medium text-white hover:bg-primary disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer">
                     Search
                 </button>
             </form>
@@ -120,7 +120,7 @@ export default function Explore() {
                                 <div className="mt-8 flex items-center justify-center gap-4">
                                     <button type="button" disabled={page === 1 || isFetching}
                                         onClick={() => setPage((p) => p - 1)}
-                                        className="rounded-lg border border-olive-300 px-4 py-2 text-sm text-primary hover:bg-olive-100 disabled:opacity-50">
+                                        className="rounded-lg border border-olive-300 px-4 py-2 text-sm text-primary hover:bg-olive-100 disabled:opacity-50 cursor-pointer">
                                         Previous
                                     </button>
 
@@ -132,7 +132,7 @@ export default function Explore() {
                                             page >= totalPages || isFetching
                                         }
                                         onClick={() => setPage((p) => p + 1)}
-                                        className="rounded-lg border border-olive-300 px-4 py-2 text-sm text-primary hover:bg-olive-100 disabled:opacity-50" >
+                                        className="rounded-lg border border-olive-300 px-4 py-2 text-sm text-primary hover:bg-olive-100 disabled:opacity-50 cursor-pointer" >
                                         Next
                                     </button>
                                 </div>
@@ -143,7 +143,7 @@ export default function Explore() {
             )}
 
             {/* Initial Empty State */}
-            {!search && (
+            {!search && search.length == 0 && (
                 <div className="rounded-xl border border-dashed border-olive-300 bg-olive-100/50 py-16 text-center">
                     <Search size={36} className="mx-auto mb-3 text-olive-500"/>
 

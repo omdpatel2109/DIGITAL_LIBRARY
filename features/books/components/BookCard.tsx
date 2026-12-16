@@ -12,11 +12,12 @@ interface BookCardProps {
 }
 
 export default function BookCard({ id, title, authors = [], coverId, year }: BookCardProps) {
+    const workId = id.split("/").filter(Boolean).pop() ?? id;
     return (
         <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-olive-200 bg-white transition hover:-translate-y-1 hover:shadow-md">
 
         {/* Book details link */}
-        <Link href={`/books/${id}`} className="flex flex-1 flex-col">
+        <Link href={`/books/${workId}`} className="flex flex-1 flex-col">
             <div className="relative aspect-[2/3] overflow-hidden bg-olive-100">
                 <Image src={getBookCoverUrl(coverId, "M")} 
                     alt={`${title} book cover`} fill unoptimized 
@@ -43,7 +44,7 @@ export default function BookCard({ id, title, authors = [], coverId, year }: Boo
 
         {/* Add to Library button */}
         <div className="flex items-center justify-end px-3 py-2">
-            <AddToLibraryButton id={id} title={title} authors={authors}
+            <AddToLibraryButton id={workId} title={title} authors={authors}
                 coverId={coverId} firstPublishYear={year}/>
         </div>
     </div>

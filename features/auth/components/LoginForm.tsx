@@ -120,7 +120,7 @@ export default function LoginForm() {
                             <button type="button" onClick={() =>
                                     setShowPassword((previous) => !previous)
                                 }
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-olive-500 hover:text-primary">
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-olive-500 hover:text-primary cursor-pointer">
                                 {showPassword ? ( <EyeOff size={18} />) : ( <Eye size={18} />)}
                             </button>
                         </div>
@@ -139,7 +139,7 @@ export default function LoginForm() {
 
                     {/* Submit Button */}
                     <button type="submit" disabled={formik.isSubmitting}
-                        className="mt-7 flex w-full items-center justify-center rounded-md bg-primary px-4 py-3 text-md font-bold text-white hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
+                        className="mt-7 flex w-full items-center justify-center rounded-md bg-primary px-4 py-3 text-md font-bold text-white cursor-pointer hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
                         {formik.isSubmitting ? "Logging in..." : "Log In"}
                     </button>
                 </form>
