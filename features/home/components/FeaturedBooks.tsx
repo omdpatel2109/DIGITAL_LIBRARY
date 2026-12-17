@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Loader from "@/components/Loader";
@@ -9,7 +8,7 @@ import { usePopularBooks } from "@/features/books/hooks/usePopularBooks";
 export default function FeaturedBooks() {
     const { data, isLoading, isError } = usePopularBooks(10);
 
-    if (isLoading) {
+    if(isLoading){
         return (
             <section>
                 <h2 className="mb-5 text-2xl font-bold text-primary">
@@ -23,7 +22,7 @@ export default function FeaturedBooks() {
         );
     }
 
-    if (isError) {
+    if(isError){
         return (
             <section>
                 <h2 className="mb-3 text-2xl font-bold text-primary">
@@ -41,28 +40,26 @@ export default function FeaturedBooks() {
 
     return (
         <section>
-            <div className="mb-5 flex items-center justify-between gap-3">
+            <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
                     <h2 className="text-2xl font-bold text-primary">
                         Featured & Popular Books
                     </h2>
 
-                    <p className="mt-1 text-sm text-olive-600">
+                    <p className="mt-1 text-sm text-primary">
                         Discover books loved and rated by readers.
                     </p>
                 </div>
 
-                <Link
-                    href="/explore"
-                    className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
-                >
+                <Link href="/explore"
+                    className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">
                     Explore more
                     <ArrowRight size={16} />
                 </Link>
             </div>
 
             {books.length === 0 ? (
-                <p className="py-6 text-center text-olive-600">
+                <p className="py-6 text-center text-primary">
                     No popular books are available right now.
                 </p>
             ) : (

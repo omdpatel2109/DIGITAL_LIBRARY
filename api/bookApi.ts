@@ -1,38 +1,65 @@
 import api from "@/lib/api";
-import type { BookSearchResponse, BookDetails, BookEditionsResponse, SubjectBooksResponse} from "@/features/books/types/bookType";
 import axios from "axios";
+import type {BookSearchResponse, BookSearchOptions, BookDetails, BookEditionsResponse,SubjectBooksResponse } from "@/features/books/types/bookType";
 
 // Search books
-export async function searchBooks(
-    query: string,
-    page: number = 1,
-    limit: number = 20
-): Promise<BookSearchResponse> {
-    try {
-        const response = await api.get<BookSearchResponse>(
-            "/search.json",
-            {
-                params: {
-                    q: query.trim(),
-                    page,
-                    limit,
-                },
-            }
-        );
+export async function searchBooks({query, searchType = "all", genre, language, yearFrom, yearTo,
+sort = "relevance", page = 1, limit = 20}: BookSearchOptions): Promise<BookSearchResponse> {
 
-        return response.data;
-    }catch(error){
-        if(axios.isAxiosError(error)){
-            console.log("Status:", error.response?.status);
-            console.log("Error response:", error.response?.data);
-            console.log("Request URL:", error.config?.url);
-            console.log("Request params:", error.config?.params);
-        }
+    const searchTerm = query.trim();
+    // Build the main search query
+    let searchQuery = searchTerm;
 
-        throw error;
+    if(searchType === "title"){
+        searchQuery = `title:"${searchTerm}"`;
+    }else if(searchType === "author") {
+        searchQuery = `author:"${searchTerm}"`;
+    }else if(searchType === "isbn") {
+        searchQuery = `isbn:${searchTerm}`;
     }
-}
 
+    // Apply genre filter
+    if(genre){
+        searchQuery += ` AND subject:"${genre}"`;
+    }
+
+    // Apply language filter
+    if(language){
+        searchQuery += ` AND language:${language}`;
+    }
+
+    // Apply publication year filter
+    if(yearFrom && yearTo){
+        searchQuery += ` AND first_publish_year:[${yearFrom} TO ${yearTo}]`;
+    }else if(yearFrom){
+        searchQuery += ` AND first_publish_year:[${yearFrom} TO *]`;
+    }else if(yearTo){
+        searchQuery += ` AND first_publish_year:[* TO ${yearTo}]`;
+    }
+
+    // Map sorting options to Open Library sorting values
+    const sortOptions: Record<string, string | undefined> = {
+        relevance: undefined, rating: "rating desc", newest: "new", oldest: "old",
+    };
+
+    const response = await api.get<BookSearchResponse>(
+        "/search.json",
+        {
+            params: {
+                q: searchQuery,
+                page,
+                limit,
+                sort: sortOptions[sort],
+                fields: ["key", "title", "author_name", "author_key", "cover_i",
+                    "first_publish_year", "edition_count", "isbn", "language",
+                    "subject", "ratings_average", "ratings_count",
+                ].join(","),
+            },
+        }
+    );
+
+    return response.data;
+}
 
 // Get book details
 export async function getBookDetails( workId: string ): Promise<BookDetails> {

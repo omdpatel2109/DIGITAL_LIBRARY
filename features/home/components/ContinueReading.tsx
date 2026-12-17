@@ -1,6 +1,4 @@
-
 "use client";
-
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import BookCard from "@/features/books/components/BookCard";
@@ -10,11 +8,9 @@ import { useLibrary } from "@/features/library/hooks/useLibrary";
 export default function ContinueReading() {
     const { books, isLoading } = useLibrary();
 
-    const readingBooks = books.filter(
-        (book) => book.status === "currently-reading"
-    );
+    const readingBooks = books.filter((book) => book.status === "currently-reading");
 
-    if (isLoading) {
+    if(isLoading){
         return (
             <div className="flex justify-center py-10">
                 <Loader />
@@ -34,10 +30,8 @@ export default function ContinueReading() {
                     </p>
                 </div>
 
-                <Link
-                    href="/mylibrary"
-                    className="group inline-flex items-center gap-1 text-sm font-medium text-primary"
-                >
+                <Link href="/mylibrary"
+                    className="group inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
                     View library
                     <ArrowRight size={15} />
                 </Link>
@@ -45,10 +39,7 @@ export default function ContinueReading() {
 
             {readingBooks.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-olive-300 bg-olive-50 p-8 text-center">
-                    <BookOpen
-                        size={32}
-                        className="mx-auto text-olive-500"
-                    />
+                    <BookOpen size={32} className="mx-auto text-olive-500"/>
 
                     <h3 className="mt-3 font-semibold text-primary">
                         No books in progress
@@ -58,10 +49,8 @@ export default function ContinueReading() {
                         Start reading a book to see it here.
                     </p>
 
-                    <Link
-                        href="/explore"
-                        className="mt-4 inline-block rounded-lg bg-primary px-4 py-2 text-sm text-white hover:opacity-90"
-                    >
+                    <Link href="/explore"
+                        className="mt-4 inline-block rounded-lg bg-primary px-4 py-2 text-sm text-white hover:opacity-90">
                         Explore Books
                     </Link>
                 </div>

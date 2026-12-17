@@ -7,17 +7,34 @@ interface BookEditionsProps {
     workId: string;
 }
 
+const languageNames: Record<string, string> = {
+    eng: "English",
+    hin: "Hindi",
+    guj: "Gujarati",
+    fre: "French",
+    spa: "Spanish",
+    ger: "German",
+};
+
 export default function BookEditions({ workId }: BookEditionsProps) {
     const { data, isLoading, isError } = useBookEditions(workId);
-
     if (isLoading) return <Loader />;
 
-    if(isError){
-        return <ErrorMessage message={"Unable to load editions."}/> 
+    if (isError) {
+        return <ErrorMessage message="Unable to load editions." />;
     }
 
-    if(!data?.entries?.length){
-        return <ErrorMessage message={"No edition information available."}/> 
+    if (!data?.entries?.length) {
+        return (
+            <section className="mt-8">
+                <h2 className="text-xl font-semibold text-primary">
+                    Editions
+                </h2>
+                <p className="mt-3 text-sm text-olive-600">
+                    No edition information available.
+                </p>
+            </section>
+        );
     }
 
     return (
@@ -26,63 +43,86 @@ export default function BookEditions({ workId }: BookEditionsProps) {
                 Editions ({data.size})
             </h2>
 
-            <div className="mt-2 space-y- grid grid-cols-2 gap-3">
-                {data.entries.slice(0, 5).map((edition) => (
-                    <div
-                        key={edition.key}
-                        className="rounded-xl border border-olive-300 p-4"
-                    >
-                        <h3 className="font-semibold text-primary">
-                            {edition.title}
-                        </h3>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {data.entries.slice(0, 5).map((edition) => {
+                    const languages = edition.languages?.map((language) => {
+                        const code = language.key.split("/").pop() ?? "";
 
-                        {edition.publishers?.length ? (
-                            <p className="mt-2 text-sm text-olive-600">
-                                Publisher: {edition.publishers.join(", ")}
-                            </p>
-                        ) : null}
+                        return (
+                            languageNames[code] ?? code.toUpperCase()
+                        );
+                    });
 
-                        {edition.publish_date && (
-                            <p className="mt-1 text-sm text-olive-600">
-                                Published: {edition.publish_date}
-                            </p>
-                        )}
+                    return (
+                        <div
+                            key={edition.key}
+                            className="rounded-xl border border-olive-300 p-4"
+                        >
+                            <h3 className="font-semibold text-primary">
+                                {edition.title || "Untitled edition"}
+                            </h3>
 
-                        {edition.number_of_pages && (
-                            <p className="mt-1 text-sm text-olive-600">
-                                Pages: {edition.number_of_pages}
-                            </p>
-                        )}
+                            <div className="mt-3 space-y-2 text-sm text-olive-600">
+                                <p>
+                                    <span className="font-medium text-primary">
+                                        Publisher:
+                                    </span>{" "}
+                                    {edition.publishers?.length
+                                        ? edition.publishers.join(", ")
+                                        : "Not available"}
+                                </p>
 
-                        {edition.isbn_13?.length ? (
-                            <p className="mt-1 text-sm text-olive-600">
-                                ISBN-13: {edition.isbn_13.join(", ")}
-                            </p>
-                        ) : null}
+                                <p>
+                                    <span className="font-medium text-primary">
+                                        Published:
+                                    </span>{" "}
+                                    {edition.publish_date ?? "Not available"}
+                                </p>
 
-                        {edition.isbn_10?.length ? (
-                            <p className="mt-1 text-sm text-olive-600">
-                                ISBN-10: {edition.isbn_10.join(", ")}
-                            </p>
-                        ) : null}
+                                <p>
+                                    <span className="font-medium text-primary">
+                                        Pages:
+                                    </span>{" "}
+                                    {edition.number_of_pages ?? "Not available"}
+                                </p>
 
-                        {edition.languages?.length ? (
-                            <p className="mt-1 text-sm text-olive-600">
-                                Languages: {edition.languages
-                                    .map((language) =>
-                                        language.key.split("/").pop()
-                                    )
-                                    .join(", ")}
-                            </p>
-                        ) : null}
+                                <p>
+                                    <span className="font-medium text-primary">
+                                        Language:
+                                    </span>{" "}
+                                    {languages?.length
+                                        ? languages.join(", ")
+                                        : "Not available"}
+                                </p>
 
-                        {edition.physical_format && (
-                            <p className="mt-1 text-sm text-olive-600">
-                                Format: {edition.physical_format}
-                            </p>
-                        )}
-                    </div>
-                ))}
+                                <p>
+                                    <span className="font-medium text-primary">
+                                        Format:
+                                    </span>{" "}
+                                    {edition.physical_format ?? "Not available"}
+                                </p>
+
+                                {edition.isbn_13?.length ? (
+                                    <p>
+                                        <span className="font-medium text-primary">
+                                            ISBN-13:
+                                        </span>{" "}
+                                        {edition.isbn_13.join(", ")}
+                                    </p>
+                                ) : null}
+
+                                {edition.isbn_10?.length ? (
+                                    <p>
+                                        <span className="font-medium text-primary">
+                                            ISBN-10:
+                                        </span>{" "}
+                                        {edition.isbn_10.join(", ")}
+                                    </p>
+                                ) : null}
+                            </div>
+                        </div>
+                    );
+                })}
             </div>
         </section>
     );

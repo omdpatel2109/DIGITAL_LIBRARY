@@ -6,47 +6,56 @@ const MAX_RECENT_BOOKS = 10;
 
 // Get recently viewed books
 export function getRecentlyViewedBooks(): RecentlyViewedBook[] {
-    if (typeof window === "undefined") {
+    if(typeof window === "undefined"){
         return [];
     }
 
-    try {
+    try{
         const storedBooks = localStorage.getItem(RECENTLY_VIEWED_KEY);
 
         return storedBooks ? JSON.parse(storedBooks) : [];
-    } catch (error) {
+    }catch(error){
         console.error("Failed to get recently viewed books:", error);
         return [];
     }
 }
 
 // Save recently viewed book
+
 export function addRecentlyViewedBook(
     book: Omit<RecentlyViewedBook, "viewedAt">
 ): RecentlyViewedBook[] {
+    if (typeof window === "undefined") {
+        return [];
+    }
 
-    const books = getRecentlyViewedBooks();
+    try {
+        const books = getRecentlyViewedBooks();
 
-    // Remove existing entry to prevent duplicates
-    const filteredBooks = books.filter(
-        (item) => item.id !== book.id
-    );
+        // Remove the existing entry to prevent duplicates
+        const filteredBooks = books.filter(
+            (item) => item.id !== book.id
+        );
 
-    const newBook: RecentlyViewedBook = {
-        ...book,
-        viewedAt: new Date().toISOString(),
-    };
+        const newBook: RecentlyViewedBook = {
+            ...book,
+            viewedAt: new Date().toISOString(),
+        };
 
-    // Add latest book at the beginning
-    const updatedBooks = [
-        newBook,
-        ...filteredBooks,
-    ].slice(0, MAX_RECENT_BOOKS);
+        // Add the latest viewed book at the beginning
+        const updatedBooks = [
+            newBook,
+            ...filteredBooks,
+        ].slice(0, MAX_RECENT_BOOKS);
 
-    localStorage.setItem(
-        RECENTLY_VIEWED_KEY,
-        JSON.stringify(updatedBooks)
-    );
+        localStorage.setItem(
+            RECENTLY_VIEWED_KEY,
+            JSON.stringify(updatedBooks)
+        );
 
-    return updatedBooks;
+        return updatedBooks;
+    } catch (error) {
+        console.error("Failed to save recently viewed book:", error);
+        return [];
+    }
 }

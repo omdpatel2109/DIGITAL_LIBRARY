@@ -2,66 +2,94 @@
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import { useEffect } from "react";
 import Loader from "@/components/Loader";
 import AddToLibraryButton from "@/features/library/components/AddToLibraryButton";
-import { useBookDetails } from "@/features/books/hooks/useBookDetails";
-import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
-import { useBookAuthors } from "@/features/books/hooks/useBookAuthors";
+import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
 import BookEditions from "@/features/books/components/BookEditions";
 import SimilarBooks from "@/features/books/components/SimilarBooks";
-import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
+import { useBookDetails } from "@/features/books/hooks/useBookDetails";
+import { useBookAuthors } from "@/features/books/hooks/useBookAuthors";
 import { useBookEditions } from "@/features/books/hooks/useBookEditions";
-import { useEffect } from "react";
+import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import { addRecentlyViewedBook } from "@/features/home/utils/recentlyViewedStorage";
 
-export default function BookDetails(){
+export default function BookDetails() {
     const params = useParams<{ id: string }>();
     const workId = params.id;
     const { data: book, isLoading, isError } = useBookDetails(workId);
-    const { authorNames, isLoading: authorsLoading } = useBookAuthors(book?.authors ?? []);
+
+    const { authors, authorNames, isLoading: authorsLoading} = useBookAuthors(book?.authors ?? []);
     const { data: editions } = useBookEditions(workId);
 
     const firstEdition = editions?.entries?.[0];
 
-    const description = typeof book?.description === "string" ? book.description : book?.description?.value;
+    const description = typeof book?.description === "string" ? book.description 
+        : book?.description?.value;
+
     const coverId = book?.covers?.[0];
+    const authorNamesKey = JSON.stringify(authorNames);
 
-    // Save recently viewed book
+    // Save recently viewed book after author information has loaded
     useEffect(() => {
-        if (!book || !workId) return;
+        if (!book?.title || !workId || authorsLoading) {
+            return;
+        }
 
-        addRecentlyViewedBook({
-            id: workId,
-            title: book.title,
-            authors: authorNames,
-            coverId,
+        addRecentlyViewedBook({ id: workId, title: book.title,
+            authors: JSON.parse(authorNamesKey) as string[], coverId,
         });
-    }, [workId, book, authorNames, coverId]);
+    }, [ workId, book?.title, authorsLoading, authorNamesKey, coverId ]);
 
-    if(isLoading){
+    if (isLoading) {
         return <Loader />;
     }
 
-        if(isError || !book){
+    if(isError || !book){
         return (
-            <div className="">
+            <div>
                 <p className="text-red-600">
                     Failed to load book details.
                 </p>
 
-                <Link href="/home" className="mt-4 inline-block text-primary">
+                <Link
+                    href="/home"
+                    className="mt-4 inline-block text-primary">
                     Back to Home
                 </Link>
             </div>
         );
     }
 
+    const languageNames = firstEdition?.languages?.map((language) => {
+            const code = language.key.split("/").pop() ?? "";
+
+            const commonLanguages: Record<string, string> = {
+                eng: "English",
+                hin: "Hindi",
+                guj: "Gujarati",
+                fre: "French",
+                spa: "Spanish",
+                ger: "German",
+            };
+
+            return commonLanguages[code] ?? code.toUpperCase();
+        }).filter(Boolean);
+
+    const publicationDate = firstEdition?.publish_date;
+    const publishers = firstEdition?.publishers;
+    const pageCount = firstEdition?.number_of_pages;
+    const isbn = firstEdition?.isbn_13?.[0] ?? firstEdition?.isbn_10?.[0];
+
+    const archiveUrl = firstEdition?.ocaid
+        ? `https://archive.org/details/${encodeURIComponent(firstEdition.ocaid)}`
+        : null;
+
     return (
-        <div className="">
+        <div>
             {/* Back button */}
-            <Link href="/home"
-                className="mb-6 inline-flex items-center gap-2 text-primary hover:underline">
+            <Link href="/home" className="mb-6 inline-flex items-center gap-2 text-primary hover:underline">
                 <ArrowLeft size={18} />
                 Back to Home
             </Link>
@@ -71,9 +99,8 @@ export default function BookDetails(){
 
                 {/* Book cover */}
                 <div className="relative aspect-[2/3] w-full max-w-[250px] overflow-hidden rounded-xl bg-olive-100">
-                    <Image src={getBookCoverUrl(coverId, "L")}
-                        alt={`${book.title} book cover`} fill unoptimized
-                        sizes="250px" className="object-cover"/>
+                    <Image src={getBookCoverUrl(coverId, "L")} alt={`${book.title} book cover`}
+                        fill unoptimized sizes="250px" className="object-cover"/>
                 </div>
 
                 {/* Book details */}
@@ -82,85 +109,114 @@ export default function BookDetails(){
                         {book.title}
                     </h1>
 
+                    {/* Authors */}
                     <div className="mt-2 text-olive-600">
-                        {authorsLoading ? ( <p>Loading authors...</p> ) 
-                        : authorNames.length > 0 ? (
+                        {authorsLoading ? (
+                            <p>Loading authors...</p>
+                        ) : authors.length > 0 ? (
                             <p>
-                                By {authorNames.join(", ")}
+                                By{" "}
+                                {authors.map((author, index) => (
+                                    <span key={author.id}>
+                                        <Link href={`/authors/${author.id}`} className="font-medium text-primary hover:underline">
+                                            {author.name}
+                                        </Link>
+                                        {index < authors.length - 1 && ", "}
+                                    </span>
+                                ))}
                             </p>
                         ) : (
                             <p>Author information unavailable</p>
                         )}
                     </div>
 
-                    <div className="mt-4 space-y-2 text-sm text-olive-600 grid grid-cols-2">
-                        {firstEdition?.publish_date && (
-                            <p>
-                                <span className="font-medium text-primary">Published:</span>{" "}
-                                {firstEdition.publish_date}
-                            </p>
-                        )}
+                    {/* Publication information */}
+                    <div className="mt-5 grid grid-cols-1 gap-3 text-sm text-olive-600 sm:grid-cols-2">
 
-                        {firstEdition?.publishers?.length ? (
-                            <p>
-                                <span className="font-medium text-primary">Publisher:</span>{" "}
-                                {firstEdition.publishers.join(", ")}
-                            </p>
-                        ) : null}
+                        <p>
+                            <span className="font-medium text-primary"> Published: </span>{" "}
+                            {publicationDate ?? "Not available"}
+                        </p>
 
-                        {firstEdition?.number_of_pages && (
-                            <p>
-                                <span className="font-medium text-primary">Pages:</span>{" "}
-                                {firstEdition.number_of_pages}
-                            </p>
-                        )}
+                        <p>
+                            <span className="font-medium text-primary"> Publisher: </span>{" "}
+                            {publishers?.length ? publishers.join(", ") : "Not available"}
+                        </p>
+
+                        <p>
+                            <span className="font-medium text-primary"> Pages: </span>{" "}
+                            {pageCount ?? "Not available"}
+                        </p>
+
+                        <p>
+                            <span className="font-medium text-primary"> Language: </span>{" "}
+                            {languageNames?.length ? languageNames.join(", ") : "Not available"}
+                        </p>
+
+                        <p>
+                            <span className="font-medium text-primary"> Format: </span>{" "}
+                            {firstEdition?.physical_format ?? "Not available"}
+                        </p>
+
+                        <p>
+                            <span className="font-medium text-primary"> ISBN: </span>{" "}
+                            {isbn ?? "Not available"}
+                        </p>
                     </div>
 
-                    {book.subjects && (
-                        <p className="mt-2 text-sm text-olive-600">
-                            {book.subjects.length} subjects available
+                    {/* Subjects count */}
+                    <p className="mt-4 text-sm text-olive-600">
+                        {book.subjects?.length ? `${book.subjects.length} subjects available`
+                            : "No subject information available"}
+                    </p>
+
+                    {/* Description */}
+                    <div className="mt-6">
+                        <h2 className="text-xl font-semibold text-primary">
+                            Description
+                        </h2>
+
+                        <p className="mt-2 leading-7 text-olive-700">
+                            {description?.trim() ? description : "Description is not available for this book."}
                         </p>
-                    )}
+                    </div>
 
-                    {description && (
+                    {/* Subjects */}
+                    {book.subjects?.length ? (
                         <div className="mt-6">
-                            <h2 className="text-xl font-semibold">
-                                Description
-                            </h2>
-
-                            <p className="mt-2 leading-7 text-olive-700">
-                                {description || "Description is not available for this book."}
-                            </p>
-                        </div>
-                    )}
-
-                    {book.subjects && book.subjects.length > 0 && (
-                        <div className="mt-6">
-                            <h2 className="text-xl font-semibold">
+                            <h2 className="text-xl font-semibold text-primary">
                                 Subjects
                             </h2>
 
                             <div className="mt-3 flex flex-wrap gap-2">
                                 {book.subjects.slice(0, 10).map((subject) => (
-                                    <span key={subject}
-                                        className="rounded-full bg-olive-100 px-3 py-1 text-sm text-olive-700">
+                                    <span key={subject} className="rounded-full bg-olive-100 px-3 py-1 text-sm text-olive-700">
                                         {subject}
                                     </span>
                                 ))}
                             </div>
                         </div>
+                    ) : null}
+
+                    {/* External read / borrow link */}
+                    {archiveUrl && (
+                        <div className="mt-6">
+                            <a href={archiveUrl} target="_blank" rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-lg border border-olive-300 px-4 py-2 text-sm font-medium text-primary transition hover:bg-olive-100">
+                                View on Internet Archive
+                                <ExternalLink size={16} />
+                            </a>
+                        </div>
                     )}
 
-                    {/* Add to Library */}
+                    {/* Library actions */}
                     <div className="mt-8 flex flex-wrap gap-3">
-                        <div className="w-full max-w-xs">
-                            <AddToLibraryButton
-                                id={workId}
-                                title={book.title}
-                                authors={authorNames}
-                                coverId={coverId}
-                            />  
-                        </div>
+                        <AddToLibraryButton
+                            id={workId}
+                            title={book.title}
+                            authors={authorNames}
+                            coverId={coverId}
+                        />
 
                         <BookFavoriteButton
                             id={workId}
@@ -170,13 +226,14 @@ export default function BookDetails(){
                         />
                     </div>
                 </div>
-                
             </div>
+
             <BookEditions workId={workId} />
-                    <SimilarBooks
-                        subjects={book.subjects ?? []}
-                        currentBookId={workId}
-                    />
+
+            <SimilarBooks
+                subjects={book.subjects ?? []}
+                currentBookId={workId}
+            />
         </div>
     );
 }

@@ -12,7 +12,7 @@ export default function Home() {
     const scienceFiction = useBooksBySubject("science_fiction", 9);
 
     return (
-        <div className="space-y-10">
+        <div className="space-y-5">
             {/* Page Heading */}
             <section>
                 <h1 className="text-3xl font-bold text-primary-hover">
@@ -36,22 +36,14 @@ export default function Home() {
             <RecentlyViewed />
 
             {/* Fiction Section */}
-            <BookSection
-                title="Fiction"
-                query={fiction}
-            />
+            <BookSection title="Fiction" query={fiction} />
 
             {/* Fantasy Section */}
-            <BookSection
-                title="Fantasy"
-                query={fantasy}
-            />
+            <BookSection title="Fantasy" query={fantasy}/>
 
             {/* Science Fiction Section */}
-            <BookSection
-                title="Science Fiction"
-                query={scienceFiction}
-            />
+            <BookSection title="Science Fiction" query={scienceFiction}/>
+            
         </div>
     );
 }

@@ -1,6 +1,4 @@
-export function getBookCoverUrl( coverId?: number,
-    size: "S" | "M" | "L" = "M"
-): string {
+export function getBookCoverUrl( coverId?: number, size: "S" | "M" | "L" = "M"): string {
     if(!coverId){
         return "/images/book-placeholder.png";
     }

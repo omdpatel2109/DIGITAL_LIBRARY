@@ -1,6 +1,4 @@
-
 "use client";
-
 import BookCard from "@/features/books/components/BookCard";
 import Loader from "@/components/Loader";
 import { useSimilarBooks } from "@/features/books/hooks/useSimilarBooks";
@@ -10,12 +8,8 @@ interface SimilarBooksProps {
     currentBookId: string;
 }
 
-export default function SimilarBooks({
-    subjects,
-    currentBookId,
-}: SimilarBooksProps) {
+export default function SimilarBooks({subjects, currentBookId }: SimilarBooksProps) {
     const { data, isLoading, isError } = useSimilarBooks(subjects);
-
     if (!subjects.length) return null;
 
     const books = data?.works?.filter(

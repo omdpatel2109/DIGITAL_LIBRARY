@@ -1,19 +1,12 @@
-
 "use client";
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
-
 import BookCard from "@/features/books/components/BookCard";
-import type { RecentlyViewedBook } from
-    "@/features/home/types/homeTypes";
-
-import { getRecentlyViewedBooks } from
-    "@/features/home/utils/recentlyViewedStorage";
+import type { RecentlyViewedBook } from "@/features/home/types/homeTypes";
+import { getRecentlyViewedBooks } from "@/features/home/utils/recentlyViewedStorage";
 
 export default function RecentlyViewed() {
-
     const [books, setBooks] = useState<RecentlyViewedBook[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
@@ -22,7 +15,7 @@ export default function RecentlyViewed() {
         setIsLoading(false);
     }, []);
 
-    if (isLoading) {
+    if(isLoading){
         return null;
     }
 
@@ -34,7 +27,7 @@ export default function RecentlyViewed() {
                         Recently Viewed
                     </h2>
 
-                    <p className="mt-1 text-sm text-olive-600">
+                    <p className="mt-1 text-sm text-primary">
                         Continue exploring books you recently opened.
                     </p>
                 </div>
@@ -42,23 +35,18 @@ export default function RecentlyViewed() {
 
             {books.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-olive-300 bg-olive-50 p-8 text-center">
-                    <Clock
-                        size={32}
-                        className="mx-auto text-olive-500"
-                    />
+                    <Clock size={32} className="mx-auto text-olive-500"/>
 
                     <h3 className="mt-3 font-semibold text-primary">
                         No recently viewed books
                     </h3>
 
-                    <p className="mt-1 text-sm text-olive-600">
+                    <p className="mt-1 text-sm text-primary">
                         Open a book to see it here.
                     </p>
 
-                    <Link
-                        href="/explore"
-                        className="mt-4 inline-block rounded-lg bg-primary px-4 py-2 text-sm text-white hover:opacity-90"
-                    >
+                    <Link href="/explore"
+                        className="mt-4 inline-block rounded-lg bg-primary px-4 py-2 text-sm text-white hover:opacity-90">
                         Discover Books
                     </Link>
                 </div>

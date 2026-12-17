@@ -7,7 +7,7 @@ import type { ReadingStatus } from "@/features/library/types/libraryType";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import Loader from "@/components/Loader";
 import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
-import { Star } from "lucide-react";
+import { Bookmark, Star, Trash2 } from "lucide-react";
 
 type LibraryFilter = "all" | "favorites" | ReadingStatus;
 
@@ -99,12 +99,27 @@ export default function MyLibrary() {
                         <div key={book.id}
                             className="flex h-full flex-col overflow-hidden rounded-xl border border-olive-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
                             {/* Book cover */}
-                            <Link href={`/books/${book.id}`}
-                                className="relative block aspect-[2/3] bg-olive-100">
-                                <Image src={getBookCoverUrl(book.coverId, "M")}
-                                    alt={`${book.title} book cover`} fill unoptimized
-                                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px" className="object-cover"/>
-                            </Link>
+                            <div className="relative aspect-[2/3] overflow-hidden bg-olive-100">
+                                <Link href={`/books/${book.id}`} className="absolute inset-0">
+                                    <Image src={getBookCoverUrl(book.coverId, "M")}
+                                        alt={`${book.title} book cover`} fill unoptimized
+                                        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px"
+                                        className="object-cover"/>
+                                </Link>
+
+                                {/* Action buttons */}
+                                <div className="absolute bottom-2 right-2 z-10 flex items-center gap-2">
+                                    <button type="button" onClick={() => removeBook(book.id)}
+                                        aria-label="Remove from library"
+                                        title="Remove from library"
+                                        className="flex h-9 w-9 items-center justify-center rounded-full border border-olive-400 bg-olive-100/95 text-primary shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-red-50 cursor-pointer active:scale-95">
+                                        <Bookmark size={18} className="fill-olive-800 "/>
+                                    </button>
+                                    <BookFavoriteButton id={book.id} title={book.title}
+                                        authors={book.authors} coverId={book.coverId}
+                                        firstPublishYear={book.firstPublishYear}/>
+                                </div>
+                            </div>
 
                             {/* Book information */}
                             <div className="flex flex-1 flex-col p-3">
@@ -160,19 +175,6 @@ export default function MyLibrary() {
                                         <option value="currently-reading">Currently Reading</option>
                                         <option value="completed">Completed</option>
                                     </select>
-
-                                    {/* Favourite button */}
-                                    <div className="mt-2">    
-                                        <BookFavoriteButton
-                                            id={book.id} title={book.title}
-                                            authors={book.authors} coverId={book.coverId}/>
-                                    </div>
-
-                                    {/* Remove book */}
-                                    <button type="button" onClick={() => removeBook(book.id)}
-                                        className="mt-3 w-full rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 cursor-pointer dark:hover:bg-red-950">
-                                            Remove from the library
-                                    </button>
                                 </div>
                             </div>
                         </div>

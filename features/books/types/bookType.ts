@@ -55,11 +55,11 @@ export interface BookEdition {
     publish_date?: string;
     number_of_pages?: number;
     covers?: number[];
-    languages?: {
-        key: string;
-    }[];
+    languages?: { key: string }[];
     physical_format?: string;
+    ocaid?: string;
 }
+
 
 export interface BookEditionsResponse {
     size: number;
@@ -79,4 +79,25 @@ export interface SubjectBooksResponse {
     subject_type?: string;
     work_count: number;
     works: SubjectBook[];
+}
+
+
+export type BookSearchType = "all" | "title" | "author" | "isbn";
+
+export type BookSortOption =
+    | "relevance"
+    | "rating"
+    | "newest"
+    | "oldest";
+
+export interface BookSearchOptions {
+    query: string;
+    searchType?: BookSearchType;
+    genre?: string;
+    language?: string;
+    yearFrom?: number;
+    yearTo?: number;
+    sort?: BookSortOption;
+    page?: number;
+    limit?: number;
 }

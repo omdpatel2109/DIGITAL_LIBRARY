@@ -1,10 +1,12 @@
+
+import { Suspense } from "react";
+import Loader from "@/components/Loader";
 import Explore from "@/features/explore/components/Explore";
 
-export default function HomePage() {
-
+export default function ExplorePage() {
     return (
-        <div className="space-y-10">
+        <Suspense fallback={<Loader />}>
             <Explore />
-        </div>
+        </Suspense>
     );
 }

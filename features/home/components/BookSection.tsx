@@ -18,8 +18,7 @@ export default function BookSection({title, query}: {
                     {title}
                 </h2>
 
-                <Link
-                    href={`/explore?subject=${encodeURIComponent(title.toLowerCase().replaceAll(" ", "_"))}`}
+                <Link href={`/explore?subject=${encodeURIComponent(title.toLowerCase().replaceAll(" ", "_"))}`}
                     className="group inline-flex items-center gap-1 text-sm font-medium text-primary">
                     <span className="hover:underline"> Explore more </span>
                     <ArrowRight size={15}/>
