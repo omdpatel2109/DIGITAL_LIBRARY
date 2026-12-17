@@ -6,8 +6,7 @@ import { useBooksBySubject } from "@/features/books/hooks/useBooksBySubject";
 import { ArrowRight } from "lucide-react";
 
 export default function BookSection({title, query}: {
-    title: string;
-    query: ReturnType<typeof useBooksBySubject>;
+    title: string; query: ReturnType<typeof useBooksBySubject>;
 }) {
     const { data, isLoading, isError, error } = query;
 

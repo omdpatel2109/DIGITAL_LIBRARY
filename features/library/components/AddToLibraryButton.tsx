@@ -12,24 +12,33 @@ interface AddToLibraryButtonProps {
     ratingsCount?: number;
 }
 
-export default function AddToLibraryButton({id, title, authors = [], coverId, firstPublishYear, rating, ratingsCount}: AddToLibraryButtonProps) {
-    const { books, isLoading, addBook } = useLibrary();
-
+export default function AddToLibraryButton({id, title, authors = [], coverId, firstPublishYear, rating, ratingsCount }: AddToLibraryButtonProps) {
+    const { books, isLoading, addBook, removeBook } = useLibrary();
     const isSaved = books.some((book) => book.id === id);
 
-    const handleAddBook = () => {
-        if (isLoading || isSaved) return;
+    const handleToggleLibrary = (event: React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+        event.stopPropagation();
 
-        addBook({ id, title, authors, coverId, firstPublishYear, rating, ratingsCount });
+        if (isLoading) return;
+
+        if(isSaved){
+            removeBook(id);
+        } else {
+            addBook({ id, title, authors, coverId, firstPublishYear, rating, ratingsCount });
+        }
     };
 
     return (
-        <button type="button" onClick={handleAddBook} disabled={isLoading || isSaved}
-            aria-label={isSaved ? "Already in your library" : "Add to library"}
-            title={isSaved ? "Already in your library" : "Add to library"}
-            className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-md backdrop-blur-sm transition-all duration-200 ${
-                isSaved ? "cursor-not-allowed border-olive-400 bg-olive-100/95 text-primary"
-                    : "cursor-pointer border-white/70 bg-white/95 text-olive-800 hover:scale-110 hover:bg-white active:scale-95"}`}>
+        <button type="button" onClick={handleToggleLibrary} disabled={isLoading}
+            aria-label={isSaved ? "Remove from library" : "Add to library"}
+            title={isSaved ? "Remove from library" : "Add to library"}
+            className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-md backdrop-blur-sm transition-all duration-200 cursor-pointer ${
+                isSaved
+                    ? "border-olive-400 bg-olive-100/95 text-primary hover:scale-110 hover:bg-red-100 hover:text-red-600"
+                    : "border-white/70 bg-white/95 text-olive-800 hover:scale-110 hover:bg-white"
+            }`}
+        >
             <Bookmark size={18} strokeWidth={2} fill={isSaved ? "currentColor" : "none"}/>
         </button>
     );

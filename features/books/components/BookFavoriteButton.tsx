@@ -16,9 +16,10 @@ export default function BookFavoriteButton({ id, title, authors = [], coverId, f
     const savedBook = books.find((book) => book.id === id);
     const isFavorite = savedBook?.isFavorite ?? false;
 
-    const handleFavorite = () => {
+    const handleFavorite = (event: React.MouseEvent<HTMLButtonElement>) => {
         if (isLoading) return;
-
+        event.preventDefault();
+        event.stopPropagation();
         if(!savedBook){
             addBook({ id, title, authors, coverId, firstPublishYear });
             return;

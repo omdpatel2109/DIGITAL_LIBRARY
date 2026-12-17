@@ -6,8 +6,9 @@ import { useLibrary } from "@/features/library/hooks/useLibrary";
 import type { ReadingStatus } from "@/features/library/types/libraryType";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import Loader from "@/components/Loader";
+import AddToLibraryButton from "@/features/library/components/AddToLibraryButton";
 import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
-import { Bookmark, Star, Trash2 } from "lucide-react";
+import { Star } from "lucide-react";
 
 type LibraryFilter = "all" | "favorites" | ReadingStatus;
 
@@ -109,15 +110,23 @@ export default function MyLibrary() {
 
                                 {/* Action buttons */}
                                 <div className="absolute bottom-2 right-2 z-10 flex items-center gap-2">
-                                    <button type="button" onClick={() => removeBook(book.id)}
-                                        aria-label="Remove from library"
-                                        title="Remove from library"
-                                        className="flex h-9 w-9 items-center justify-center rounded-full border border-olive-400 bg-olive-100/95 text-primary shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-red-50 cursor-pointer active:scale-95">
-                                        <Bookmark size={18} className="fill-olive-800 "/>
-                                    </button>
-                                    <BookFavoriteButton id={book.id} title={book.title}
-                                        authors={book.authors} coverId={book.coverId}
-                                        firstPublishYear={book.firstPublishYear}/>
+                                    <AddToLibraryButton
+                                        id={book.id}
+                                        title={book.title}
+                                        authors={book.authors}
+                                        coverId={book.coverId}
+                                        firstPublishYear={book.firstPublishYear}
+                                        rating={book.rating}
+                                        ratingsCount={book.ratingsCount}
+                                    />
+
+                                    <BookFavoriteButton
+                                        id={book.id}
+                                        title={book.title}
+                                        authors={book.authors}
+                                        coverId={book.coverId}
+                                        firstPublishYear={book.firstPublishYear}
+                                    />
                                 </div>
                             </div>
 
