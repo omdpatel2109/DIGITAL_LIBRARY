@@ -9,7 +9,7 @@ import FeaturedBooks from "./FeaturedBooks";
 export default function Home() {
     const fiction = useBooksBySubject("fiction", 10);
     const fantasy = useBooksBySubject("fantasy", 8);
-    const scienceFiction = useBooksBySubject("science_fiction", 9);
+    const scienceFiction = useBooksBySubject("science_fiction", 8);
 
     return (
         <div className="space-y-5">
@@ -19,7 +19,7 @@ export default function Home() {
                     Welcome to BookNest
                 </h1>
 
-                <p className="mt-2 text-olive-600">
+                <p className="mt-2 text-primary">
                     Discover books, explore new stories, and build your
                     personal reading collection.
                 </p>
@@ -47,4 +47,3 @@ export default function Home() {
         </div>
     );
 }
-

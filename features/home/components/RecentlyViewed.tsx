@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import BookCard from "@/features/books/components/BookCard";
 import type { RecentlyViewedBook } from "@/features/home/types/homeTypes";
 import { getRecentlyViewedBooks } from "@/features/home/utils/recentlyViewedStorage";

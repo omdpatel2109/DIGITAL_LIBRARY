@@ -14,6 +14,7 @@ import { useBookAuthors } from "@/features/books/hooks/useBookAuthors";
 import { useBookEditions } from "@/features/books/hooks/useBookEditions";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import { addRecentlyViewedBook } from "@/features/home/utils/recentlyViewedStorage";
+import ErrorMessage from "@/components/ErrorMessage";
 
 export default function BookDetails() {
     const params = useParams<{ id: string }>();
@@ -49,9 +50,7 @@ export default function BookDetails() {
     if(isError || !book){
         return (
             <div>
-                <p className="text-red-600">
-                    Failed to load book details.
-                </p>
+                <ErrorMessage message={"Failed to load book details."} />
 
                 <Link
                     href="/home"
@@ -89,13 +88,13 @@ export default function BookDetails() {
     return (
         <div>
             {/* Back button */}
-            <Link href="/home" className="mb-6 inline-flex items-center gap-2 text-primary hover:underline">
+            <Link href="/home" className="mb-2 inline-flex items-center gap-2 text-primary hover:underline">
                 <ArrowLeft size={18} />
                 Back to Home
             </Link>
 
             {/* Book information */}
-            <div className="grid gap-8 md:grid-cols-[250px_1fr]">
+            <div className="grid gap-8 md:grid-cols-[250px_1fr] rounded-xl border border-olive-200 bg-white p-5 shadow-sm ">
 
                 {/* Book cover */}
                 <div className="relative aspect-[2/3] w-full max-w-[250px] overflow-hidden rounded-xl bg-olive-100">

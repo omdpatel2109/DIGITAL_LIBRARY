@@ -46,9 +46,15 @@ export default function BookSection({title, query}: {
                         const workId = book.key.split("/").pop() ?? "";
 
                         return (
-                            <BookCard key={book.key} id={workId}
+                            <BookCard
+                                key={book.key}
+                                id={workId}
                                 title={book.title}
-                                coverId={book.cover_id}/>
+                                authors={book.authors?.map((author) => author.name) ?? []}
+                                coverId={book.cover_id}
+                                rating={book.ratings_average}
+                                ratingsCount={book.ratings_count}
+                            />
                         );
                     })}
                 </div>

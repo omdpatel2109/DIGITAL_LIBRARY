@@ -71,6 +71,12 @@ export interface SubjectBook {
     title: string;
     edition_count?: number;
     cover_id?: number;
+    authors?: {
+        name: string;
+        key: string;
+    }[];
+    ratings_average?: number;
+    ratings_count?: number;
 }
 
 export interface SubjectBooksResponse {

@@ -9,6 +9,7 @@ import ExploreBooks from "@/features/explore/components/ExploreBooks";
 import type {BookSearchType, BookSortOption} from "@/features/books/types/bookType";
 import type { ViewMode } from "@/features/explore/types/exploreTypes";
 import { getRecentSearches, saveRecentSearch, clearRecentSearches } from "@/features/explore/utils/recentSearchStorage";
+import EmptyState from "@/components/EmptyState";
 const BOOKS_PER_PAGE = 20;
 
 export default function Explore() {
@@ -184,16 +185,8 @@ export default function Explore() {
 
             {/* Initial Empty State */}
             {!search && (
-                <div className="rounded-xl border border-dashed border-olive-300 bg-olive-100/50 py-16 text-center">
-                    <SlidersHorizontal size={36}
-                        className="mx-auto mb-3 text-olive-500"/>
-                    <h2 className="text-lg font-semibold text-primary">
-                        Find your next favourite book
-                    </h2>
-                    <p className="mt-2 text-sm text-olive-600">
-                        Enter a book title, author, or ISBN to get started.
-                    </p>
-                </div>
+                <EmptyState title={"Find your next favourite book"} 
+                description="Enter a book title, author, or ISBN to get started."/>
             )}
         </div>
     );

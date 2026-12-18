@@ -33,8 +33,8 @@ export default function BookFavoriteButton({ id, title, authors = [], coverId, f
             aria-label={ isFavorite ? "Remove from favorites" : "Add to favorites"}
             title={isFavorite ? "Remove from favorites" : "Add to favorites"}
             className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${
-                isFavorite ? "border-red-200 bg-red-50/95 text-red-600 hover:bg-red-100"
-                    : "border-white/70 bg-white/95 text-olive-700 hover:bg-white"}`}>
+                isFavorite ? "border-red-300 bg-red-100 text-red-600 hover:bg-red-100"
+                    : "border-red-300 bg-red-100 text-red-700 hover:bg-red-200"}`}>
             <Heart size={18} strokeWidth={2} fill={isFavorite ? "currentColor" : "none"}/>
         </button>
     );

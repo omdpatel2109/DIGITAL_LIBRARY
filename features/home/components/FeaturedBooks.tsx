@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Loader from "@/components/Loader";
 import BookCard from "@/features/books/components/BookCard";
 import { usePopularBooks } from "@/features/books/hooks/usePopularBooks";
+import ErrorMessage from "@/components/ErrorMessage";
 
 export default function FeaturedBooks() {
     const { data, isLoading, isError } = usePopularBooks(10);
@@ -28,10 +29,7 @@ export default function FeaturedBooks() {
                 <h2 className="mb-3 text-2xl font-bold text-primary">
                     Featured & Popular Books
                 </h2>
-
-                <p className="text-red-600">
-                    Failed to load popular books. Please try again later.
-                </p>
+                <ErrorMessage message={"Failed to load popular books. Please try again later."}/>
             </section>
         );
     }
@@ -42,7 +40,7 @@ export default function FeaturedBooks() {
         <section>
             <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
-                    <h2 className="text-2xl font-bold text-primary">
+                    <h2 className="text-xl font-bold text-primary">
                         Featured & Popular Books
                     </h2>
 

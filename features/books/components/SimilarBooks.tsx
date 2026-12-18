@@ -2,6 +2,7 @@
 import BookCard from "@/features/books/components/BookCard";
 import Loader from "@/components/Loader";
 import { useSimilarBooks } from "@/features/books/hooks/useSimilarBooks";
+import ErrorMessage from "@/components/ErrorMessage";
 
 interface SimilarBooksProps {
     subjects: string[];
@@ -25,9 +26,7 @@ export default function SimilarBooks({subjects, currentBookId }: SimilarBooksPro
             {isLoading && <Loader />}
 
             {isError && (
-                <p className="mt-3 text-sm text-red-600">
-                    Unable to load similar books.
-                </p>
+                <ErrorMessage message={"Unable to load similar books."} />
             )}
 
             {!isLoading && !isError && books.length === 0 && (

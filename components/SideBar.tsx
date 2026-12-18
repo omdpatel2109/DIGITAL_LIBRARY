@@ -17,7 +17,7 @@ export default function SideBar() {
     const [isExpanded, setIsExpanded] = useState(true);
 
     return (
-        <div className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-olive-300 bg-olive-200 transition-all duration-300 ${isExpanded ? "w-64" : "w-20"}`}>
+        <div className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-olive-300 bg-olive-200 transition-all duration-300 ${isExpanded ? "w-60" : "w-20"}`}>
             {/* Logo Section */}
             <div className={`flex min-h-20 items-center border-b border-olive-300 ${
                 isExpanded ? "justify-between px-5" : "flex-row justify-center gap-2 py-3"}`}>

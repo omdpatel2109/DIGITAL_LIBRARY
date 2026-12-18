@@ -100,9 +100,7 @@ export default function BookCard({
                     </h3>
 
                     <p className="mt-1 line-clamp-1 text-sm text-olive-600">
-                        {authors.length > 0
-                            ? authors.join(", ")
-                            : "Unknown author"}
+                        {authors.length > 0 ? authors.join(", ") : "Unknown author"}
                     </p>
 
                     <p className="mt-1 text-xs text-olive-500">

@@ -34,9 +34,8 @@ export default function AddToLibraryButton({id, title, authors = [], coverId, fi
             aria-label={isSaved ? "Remove from library" : "Add to library"}
             title={isSaved ? "Remove from library" : "Add to library"}
             className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-md backdrop-blur-sm transition-all duration-200 cursor-pointer ${
-                isSaved
-                    ? "border-olive-400 bg-olive-100/95 text-primary hover:scale-110 hover:bg-red-100 hover:text-red-600"
-                    : "border-white/70 bg-white/95 text-olive-800 hover:scale-110 hover:bg-white"
+                isSaved ? "border-olive-400 bg-olive-100/95 text-primary hover:scale-110 hover:bg-olive-100 hover:text-olive-600"
+                    : "border-olive-400 bg-olive-100/95 text-olive-800 hover:scale-110 hover:bg-white"
             }`}
         >
             <Bookmark size={18} strokeWidth={2} fill={isSaved ? "currentColor" : "none"}/>

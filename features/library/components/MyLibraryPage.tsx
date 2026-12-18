@@ -9,6 +9,7 @@ import Loader from "@/components/Loader";
 import AddToLibraryButton from "@/features/library/components/AddToLibraryButton";
 import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
 import { Star } from "lucide-react";
+import EmptyState from "@/components/EmptyState";
 
 type LibraryFilter = "all" | "favorites" | ReadingStatus;
 
@@ -73,22 +74,14 @@ export default function MyLibrary() {
 
             {/* Book list */}
             {filteredBooks.length === 0 ? (
-                <div className="rounded-xl bg-white p-8 text-center dark:bg-slate-900">
-                    <h2 className="text-lg font-semibold text-olive-800 dark:text-white">
-                        {books.length === 0
-                            ? "Your library is empty"
-                            : "No books found"}
-                    </h2>
-
-                    <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                        {books.length === 0
-                            ? "Explore books and add them to your library."
-                            : "There are no books in this reading category yet."}
-                    </p>
+                <div className="">
+                    <EmptyState 
+                    title={books.length===0 ? "Your library is empty." : "No books found."}
+                    description={books.length===0 ? "Explore books and add them to your library." : "There are no books in this reading category yet."}
+                    />
 
                     {books.length === 0 && (
-                        <Link href="/explore"
-                            className="mt-4 inline-block rounded-lg bg-olive-700 px-5 py-2 text-sm font-medium text-white hover:bg-olive-800">
+                        <Link href="/explore" className="mt-4 inline-block rounded-lg bg-olive-700 px-5 py-2 text-sm font-medium text-white hover:bg-olive-800">
                             Explore Books
                         </Link>
                     )}
@@ -97,8 +90,7 @@ export default function MyLibrary() {
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
 
                     {filteredBooks.map((book) => (
-                        <div key={book.id}
-                            className="flex h-full flex-col overflow-hidden rounded-xl border border-olive-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                        <div key={book.id} className="flex h-full flex-col overflow-hidden rounded-xl border border-olive-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
                             {/* Book cover */}
                             <div className="relative aspect-[2/3] overflow-hidden bg-olive-100">
                                 <Link href={`/books/${book.id}`} className="absolute inset-0">
@@ -140,8 +132,7 @@ export default function MyLibrary() {
                                     </Link>
 
                                     <p className="mt-1 line-clamp-1 text-sm text-gray-500 dark:text-gray-400">
-                                        {book.authors.length > 0 ? book.authors.join(", ")
-                                            : "Unknown author"}
+                                        {book.authors.length > 0 ? book.authors : "Unknown author"}
                                     </p>
 
                                     <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -149,21 +140,15 @@ export default function MyLibrary() {
                                     </p>
 
                                     <div className="mt-2 flex items-center gap-1 text-sm">
-                                        <Star
-                                            size={15}
-                                            className="fill-yellow-400 text-yellow-500"
-                                        />
+                                        <Star size={15} className="fill-yellow-400 text-yellow-500"/>
 
                                         <span className="font-medium text-olive-800 dark:text-white">
-                                            {book.rating !== undefined
-                                                ? book.rating.toFixed(1)
-                                                : "N/A"}
+                                            {book.rating !== undefined ? book.rating.toFixed(1): "N/A"}
                                         </span>
 
                                         <span className="text-xs text-gray-500 dark:text-gray-400">
                                             ({book.ratingsCount !== undefined
-                                                ? `${book.ratingsCount.toLocaleString()} ratings`
-                                                : "No ratings"})
+                                                ? `${book.ratingsCount.toLocaleString()} ratings` : "No ratings"})
                                         </span>
                                     </div>
                                 </div>
