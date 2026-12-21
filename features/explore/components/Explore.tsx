@@ -132,7 +132,7 @@ export default function Explore() {
         <div className="space-y-5">
             {/* Page Heading */}
             <section>
-                <h1 className="text-3xl font-bold text-primary">
+                <h1 className="text-3xl font-bold text-olive-800">
                     Explore Books
                 </h1>
                 <p className="mt-2 text-olive-600">

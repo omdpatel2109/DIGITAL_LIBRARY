@@ -1,7 +1,10 @@
+
+import AnalyticsDashboard from "@/features/analytics/components/AnalyticsDashboard";
+
 export default function Analytics() {
     return (
-        <div className="flex h-screen w-full overflow-hidden bg-gray-100 dark:bg-slate-950">
-            hii
+        <div className="space-y-10">
+            <AnalyticsDashboard />
         </div>
     );
 }

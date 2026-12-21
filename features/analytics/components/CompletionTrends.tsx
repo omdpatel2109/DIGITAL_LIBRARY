@@ -1,0 +1,60 @@
+
+"use client";
+
+import {
+    LineChart,
+    Line,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    ResponsiveContainer,
+} from "recharts";
+
+interface CompletionTrendsProps {
+    data: {
+        month: string;
+        books: number;
+    }[];
+}
+
+export default function CompletionTrends({
+    data,
+}: CompletionTrendsProps) {
+    const hasData = data.some((item) => item.books > 0);
+
+    return (
+        <div className="rounded-xl border border-olive-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <h2 className="mb-5 text-lg font-semibold text-gray-800 dark:text-white">
+                Reading Completion Trends
+            </h2>
+
+            {!hasData ? (
+                <div className="flex h-64 items-center justify-center text-sm text-gray-500 dark:text-slate-400">
+                    No reading completion trends available.
+                </div>
+            ) : (
+                <ResponsiveContainer width="100%" height={280}>
+                    <LineChart data={data}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
+
+                        <XAxis dataKey="month" />
+                        <YAxis allowDecimals={false} />
+
+                        <Tooltip />
+
+                        <Line
+                            type="monotone"
+                            dataKey="books"
+                            name="Total Completed Books"
+                            stroke="#718B65"
+                            strokeWidth={3}
+                            dot={{ r: 4 }}
+                            activeDot={{ r: 6 }}
+                        />
+                    </LineChart>
+                </ResponsiveContainer>
+            )}
+        </div>
+    );
+}

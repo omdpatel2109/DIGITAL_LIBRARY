@@ -2,7 +2,7 @@
 import { Clock } from "lucide-react";
 import type { RecentSearchesProps } from "@/features/explore/types/exploreTypes";
 
-export default function RecentSearches({recentSearches,onSelectSearch,onClearHistory}: RecentSearchesProps){
+export default function RecentSearches({recentSearches, onSelectSearch, onClearHistory}: RecentSearchesProps){
 
     if(recentSearches.length === 0){
         return null;

@@ -81,7 +81,7 @@ export default function LoginForm() {
 
                 <form onSubmit={formik.handleSubmit} className="space-y-5">
                     {/* Username */}
-                    <div>
+                    <div> 
                         <label htmlFor="username"
                             className="mb-1.5 block text-sm font-medium text-primary">
                             Username
@@ -90,8 +90,7 @@ export default function LoginForm() {
                         <input id="username" name="username" type="text"
                             placeholder="Enter your username"
                             value={formik.values.username}
-                            onChange={formik.handleChange}
-                            onBlur={formik.handleBlur}
+                            onChange={formik.handleChange} onBlur={formik.handleBlur}
                             className="w-full rounded-md border border-olive-300 bg-white px-3 py-3 text-sm outline-none placeholder:text-olive-500 focus:border-primary focus:ring-2 focus:ring-primary/10"/>
 
                         {formik.touched.username && formik.errors.username && (

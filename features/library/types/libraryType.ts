@@ -11,6 +11,7 @@ export interface LibraryBook {
     firstPublishYear?: number;
     rating?: number;
     ratingsCount?: number;
+    genres?: string[];
     status: ReadingStatus;
     isFavorite: boolean;
     collectionIds: string[];

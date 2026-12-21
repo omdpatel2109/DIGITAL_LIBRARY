@@ -2,9 +2,7 @@ import { Suspense } from "react";
 import SideBar from "@/components/SideBar";
 import Header from "@/components/Header";
 
-export default function DashboardLayout({ children }: {
-    children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: {children: React.ReactNode;}){
     return (
         <div className="flex h-screen w-full bg-gray-100 dark:bg-slate-950 overflow-hidden">
             <div className="relative z-20">

@@ -1,6 +1,9 @@
 import type { LibraryBook } from "@/features/library/types/libraryType";
 
 const LIBRARY_STORAGE_KEY = "booknest-library";
+function notifyDataUpdated() {
+    window.dispatchEvent(new Event("booknest-data-updated"));
+}
 
 // Get all saved books
 export function getLibraryBooks(): LibraryBook[] {
@@ -35,6 +38,7 @@ export function addBookToLibrary(book: Omit<LibraryBook, "status" | "isFavorite"
     const updatedBooks = [...books, newBook];
 
     localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(updatedBooks));
+    notifyDataUpdated();
 
     return updatedBooks;
 }
@@ -46,6 +50,7 @@ export function removeBookFromLibrary(id: string): LibraryBook[] {
     const updatedBooks = books.filter((book) => book.id !== id);
 
     localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(updatedBooks));
+    notifyDataUpdated();
 
     return updatedBooks;
 }
@@ -60,6 +65,7 @@ export function updateLibraryBook(id: string, updates: Partial<Pick<LibraryBook,
     );
 
     localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(updatedBooks));
+    notifyDataUpdated();
 
     return updatedBooks;
 }
