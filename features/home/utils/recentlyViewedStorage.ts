@@ -21,7 +21,6 @@ export function getRecentlyViewedBooks(): RecentlyViewedBook[] {
 }
 
 // Save recently viewed book
-
 export function addRecentlyViewedBook(
     book: Omit<RecentlyViewedBook, "viewedAt">
 ): RecentlyViewedBook[] {

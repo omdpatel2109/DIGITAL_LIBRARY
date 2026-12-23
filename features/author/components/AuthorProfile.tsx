@@ -292,7 +292,7 @@ export default function AuthorProfile({ authorId }: AuthorProfileProps) {
                         <button type="button" onClick={() =>
                                 setPage((current) => current - 1)
                             } disabled={page === 1 || worksLoading}
-                            className="rounded-lg border border-olive-300 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-white">
+                            className="rounded-lg border border-olive-300 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-white cursor-pointer ">
                             Previous
                         </button>
                         <span className="text-sm text-gray-600 dark:text-gray-300">
@@ -301,7 +301,7 @@ export default function AuthorProfile({ authorId }: AuthorProfileProps) {
                         <button type="button" onClick={() =>
                                 setPage((current) => current + 1)
                             } disabled={page >= totalPages || worksLoading}
-                            className="rounded-lg border border-olive-300 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-white">
+                            className="rounded-lg border border-olive-300 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-white cursor-pointer">
                             Next
                         </button>
                     </div>

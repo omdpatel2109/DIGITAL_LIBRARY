@@ -126,6 +126,7 @@ export default function Explore() {
 
     // Calculate total pages
     const totalPages = data ? Math.ceil(data.numFound / BOOKS_PER_PAGE): 0;
+    const hasActiveFilters = Boolean(genre || language || yearFrom || yearTo || sort !== "relevance");
 
     return (
 
@@ -150,8 +151,7 @@ export default function Explore() {
                     setGenre(value);
                     setPage(1);
                 }}
-                language={language}
-                setLanguage={(value) => {
+                language={language} setLanguage={(value) => {
                     setLanguage(value);
                     setPage(1);
                 }}
@@ -167,10 +167,8 @@ export default function Explore() {
                     setSort(value);
                     setPage(1);
                 }}
-                viewMode={viewMode}
-                setViewMode={setViewMode}
-                onSearch={handleSearch}
-                onClearFilters={handleClearFilters}
+                viewMode={viewMode} setViewMode={setViewMode}
+                onSearch={handleSearch} onClearFilters={handleClearFilters}
             />
 
             {/* Recent Searches */}
@@ -178,15 +176,25 @@ export default function Explore() {
                 onClearHistory={handleClearHistory}/>
 
             {/* Book Results */}
-            <ExploreBooks data={data} isLoading={isLoading} isFetching={isFetching}
-                isError={isError} errorMessage={error?.message ?? "Something went wrong."}
-                search={search} viewMode={viewMode}
-                page={page} totalPages={totalPages} setPage={setPage}/>
+            {(search || hasActiveFilters) && (
+                <ExploreBooks
+                    data={data}
+                    isLoading={isLoading}
+                    isFetching={isFetching}
+                    isError={isError}
+                    errorMessage={error?.message ?? "Something went wrong."}
+                    search={search}
+                    viewMode={viewMode}
+                    page={page}
+                    totalPages={totalPages}
+                    setPage={setPage}
+                />
+            )}
 
             {/* Initial Empty State */}
-            {!search && (
-                <EmptyState title={"Find your next favourite book"} 
-                description="Enter a book title, author, or ISBN to get started."/>
+            {!search && !hasActiveFilters && (
+                <EmptyState title="Find your next favourite book"
+                    description="Enter a book title, author, or ISBN, or apply filters to discover books."/>
             )}
         </div>
     );

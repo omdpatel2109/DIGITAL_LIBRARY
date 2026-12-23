@@ -107,3 +107,10 @@ export interface BookSearchOptions {
     page?: number;
     limit?: number;
 }
+
+export interface BookRatingsResponse {
+    summary: {
+        average?: number;
+        count?: number;
+    };
+}

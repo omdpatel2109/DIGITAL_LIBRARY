@@ -61,7 +61,7 @@ export default function LoginForm() {
             </div>
 
             {/* Login Form Section */}
-            <div className="mx-auto w-full max-w-md">
+            <div className="mx-auto w-full max-w-md ">
                 <div className="mb-8 flex items-center justify-center gap-2">
                     <BookOpen className="h-8 w-8 text-primary" />
                     <span className="text-5xl font-semibold text-primary">

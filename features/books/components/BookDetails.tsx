@@ -15,6 +15,7 @@ import { useBookEditions } from "@/features/books/hooks/useBookEditions";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import { addRecentlyViewedBook } from "@/features/home/utils/recentlyViewedStorage";
 import ErrorMessage from "@/components/ErrorMessage";
+import { useBookRatings } from "@/features/books/hooks/useBookRatings";
 
 export default function BookDetails() {
     const params = useParams<{ id: string }>();
@@ -32,16 +33,23 @@ export default function BookDetails() {
     const coverId = book?.covers?.[0];
     const authorNamesKey = JSON.stringify(authorNames);
 
+    const { data: ratings } = useBookRatings(workId);
+
+    const rating = ratings?.summary?.average;
+    const ratingsCount = ratings?.summary?.count;
+
+    const publicationYear = firstEdition?.publish_date
+        ? Number(firstEdition.publish_date.match(/\d{4}/)?.[0])
+        : undefined;
+
     // Save recently viewed book after author information has loaded
     useEffect(() => {
         if (!book?.title || !workId || authorsLoading) {
             return;
         }
 
-        addRecentlyViewedBook({ id: workId, title: book.title,
-            authors: JSON.parse(authorNamesKey) as string[], coverId,
-        });
-    }, [ workId, book?.title, authorsLoading, authorNamesKey, coverId ]);
+        addRecentlyViewedBook({ id: workId, title: book.title, authors: JSON.parse(authorNamesKey) as string[], coverId, firstPublishYear: publicationYear, rating, ratingsCount });
+    }, [ workId, book?.title, authorsLoading, authorNamesKey, coverId, publicationYear, rating, ratingsCount ]);
 
     if (isLoading) {
         return <Loader />;
@@ -215,6 +223,9 @@ export default function BookDetails() {
                             title={book.title}
                             authors={authorNames}
                             coverId={coverId}
+                            firstPublishYear={publicationYear}
+                            rating={rating}
+                            ratingsCount={ratingsCount}
                         />
 
                         <BookFavoriteButton

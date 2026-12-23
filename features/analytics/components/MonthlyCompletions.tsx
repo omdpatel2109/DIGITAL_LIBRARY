@@ -1,15 +1,5 @@
-
 "use client";
-
-import {
-    BarChart,
-    Bar,
-    XAxis,
-    YAxis,
-    CartesianGrid,
-    Tooltip,
-    ResponsiveContainer,
-} from "recharts";
+import {BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer} from "recharts";
 
 interface MonthlyCompletionsProps {
     data: {
@@ -18,9 +8,7 @@ interface MonthlyCompletionsProps {
     }[];
 }
 
-export default function MonthlyCompletions({
-    data,
-}: MonthlyCompletionsProps) {
+export default function MonthlyCompletions({ data }: MonthlyCompletionsProps) {
     const hasData = data.some((item) => item.books > 0);
 
     return (

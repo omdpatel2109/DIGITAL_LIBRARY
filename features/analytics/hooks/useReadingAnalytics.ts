@@ -1,16 +1,8 @@
-
 "use client";
-
 import { useEffect, useState } from "react";
 import { getLibraryBooks } from "@/features/library/utils/libraryStorage";
-import {
-    getReadingProgress,
-    getReadingGoal,
-} from "@/features/tracker/utils/trackerStorage";
-import {
-    calculateAnalytics,
-    type AnalyticsData,
-} from "@/features/analytics/utils/analyticsUtils";
+import { getReadingProgress, getReadingGoal } from "@/features/tracker/utils/trackerStorage";
+import { calculateAnalytics, type AnalyticsData } from "@/features/analytics/utils/analyticsUtils";
 
 const emptyAnalytics: AnalyticsData = calculateAnalytics([], [], null);
 

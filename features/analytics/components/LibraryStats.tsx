@@ -1,10 +1,4 @@
-
-import {
-    BookOpen,
-    BookCheck,
-    BookMarked,
-    BookPlus,
-} from "lucide-react";
+import { BookOpen, BookCheck, BookMarked, BookPlus } from "lucide-react";
 
 interface LibraryStatsProps {
     totalBooks: number;
@@ -13,12 +7,7 @@ interface LibraryStatsProps {
     wantToRead: number;
 }
 
-export default function LibraryStats({
-    totalBooks,
-    completedBooks,
-    currentlyReading,
-    wantToRead,
-}: LibraryStatsProps) {
+export default function LibraryStats({totalBooks, completedBooks, currentlyReading, wantToRead}: LibraryStatsProps) {
     const stats = [
         {
             title: "Total Books",
@@ -48,10 +37,8 @@ export default function LibraryStats({
                 const Icon = stat.icon;
 
                 return (
-                    <div
-                        key={stat.title}
-                        className="rounded-xl border border-olive-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900"
-                    >
+                    <div key={stat.title}
+                        className="rounded-xl border border-olive-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-gray-500 dark:text-slate-400">

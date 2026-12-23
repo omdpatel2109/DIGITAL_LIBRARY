@@ -1,14 +1,5 @@
-
 "use client";
-
-import {
-    PieChart,
-    Pie,
-    Cell,
-    ResponsiveContainer,
-    Tooltip,
-    Legend,
-} from "recharts";
+import {PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
 
 interface ReadingStatusChartProps {
     data: {
@@ -19,9 +10,7 @@ interface ReadingStatusChartProps {
 
 const COLORS = ["#A3A3A3", "#A3A86B", "#718B65"];
 
-export default function ReadingStatusChart({
-    data,
-}: ReadingStatusChartProps) {
+export default function ReadingStatusChart({ data }: ReadingStatusChartProps) {
     const hasData = data.some((item) => item.value > 0);
 
     return (
@@ -37,20 +26,12 @@ export default function ReadingStatusChart({
             ) : (
                 <ResponsiveContainer width="100%" height={280}>
                     <PieChart>
-                        <Pie
-                            data={data}
-                            dataKey="value"
-                            nameKey="name"
-                            cx="50%"
-                            cy="50%"
-                            outerRadius={90}
-                            paddingAngle={3}
-                        >
+                        <Pie data={data} dataKey="value" nameKey="name"
+                            cx="50%" cy="50%"
+                            outerRadius={90} paddingAngle={3}>
                             {data.map((item, index) => (
-                                <Cell
-                                    key={item.name}
-                                    fill={COLORS[index % COLORS.length]}
-                                />
+                                <Cell key={item.name}
+                                    fill={COLORS[index % COLORS.length]}/>
                             ))}
                         </Pie>
 

@@ -1,4 +1,3 @@
-
 import type { LibraryBook, ReadingStatus } from "@/features/library/types/libraryType";
 import type { ReadingProgress, ReadingGoal } from "@/features/tracker/types/trackerType";
 
@@ -23,29 +22,16 @@ const statusLabels: Record<ReadingStatus, string> = {
     completed: "Completed",
 };
 
-export function calculateAnalytics(
-    books: LibraryBook[],
-    progressRecords: ReadingProgress[],
-    goal: ReadingGoal | null
-): AnalyticsData {
+export function calculateAnalytics(books: LibraryBook[], progressRecords: ReadingProgress[],goal: ReadingGoal | null): AnalyticsData {
     const currentYear = new Date().getFullYear();
 
-    const completedBooks = books.filter(
-        book => book.status === "completed"
-    ).length;
-
-    const currentlyReading = books.filter(
-        book => book.status === "currently-reading"
-    ).length;
-
-    const wantToRead = books.filter(
-        book => book.status === "want-to-read"
-    ).length;
+    const completedBooks = books.filter(book => book.status === "completed").length;
+    const currentlyReading = books.filter(book => book.status === "currently-reading").length;
+    const wantToRead = books.filter(book => book.status === "want-to-read").length;
 
     // Total pages currently read across all saved progress records
     const totalPagesRead = progressRecords.reduce(
-        (total, progress) => total + Math.max(0, progress.currentPage),
-        0
+        (total, progress) => total + Math.max(0, progress.currentPage), 0
     );
 
     // Count completed books by month
@@ -86,7 +72,7 @@ export function calculateAnalytics(
         book.genres?.forEach(genre => {
             const cleanedGenre = genre.trim();
 
-            if (cleanedGenre) {
+            if(cleanedGenre){
                 genreCounts[cleanedGenre] =
                     (genreCounts[cleanedGenre] || 0) + 1;
             }
@@ -110,8 +96,7 @@ export function calculateAnalytics(
     });
 
     // Annual reading goal
-    const validGoal =
-        goal?.year === currentYear ? goal : null;
+    const validGoal = goal?.year === currentYear ? goal : null;
 
     const completedThisYear = progressRecords.filter(progress => {
         if (!progress.completionDate) return false;
@@ -119,37 +104,22 @@ export function calculateAnalytics(
         return (
             new Date(`${progress.completionDate}T00:00:00`).getFullYear() ===
             currentYear &&
-            books.some(
-                book =>
-                    book.id === progress.bookId &&
-                    book.status === "completed"
+            books.some( book =>
+                book.id === progress.bookId &&
+                book.status === "completed"
             )
         );
     }).length;
 
-    const goalProgress = validGoal
-        ? Math.min(
-            100,
+    const goalProgress = validGoal ? Math.min( 100,
             Math.round((completedThisYear / validGoal.targetBooks) * 100)
-        )
+        ) : 0;
+
+    const remainingBooks = validGoal ? Math.max(0, validGoal.targetBooks - completedThisYear)
         : 0;
 
-    const remainingBooks = validGoal
-        ? Math.max(0, validGoal.targetBooks - completedThisYear)
-        : 0;
-
-    return {
-        totalBooks: books.length,
-        completedBooks,
-        currentlyReading,
-        wantToRead,
-        totalPagesRead,
-        monthlyCompletions,
-        statusDistribution,
-        genreStats,
-        completionTrends,
-        goal: validGoal,
-        goalProgress,
-        remainingBooks,
+    return { totalBooks: books.length, completedBooks, currentlyReading,
+        wantToRead, totalPagesRead, monthlyCompletions, statusDistribution,
+        genreStats, completionTrends, goal: validGoal, goalProgress, remainingBooks,
     };
 }

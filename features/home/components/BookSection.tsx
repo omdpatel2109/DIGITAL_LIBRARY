@@ -34,31 +34,28 @@ export default function BookSection({title, query}: {
                 <ErrorMessage message={error.message} />
             )}
 
-            {!isLoading && !isError && data?.works?.length === 0 && (
+            {!isLoading && !isError && data?.docs?.length === 0 && (
                 <p className="py-5 text-sm text-olive-600">
                     No books found in this category.
                 </p>
             )}
 
-            {data?.works && data.works.length > 0 && (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-                    {data.works.map((book) => {
-                        const workId = book.key.split("/").pop() ?? "";
-
-                        return (
-                            <BookCard
-                                key={book.key}
-                                id={workId}
-                                title={book.title}
-                                authors={book.authors?.map((author) => author.name) ?? []}
-                                coverId={book.cover_id}
-                                rating={book.ratings_average}
-                                ratingsCount={book.ratings_count}
-                            />
-                        );
-                    })}
-                </div>
-            )}
+            {data?.docs && data.docs.length > 0 && (
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+                {data.docs.map((book) => (
+                    <BookCard
+                        key={book.key}
+                        id={book.key}
+                        title={book.title}
+                        authors={book.author_name ?? []}
+                        coverId={book.cover_i}
+                        year={book.first_publish_year}
+                        rating={book.ratings_average}
+                        ratingsCount={book.ratings_count}
+                    />
+                ))}
+            </div>
+        )}
         </section>
     );
 }

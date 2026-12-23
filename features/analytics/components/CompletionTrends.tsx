@@ -1,16 +1,5 @@
-
 "use client";
-
-import {
-    LineChart,
-    Line,
-    XAxis,
-    YAxis,
-    CartesianGrid,
-    Tooltip,
-    ResponsiveContainer,
-} from "recharts";
-
+import {LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer} from "recharts";
 interface CompletionTrendsProps {
     data: {
         month: string;
@@ -18,9 +7,7 @@ interface CompletionTrendsProps {
     }[];
 }
 
-export default function CompletionTrends({
-    data,
-}: CompletionTrendsProps) {
+export default function CompletionTrends({ data }: CompletionTrendsProps) {
     const hasData = data.some((item) => item.books > 0);
 
     return (
@@ -43,8 +30,7 @@ export default function CompletionTrends({
 
                         <Tooltip />
 
-                        <Line
-                            type="monotone"
+                        <Line type="monotone"
                             dataKey="books"
                             name="Total Completed Books"
                             stroke="#718B65"

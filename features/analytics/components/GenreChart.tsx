@@ -1,15 +1,5 @@
-
 "use client";
-
-import {
-    BarChart,
-    Bar,
-    XAxis,
-    YAxis,
-    CartesianGrid,
-    Tooltip,
-    ResponsiveContainer,
-} from "recharts";
+import {BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer} from "recharts";
 
 interface GenreChartProps {
     data: {
@@ -36,25 +26,20 @@ export default function GenreChart({ data }: GenreChartProps) {
                     <BarChart
                         data={topGenres}
                         layout="vertical"
-                        margin={{ left: 10, right: 15 }}
-                    >
+                        margin={{ left: 10, right: 15 }}>
                         <CartesianGrid strokeDasharray="3 3" horizontal={false} />
 
                         <XAxis type="number" allowDecimals={false} />
-                        <YAxis
-                            type="category"
+                        <YAxis type="category"
                             dataKey="genre"
-                            width={100}
-                        />
+                            width={100}/>
 
                         <Tooltip />
 
-                        <Bar
-                            dataKey="books"
+                        <Bar dataKey="books"
                             name="Books"
                             fill="#89945E"
-                            radius={[0, 5, 5, 0]}
-                        />
+                            radius={[0, 5, 5, 0]}/>
                     </BarChart>
                 </ResponsiveContainer>
             )}

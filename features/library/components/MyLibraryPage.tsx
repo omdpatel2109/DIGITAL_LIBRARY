@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLibrary } from "@/features/library/hooks/useLibrary";
 import type { ReadingStatus } from "@/features/library/types/libraryType";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
@@ -16,6 +16,8 @@ type LibraryFilter = "all" | "favorites" | ReadingStatus;
 export default function MyLibrary() {
     const { books, isLoading, updateBook, removeBook } = useLibrary();
     const [selectedFilter, setSelectedFilter] = useState<LibraryFilter>("all");
+    const BOOKS_PER_PAGE = 10;
+    const [currentPage, setCurrentPage] = useState(1);
 
     const filteredBooks = books.filter((book) => {
         if(selectedFilter === "all"){
@@ -28,6 +30,17 @@ export default function MyLibrary() {
 
         return book.status === selectedFilter;
     });
+
+    const totalPages = Math.ceil(filteredBooks.length / BOOKS_PER_PAGE);
+    const startIndex = (currentPage - 1) * BOOKS_PER_PAGE;
+    const currentBooks = filteredBooks.slice(startIndex, startIndex + BOOKS_PER_PAGE);
+    const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
+    // Reset to page 1 if the current page becomes invalid.
+    useEffect(() => {
+        if(currentPage > Math.max(1, totalPages)){
+            setCurrentPage(Math.max(1, totalPages));
+        }
+    }, [currentPage, totalPages]);
 
     const filters: { label: string; value: LibraryFilter }[] = [
         { label: "All Books", value: "all" },
@@ -45,31 +58,32 @@ export default function MyLibrary() {
 
     return (
         <div className="space-y-10">
-
             {/* Page heading */}
-            <div className="mb-6">
-                <h1 className="text-3xl font-bold text-olive-800 dark:text-white">
-                    My Library
-                </h1>
+            <div className="mb-6 flex justify-between">
+                <div>
+                    <h1 className="text-3xl font-bold text-olive-800 dark:text-white">
+                        My Library
+                    </h1>
 
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    Manage your personal book collection.
-                </p>
-            </div>
+                    <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                        Manage your personal book collection.
+                    </p>
+                </div>
 
-            {/* Reading status filters */}
-            <div className="mb-6 flex flex-wrap gap-2">
-                {filters.map((filter) => (
-                    <button key={filter.value} type="button"
-                        onClick={() => setSelectedFilter(filter.value)}
-                        className={`rounded-lg px-4 py-2 text-sm font-medium transition cursor-pointer ${
-                            selectedFilter === filter.value
-                                ? "bg-olive-700 text-white"
-                                : "bg-white text-olive-700 hover:bg-olive-100 dark:bg-slate-800 dark:text-gray-200"
-                        }`}>
-                        {filter.label}
-                    </button>
-                ))}
+                {/* Reading status filters */}
+                <div className="flex items-center justify-center">
+                    <select id="book-filter" value={selectedFilter}
+                        onChange={(e) => {
+                            setSelectedFilter(e.target.value as LibraryFilter);
+                            setCurrentPage(1);
+                        }} className="w-[250px] max-w-xs cursor-pointer rounded-lg border border-olive-300 bg-white px-4 py-2.5 text-sm text-olive-800 outline-none focus:border-olive-600 focus:ring-2 focus:ring-olive-200 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200">
+                        {filters.map((filter) => (
+                            <option key={filter.value} value={filter.value}>
+                                {filter.label}
+                            </option>
+                        ))}
+                    </select>
+                </div>
             </div>
 
             {/* Book list */}
@@ -89,7 +103,7 @@ export default function MyLibrary() {
             ) : (
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
 
-                    {filteredBooks.map((book) => (
+                    {currentBooks.map((book) => (
                         <div key={book.id} className="flex h-full flex-col overflow-hidden rounded-xl border border-olive-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
                             {/* Book cover */}
                             <div className="relative aspect-[2/3] overflow-hidden bg-olive-100">
@@ -173,6 +187,26 @@ export default function MyLibrary() {
                             </div>
                         </div>
                     ))}
+                </div>
+            )}
+            {/* Pagination */}
+            {totalPages > 1 && (
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+                    {/* Previous button */}
+                    <button type="button" onClick={() => setCurrentPage((prev) => prev - 1)}
+                        disabled={currentPage === 1}
+                        className="rounded-lg border border-olive-300 px-3 py-2 text-sm text-olive-800 hover:bg-olive-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800 cursor-pointer">
+                        Previous
+                    </button>
+                    <span className="text-sm text-gray-600 dark:text-gray-300">
+                        Page {currentPage} of {totalPages}
+                    </span>
+                    {/* Next button */}
+                    <button type="button" onClick={() => setCurrentPage((prev) => prev + 1)}
+                        disabled={currentPage === totalPages}
+                        className="rounded-lg border border-olive-300 px-3 py-2 text-sm text-olive-800 hover:bg-olive-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800 cursor-pointer">
+                        Next
+                    </button>
                 </div>
             )}
         </div>

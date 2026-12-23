@@ -6,7 +6,7 @@ import type { ExploreBooksProps } from "@/features/explore/types/exploreTypes";
 
 export default function ExploreBooks({data, isLoading, isFetching, isError, errorMessage, search, viewMode, page, totalPages, setPage }: ExploreBooksProps) {
 
-    if(!search){
+    if(!search && !data && !isLoading){
         return null;
     }
 
@@ -15,7 +15,7 @@ export default function ExploreBooks({data, isLoading, isFetching, isError, erro
             {/* Results Heading */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-xl font-semibold text-primary-hover">
-                    Results for "{search}"
+                    {search ? `Results for "${search}"` : "Filtered Books"}
                 </h2>
                 {data && (
                     <p className="text-sm text-olive-600">
@@ -37,6 +37,7 @@ export default function ExploreBooks({data, isLoading, isFetching, isError, erro
                     Updating results...
                 </p>
             )}
+            
 
             {/* Error */}
             {isError && (

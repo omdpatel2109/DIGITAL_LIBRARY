@@ -1,13 +1,5 @@
-
 "use client";
-
-import {
-    RadialBarChart,
-    RadialBar,
-    PolarAngleAxis,
-    ResponsiveContainer,
-    Tooltip,
-} from "recharts";
+import {RadialBarChart, RadialBar, PolarAngleAxis, ResponsiveContainer, Tooltip} from "recharts";
 
 interface ReadingGoalChartProps {
     targetBooks: number;
@@ -16,12 +8,7 @@ interface ReadingGoalChartProps {
     remainingBooks: number;
 }
 
-export default function ReadingGoalChart({
-    targetBooks,
-    completedBooks,
-    progress,
-    remainingBooks,
-}: ReadingGoalChartProps) {
+export default function ReadingGoalChart({targetBooks, completedBooks, progress, remainingBooks}: ReadingGoalChartProps) {
     const data = [{ name: "Goal Progress", value: progress }];
 
     return (
@@ -38,31 +25,24 @@ export default function ReadingGoalChart({
                 <>
                     <div className="relative h-64">
                         <ResponsiveContainer width="100%" height="100%">
-                            <RadialBarChart
-                                data={data}
-                                cx="50%"
-                                cy="50%"
+                            <RadialBarChart data={data}
+                                cx="50%" cy="50%"
                                 innerRadius="70%"
                                 outerRadius="100%"
                                 startAngle={90}
-                                endAngle={-270}
-                            >
+                                endAngle={-270}>
                                 <PolarAngleAxis
                                     type="number"
                                     domain={[0, 100]}
-                                    tick={false}
-                                />
+                                    tick={false}/>
 
                                 <RadialBar
                                     dataKey="value"
                                     cornerRadius={12}
                                     fill="#718B65"
-                                    background
-                                />
+                                    background/>
 
-                                <Tooltip
-                                    formatter={(value) => [`${value}%`, "Progress"]}
-                                />
+                                <Tooltip formatter={(value) => [`${value}%`, "Progress"]}/>
                             </RadialBarChart>
                         </ResponsiveContainer>
 

@@ -57,8 +57,7 @@ export default function ExploreFilters({ input, setInput, searchType, setSearchT
                             aria-pressed={viewMode === "list"}
                             className={`cursor-pointer rounded-lg border px-1.5 py-1 ${
                                 viewMode === "list" ? "border-primary bg-primary text-white"
-                                    : "border-olive-100 text-primary hover:bg-olive-100"
-                            }`}>
+                                    : "border-olive-100 text-primary hover:bg-olive-100"}`}>
                             <List size={17} />
                         </button>
                     </div>
@@ -104,11 +103,11 @@ export default function ExploreFilters({ input, setInput, searchType, setSearchT
 
                 {/* Publication Year From */}
                 <input type="number" placeholder="From year" value={yearFrom}
-                    onChange={(e) => setYearFrom(e.target.value)}
+                    onChange={(e) => setYearFrom(e.target.value)} min={0}
                     className="w-28 rounded-lg border border-olive-300 px-3 py-2 text-sm"/>
 
                 {/* Publication Year To */}
-                <input type="number" placeholder="To year"
+                <input type="number" placeholder="To year" min={0}
                     value={yearTo} onChange={(e) => setYearTo(e.target.value)}
                     className="w-28 rounded-lg border border-olive-300 px-3 py-2 text-sm"/>
 
