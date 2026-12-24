@@ -1,7 +1,4 @@
-export type ReadingStatus =
-    | "want-to-read"
-    | "currently-reading"
-    | "completed";
+export type ReadingStatus = | "want-to-read" | "currently-reading" | "completed";
 
 export interface LibraryBook {
     id: string;

@@ -8,7 +8,7 @@ import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import Loader from "@/components/Loader";
 import AddToLibraryButton from "@/features/library/components/AddToLibraryButton";
 import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
-import { Star } from "lucide-react";
+import { Star, X } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
 
 type LibraryFilter = "all" | "favorites" | ReadingStatus;
@@ -18,17 +18,20 @@ export default function MyLibrary() {
     const [selectedFilter, setSelectedFilter] = useState<LibraryFilter>("all");
     const BOOKS_PER_PAGE = 10;
     const [currentPage, setCurrentPage] = useState(1);
+    const [searchInput, setSearchInput] = useState("");
+    const [search, setSearch] = useState("");
 
     const filteredBooks = books.filter((book) => {
-        if(selectedFilter === "all"){
-            return true;
-        }
+        const searchTerm = search.trim().toLowerCase();
+        const matchesSearch =
+            book.title.toLowerCase().includes(searchTerm) ||
+            book.authors.some((author) => author.toLowerCase().includes(searchTerm));
 
-        if(selectedFilter === "favorites"){
-            return book.isFavorite;
-        }
+        const matchesFilter = selectedFilter === "all"
+            ? true : selectedFilter === "favorites"
+            ? book.isFavorite : book.status === selectedFilter;
 
-        return book.status === selectedFilter;
+        return matchesSearch && matchesFilter;
     });
 
     const totalPages = Math.ceil(filteredBooks.length / BOOKS_PER_PAGE);
@@ -57,21 +60,49 @@ export default function MyLibrary() {
     }
 
     return (
-        <div className="space-y-10">
+        <div className="space-y-7">
             {/* Page heading */}
             <div className="mb-6 flex justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-olive-800 dark:text-white">
                         My Library
                     </h1>
-
                     <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                         Manage your personal book collection.
                     </p>
                 </div>
+            </div>
+
+            <div className="flex justify-between">    
+                {/* Search My Library */}
+                <form onSubmit={(event) => {
+                        event.preventDefault();
+                        setSearch(searchInput);
+                        setCurrentPage(1);
+                    }} className=" flex w-full max-w-md items-center gap-2">
+                    <div className="relative flex-1">
+                        <input type="text" value={searchInput}
+                            onChange={(event) => setSearchInput(event.target.value)}
+                            placeholder="Search by book title or author..."
+                            className="w-full rounded-lg border border-olive-300 bg-white px-4 py-3 pr-10 text-sm text-olive-800 outline-none focus:border-olive-600 focus:ring-2 focus:ring-olive-200 dark:border-slate-700 dark:bg-slate-800 dark:text-white"/>
+                        {searchInput && (
+                            <button type="button" onClick={() => {
+                                    setSearchInput("");
+                                    setSearch("");
+                                    setCurrentPage(1);
+                                }} aria-label="Clear search"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-olive-500 hover:text-olive-800 dark:hover:text-white">
+                                <X className="h-4 w-4"/>
+                            </button>
+                        )}
+                    </div>
+                    {searchInput && <button type="submit" className="w-24 shrink-0 rounded-lg bg-olive-700 px-4 py-3 text-sm font-medium text-white hover:bg-olive-800 cursor-pointer">
+                        Search
+                    </button>}
+                </form>
 
                 {/* Reading status filters */}
-                <div className="flex items-center justify-center">
+                <div className="">
                     <select id="book-filter" value={selectedFilter}
                         onChange={(e) => {
                             setSelectedFilter(e.target.value as LibraryFilter);
@@ -89,10 +120,8 @@ export default function MyLibrary() {
             {/* Book list */}
             {filteredBooks.length === 0 ? (
                 <div className="">
-                    <EmptyState 
-                    title={books.length===0 ? "Your library is empty." : "No books found."}
-                    description={books.length===0 ? "Explore books and add them to your library." : "There are no books in this reading category yet."}
-                    />
+                    <EmptyState  title={books.length===0 ? "Your library is empty." : "No books found."}
+                    description={books.length===0 ? "Explore books and add them to your library." : "There are no books in this reading category yet."}/>
 
                     {books.length === 0 && (
                         <Link href="/explore" className="mt-4 inline-block rounded-lg bg-olive-700 px-5 py-2 text-sm font-medium text-white hover:bg-olive-800">
@@ -110,8 +139,7 @@ export default function MyLibrary() {
                                 <Link href={`/books/${book.id}`} className="absolute inset-0">
                                     <Image src={getBookCoverUrl(book.coverId, "M")}
                                         alt={`${book.title} book cover`} fill unoptimized
-                                        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px"
-                                        className="object-cover"/>
+                                        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px" className="object-cover"/>
                                 </Link>
 
                                 {/* Action buttons */}

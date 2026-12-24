@@ -7,13 +7,20 @@ export function useLibrary() {
     const [books, setBooks] = useState<LibraryBook[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
-    // Load books from localStorage
+    // Load books and listen for library changes.
     useEffect(() => {
-        setBooks(getLibraryBooks());
+        const loadBooks = () => {
+            setBooks(getLibraryBooks());
+        };
+        loadBooks();
         setIsLoading(false);
+        window.addEventListener("booknest-data-updated", loadBooks);
+        return () => {
+            window.removeEventListener("booknest-data-updated", loadBooks);
+        };
     }, []);
 
-    // Add a book
+    // Add a book.
     const addBook = useCallback((
         book: Omit<LibraryBook, "status" | "isFavorite" | "collectionIds" | "dateAdded">
     ) => {
@@ -21,18 +28,19 @@ export function useLibrary() {
         setBooks(updatedBooks);
     }, []);
 
-    // Remove a book
+    // Remove a book.
     const removeBook = useCallback((id: string) => {
         const updatedBooks = removeBookFromLibrary(id);
         setBooks(updatedBooks);
     }, []);
 
-    // Update a book
-    const updateBook = useCallback(( id: string,
-        updates: Partial<Pick<LibraryBook, "status" | "isFavorite" | "collectionIds">>) => {
+    // Update a book.
+    const updateBook = useCallback((id: string,
+        updates: Partial<Pick<LibraryBook, "status" | "isFavorite" | "collectionIds">>
+    ) => {
         const updatedBooks = updateLibraryBook(id, updates);
         setBooks(updatedBooks);
     }, []);
 
-    return { books, isLoading, addBook, removeBook, updateBook };
+    return {books, isLoading, addBook, removeBook, updateBook};
 }

@@ -10,9 +10,10 @@ interface AddToLibraryButtonProps {
     firstPublishYear?: number;
     rating?: number;
     ratingsCount?: number;
+    genres?: string[];
 }
 
-export default function AddToLibraryButton({id, title, authors = [], coverId, firstPublishYear, rating, ratingsCount }: AddToLibraryButtonProps) {
+export default function AddToLibraryButton({id, title, authors = [], coverId, firstPublishYear, rating, ratingsCount, genres = [] }: AddToLibraryButtonProps) {
     const { books, isLoading, addBook, removeBook } = useLibrary();
     const isSaved = books.some((book) => book.id === id);
 
@@ -25,7 +26,7 @@ export default function AddToLibraryButton({id, title, authors = [], coverId, fi
         if(isSaved){
             removeBook(id);
         } else {
-            addBook({ id, title, authors, coverId, firstPublishYear, rating, ratingsCount });
+            addBook({ id, title, authors, coverId, firstPublishYear, rating, ratingsCount, genres });
         }
     };
 

@@ -27,7 +27,21 @@ export function addBookToLibrary(book: Omit<LibraryBook, "status" | "isFavorite"
     const existingBook = books.find((item) => item.id === book.id);
 
     if(existingBook){
-        return books;
+        const updatedBooks = books.map((item) => item.id === book.id ? {
+                ...item, ...book,
+                authors: book.authors.length ? book.authors : item.authors,
+                genres: book.genres?.length ? book.genres : item.genres,
+                coverId: book.coverId ?? item.coverId,
+                firstPublishYear: book.firstPublishYear ?? item.firstPublishYear,
+                rating: book.rating ?? item.rating,
+                ratingsCount: book.ratingsCount ?? item.ratingsCount,
+            } : item
+        );
+
+        localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(updatedBooks));
+        notifyDataUpdated();
+
+        return updatedBooks;
     }
 
     const newBook: LibraryBook = {...book, status: "want-to-read",

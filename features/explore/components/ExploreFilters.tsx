@@ -34,10 +34,10 @@ export default function ExploreFilters({ input, setInput, searchType, setSearchT
                     </div>
 
                     {/* Search Button */}
-                    <button type="submit" disabled={!input.trim()}
+                    {input && <button type="submit" disabled={!input.trim()}
                         className="cursor-pointer rounded-lg bg-primary px-6 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50">
                         Search
-                    </button>
+                    </button>}
                 </div>
                 
                 {/* Grid and List View */}

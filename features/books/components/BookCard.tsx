@@ -13,10 +13,11 @@ interface BookCardProps {
     year?: number;
     rating?: number;
     ratingsCount?: number;
+    genres?: string[];
     viewMode?: "grid" | "list";
 }
 
-export default function BookCard({id, title, authors = [], coverId, year, rating, ratingsCount,viewMode = "grid" }: BookCardProps) {
+export default function BookCard({id, title, authors = [], coverId, year, rating, ratingsCount,viewMode = "grid", genres = [] }: BookCardProps) {
     const workId = id.split("/").filter(Boolean).pop() ?? id;
     const isListView = viewMode === "list";
 
@@ -48,6 +49,7 @@ export default function BookCard({id, title, authors = [], coverId, year, rating
                             firstPublishYear={year}
                             rating={rating}
                             ratingsCount={ratingsCount}
+                            genres={genres}
                         />
 
                         <BookFavoriteButton
@@ -79,11 +81,11 @@ export default function BookCard({id, title, authors = [], coverId, year, rating
                         <Star size={15} className="fill-yellow-400 text-yellow-500"/>
 
                         <span className="font-medium text-primary">
-                            {rating !== undefined ? rating.toFixed(1) : "N/A"}
+                            {rating != null ? rating.toFixed(1) : "N/A"}
                         </span>
 
                         <span className="text-xs text-olive-500">
-                            ({ratingsCount !== undefined ? `${ratingsCount.toLocaleString()} ratings` : "No ratings"})
+                            ({ratingsCount != null ? `${ratingsCount.toLocaleString()} ratings` : "No ratings"})
                         </span>
                     </div>
                 </div>

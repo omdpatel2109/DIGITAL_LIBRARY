@@ -1,10 +1,12 @@
-//first page after login
+// First page after login
 "use client";
+
 import { useBooksBySubject } from "@/features/books/hooks/useBooksBySubject";
 import BookSection from "./BookSection";
 import ContinueReading from "./ContinueReading";
 import RecentlyViewed from "./RecentlyViewed";
 import FeaturedBooks from "./FeaturedBooks";
+import RecommendedBooks from "./RecommendedBooks";
 
 export default function Home() {
     const fiction = useBooksBySubject("fiction", 10);
@@ -23,11 +25,13 @@ export default function Home() {
                     Discover books, explore new stories, and build your
                     personal reading collection.
                 </p>
-
             </section>
 
             {/* Featured & Popular Books */}
             <FeaturedBooks />
+
+            {/* Interest-Based Recommendations */}
+            <RecommendedBooks />
 
             {/* Continue Reading */}
             <ContinueReading />
@@ -39,11 +43,10 @@ export default function Home() {
             <BookSection title="Fiction" query={fiction} />
 
             {/* Fantasy Section */}
-            <BookSection title="Fantasy" query={fantasy}/>
+            <BookSection title="Fantasy" query={fantasy} />
 
             {/* Science Fiction Section */}
-            <BookSection title="Science Fiction" query={scienceFiction}/>
-            
+            <BookSection title="Science Fiction" query={scienceFiction} />
         </div>
     );
 }
