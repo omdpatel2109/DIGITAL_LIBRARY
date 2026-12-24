@@ -13,7 +13,7 @@ import axios from "axios";
 
 const api = axios.create({
     baseURL: "/api/books",
-    timeout: 10000,
+    timeout: 5000,
     headers: {
         "Content-Type": "application/json",
     },
