@@ -44,14 +44,14 @@ export default function BookDetails() {
 
     // Save recently viewed book after author information has loaded
     useEffect(() => {
-        if(!book?.title || !workId || authorsLoading){
+        if (!book?.title || !workId || authorsLoading) {
             return;
         }
 
         addRecentlyViewedBook({ id: workId, title: book.title, authors: JSON.parse(authorNamesKey) as string[], coverId, firstPublishYear: publicationYear, rating, ratingsCount });
     }, [ workId, book?.title, authorsLoading, authorNamesKey, coverId, publicationYear, rating, ratingsCount ]);
 
-    if(isLoading){
+    if (isLoading) {
         return <Loader />;
     }
 
@@ -60,7 +60,9 @@ export default function BookDetails() {
             <div>
                 <ErrorMessage message={"Failed to load book details."} />
 
-                <Link href="/home" className="mt-4 inline-block text-primary">
+                <Link
+                    href="/home"
+                    className="mt-4 inline-block text-primary">
                     Back to Home
                 </Link>
             </div>
@@ -87,7 +89,9 @@ export default function BookDetails() {
     const pageCount = firstEdition?.number_of_pages;
     const isbn = firstEdition?.isbn_13?.[0] ?? firstEdition?.isbn_10?.[0];
 
-    const archiveUrl = firstEdition?.ocaid ? `https://archive.org/details/${encodeURIComponent(firstEdition.ocaid)}` : null;
+    const archiveUrl = firstEdition?.ocaid
+        ? `https://archive.org/details/${encodeURIComponent(firstEdition.ocaid)}`
+        : null;
 
     return (
         <div>
@@ -96,6 +100,7 @@ export default function BookDetails() {
                 <ArrowLeft size={18} />
                 Back to Home
             </Link>
+
             {/* Book information */}
             <div className="grid gap-8 md:grid-cols-[250px_1fr] rounded-xl border border-olive-200 bg-white p-5 shadow-sm ">
 
@@ -113,8 +118,9 @@ export default function BookDetails() {
 
                     {/* Authors */}
                     <div className="mt-2 text-olive-600">
-                        {authorsLoading ? ( <p>Loading authors...</p> ) : 
-                            authors.length > 0 ? (
+                        {authorsLoading ? (
+                            <p>Loading authors...</p>
+                        ) : authors.length > 0 ? (
                             <p>
                                 By{" "}
                                 {authors.map((author, index) => (
@@ -220,7 +226,6 @@ export default function BookDetails() {
                             firstPublishYear={publicationYear}
                             rating={rating}
                             ratingsCount={ratingsCount}
-                            genres={book.subjects ?? []}
                         />
 
                         <BookFavoriteButton
