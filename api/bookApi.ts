@@ -1,17 +1,14 @@
 import api from "@/lib/api";
-import axios from "axios";
 import type {BookSearchResponse, BookSearchOptions, BookDetails, BookEditionsResponse,SubjectBooksResponse, BookRatingsResponse } from "@/features/books/types/bookType";
 
 // Search books
-
 export async function searchBooks({query, searchType = "all", genre, language, yearFrom, yearTo,sort = "relevance", page = 1, limit = 20}: BookSearchOptions): Promise<BookSearchResponse> {
-
     const searchTerm = query.trim();
     // Build search conditions
     const searchConditions: string[] = [];
     if(searchTerm){
         if(searchType === "title"){
-            searchConditions.push(`title:"${searchTerm}"`);
+            searchConditions.push(`title:"${searchTerm}"`); // show the result for the title search
         }else if(searchType === "author"){
             searchConditions.push(`author:"${searchTerm}"`);
         }else if(searchType === "isbn"){
@@ -39,7 +36,7 @@ export async function searchBooks({query, searchType = "all", genre, language, y
         searchConditions.push(`first_publish_year:[* TO ${yearTo}]`);
     }
 
-    // Use wildcard when only sorting all books
+    // Use wildcard when only sorting all books - if query then combine them using AND
     const searchQuery = searchConditions.length > 0 ? searchConditions.join(" AND ") : "*";
 
     // Sorting options
@@ -82,9 +79,7 @@ export async function getBooksBySubject( subject: string, limit: number = 20): P
 }
 
 // Get popular and highly rated books
-export async function getPopularBooks(
-    limit: number = 10
-): Promise<BookSearchResponse> {
+export async function getPopularBooks(limit: number = 10): Promise<BookSearchResponse> {
     const response = await api.get<BookSearchResponse>("/search.json", {
         params: {
             q: "ratings_count:[100 TO *]",
@@ -98,9 +93,6 @@ export async function getPopularBooks(
 }
 
 export async function getBookRatings(workId: string): Promise<BookRatingsResponse> {
-    const response = await api.get<BookRatingsResponse>(
-        `/works/${workId}/ratings.json`
-    );
-
+    const response = await api.get<BookRatingsResponse>(`/works/${workId}/ratings.json`);
     return response.data;
 }

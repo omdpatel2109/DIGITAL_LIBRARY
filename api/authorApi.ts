@@ -12,7 +12,7 @@ export async function getAuthorWorks( authorId: string, limit: number = 20, offs
     const response = await api.get<AuthorWorksResponse>(`/authors/${authorId}/works.json`, {
             params: {
                 limit,
-                offset,
+                offset, // how many books want to skip, offset=10 skip first 10 books
             },
         }
     );
