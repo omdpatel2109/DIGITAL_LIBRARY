@@ -17,8 +17,7 @@ export default function Modal({isOpen, onClose, title, children}: ModalProps) {
             if (event.target === event.currentTarget) {
                 onClose();
             }
-        }}
-        >
+        }}>
             <div role="dialog" aria-modal="true"
                 aria-labelledby="modal-title"
                 className="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">

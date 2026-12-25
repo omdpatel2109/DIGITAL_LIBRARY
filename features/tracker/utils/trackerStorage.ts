@@ -25,12 +25,9 @@ function getStoredData<T>(key: string, fallback: T): T {
 
 // Safely save localStorage
 function saveStoredData<T>(key: string, data: T): void {
-    try{
-        localStorage.setItem(key, JSON.stringify(data));
-    }catch(error){
-        console.error(`Failed to save ${key}:`, error);
-        throw error;
-    }
+    if (typeof window === "undefined") return;
+    localStorage.setItem(key, JSON.stringify(data));
+    window.dispatchEvent(new Event("booknest-data-updated"));
 }
 
 //READING PROGRESS

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import type { ReadingGoal } from "@/features/tracker/types/trackerType";
-import { getReadingGoal, saveReadingGoal } from "@/features/tracker/utils/trackerStorage";
+import type {ReadingGoal} from "@/features/tracker/types/trackerType";
+import {getReadingGoal, saveReadingGoal} from "@/features/tracker/utils/trackerStorage";
 
 export function useReadingGoal() {
     const [goal, setGoal] = useState<ReadingGoal | null>(null);
@@ -9,7 +9,7 @@ export function useReadingGoal() {
 
     useEffect(() => {
         const storedGoal = getReadingGoal();
-        // Don't carry last year's goal into the new year
+        // Don't carry last year's goal into the new year.
         if(storedGoal?.year === new Date().getFullYear()){
             setGoal(storedGoal);
         }
@@ -21,5 +21,5 @@ export function useReadingGoal() {
         setGoal(updatedGoal);
     }, []);
 
-    return { goal, isLoading, updateGoal };
+    return {goal, isLoading, updateGoal};
 }

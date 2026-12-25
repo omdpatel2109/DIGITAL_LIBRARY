@@ -25,7 +25,6 @@ export default function ReviewForm({bookId, reviews, onAdd, onUpdate, onDelete}:
         if(value < 1 || value > 5 || !review.trim()){
             return;
         }
-
         onAdd(bookId, value, review.trim());
         setRating("5");
         setReview("");
@@ -41,7 +40,6 @@ export default function ReviewForm({bookId, reviews, onAdd, onUpdate, onDelete}:
         if(value < 1 || value > 5){
             return;
         }
-
         onUpdate(editingId, value, editReview.trim());
         setEditingId(null);
         setEditRating("5");
@@ -71,14 +69,13 @@ export default function ReviewForm({bookId, reviews, onAdd, onUpdate, onDelete}:
 
                 <textarea value={review}
                     onChange={(event) => setReview(event.target.value)}
-                    placeholder="Write your review..."
-                    rows={3}
+                    placeholder="Write your review..." rows={3}
                     className="w-full rounded-lg border border-gray-300 bg-white p-3 text-sm outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white resize-none"/>
 
-                <button type="submit" disabled={!review.trim()}
+                {review &&  <button type="submit" disabled={!review.trim()}
                     className="rounded-lg bg-olive-700 px-4 py-2 text-sm font-medium text-white hover:bg-olive-800 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed">
                     Add Review
-                </button>
+                </button>}
             </form>
 
             <div className="mt-4 space-y-3">
@@ -89,15 +86,11 @@ export default function ReviewForm({bookId, reviews, onAdd, onUpdate, onDelete}:
                 )}
 
                 {bookReviews.map((item) => (
-                    <div
-                        key={item.id}
-                        className="rounded-lg bg-olive-50 p-3 dark:bg-slate-800">
+                    <div key={item.id} className="rounded-lg bg-olive-50 p-3 dark:bg-slate-800">
                         {editingId === item.id ? (
                             <form onSubmit={handleUpdate} className="space-y-2">
                                 <select value={editRating}
-                                    onChange={(event) =>
-                                        setEditRating(event.target.value)
-                                    }
+                                    onChange={(event) => setEditRating(event.target.value)}
                                     className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-white">
                                     {[5, 4, 3, 2, 1].map((value) => (
                                         <option key={value} value={value}>
@@ -106,11 +99,8 @@ export default function ReviewForm({bookId, reviews, onAdd, onUpdate, onDelete}:
                                     ))}
                                 </select>
 
-                                <textarea value={editReview}
-                                    onChange={(event) =>
-                                        setEditReview(event.target.value)
-                                    }
-                                    rows={3}
+                                <textarea value={editReview} rows={3}
+                                    onChange={(event) => setEditReview(event.target.value)}
                                     className="w-full rounded-lg border border-gray-300 bg-white p-2 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-white resize-none"/>
 
                                 <div className="flex gap-2">

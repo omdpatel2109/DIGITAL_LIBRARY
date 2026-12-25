@@ -1,10 +1,10 @@
 "use client";
-import type { LibraryBook, ReadingStatus } from "@/features/library/types/libraryType";
+import type {LibraryBook, ReadingStatus} from "@/features/library/types/libraryType";
 import type {ReadingProgress as ReadingProgressType, ReadingNote, BookReview} from "@/features/tracker/types/trackerType";
 import ReadingRecordForm from "@/features/tracker/components/ReadingRecordForm";
 import ReadingNotes from "@/features/tracker/components/ReadingNotes";
 import ReviewForm from "@/features/tracker/components/ReviewForm";
-import {calculateReadingPercentage, calculateRemainingPages} from "@/features/tracker/utils/trackerUtils";
+import {calculateRemainingPages, getProgressPercentage} from "@/features/tracker/utils/trackerUtils";
 
 interface ReadingProgressProps {
     book: LibraryBook;
@@ -12,7 +12,7 @@ interface ReadingProgressProps {
     notes: ReadingNote[];
     reviews: BookReview[];
     onSaveProgress: (progress: ReadingProgressType) => void;
-    onStatusChange: (bookId: string, status: ReadingStatus) => void;
+    onStatusChange: (bookId: string, status: ReadingStatus, completionDate?: string) => void;
     onAddNote: (bookId: string, content: string) => void;
     onUpdateNote: (noteId: string, content: string) => void;
     onDeleteNote: (noteId: string) => void;
@@ -21,12 +21,13 @@ interface ReadingProgressProps {
     onDeleteReview: (reviewId: string) => void;
 }
 
-export default function ReadingProgress({book, progress, notes, reviews, onSaveProgress,onStatusChange, onAddNote, onUpdateNote, onDeleteNote, onAddReview, onUpdateReview, onDeleteReview}: ReadingProgressProps){
+export default function ReadingProgress({book, progress, notes, reviews, onSaveProgress,onStatusChange, onAddNote, onUpdateNote, onDeleteNote, onAddReview, onUpdateReview,onDeleteReview}: ReadingProgressProps) {
+
     const currentPage = progress?.currentPage ?? 0;
     const totalPages = progress?.totalPages ?? 0;
-
-    const percentage = calculateReadingPercentage( currentPage, totalPages);
+    const percentage = progress ? getProgressPercentage(progress) : 0;
     const remainingPages = calculateRemainingPages(currentPage, totalPages);
+
     return (
         <div className="rounded-xl border border-olive-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
             <div>
@@ -44,7 +45,6 @@ export default function ReadingProgress({book, progress, notes, reviews, onSaveP
                     <span className="font-medium text-gray-700 dark:text-gray-300">
                         Reading Progress
                     </span>
-
                     <span className="font-semibold text-olive-700 dark:text-olive-300">
                         {percentage}%
                     </span>
@@ -56,8 +56,14 @@ export default function ReadingProgress({book, progress, notes, reviews, onSaveP
                 </div>
 
                 <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                    {currentPage} of {totalPages} pages read
-                    {totalPages > 0 && ` · ${remainingPages} pages remaining`}
+                    {progress?.progressType === "percentage" ? ( `${percentage}% completed`
+                    ) : (
+                        <>
+                            {currentPage} of {totalPages} pages read
+                            {totalPages > 0 && ` · ${remainingPages} pages remaining`}
+                        </>
+                    )}
+
                 </p>
             </div>
 
@@ -83,6 +89,7 @@ export default function ReadingProgress({book, progress, notes, reviews, onSaveP
                 onUpdate={onUpdateReview}
                 onDelete={onDeleteReview}
             />
+
         </div>
     );
 }

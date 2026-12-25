@@ -1,10 +1,14 @@
 // Reading progress for an individual book
+export type ReadingProgressType = "pages" | "percentage";
+
 export interface ReadingProgress {
     bookId: string;
     startDate?: string;
     completionDate?: string;
+    progressType?: ReadingProgressType;
     currentPage: number;
     totalPages: number;
+    percentage?: number;
     updatedAt: string;
 }
 

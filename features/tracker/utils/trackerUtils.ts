@@ -1,4 +1,5 @@
 import type { ReadingProgress } from "@/features/tracker/types/trackerType";
+import type { LibraryBook } from "@/features/library/types/libraryType";
 
 // Calculate reading percentage
 export function calculateReadingPercentage(
@@ -41,4 +42,59 @@ export function formatReadingDate(date?: string): string {
     }
 
     return new Date(`${date}T00:00:00`).toLocaleDateString();
+}
+
+// from here new
+export function getProgressPercentage(progress: ReadingProgress): number {
+    if (progress.progressType === "percentage") {
+        return Math.min(100, Math.max(0, progress.percentage ?? 0));
+    }
+
+    return calculateReadingPercentage(
+        progress.currentPage,
+        progress.totalPages
+    );
+}
+
+export function getLocalDateString(): string {
+    const date = new Date();
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+export function getCompletedBooksForYear(
+    books: LibraryBook[],
+    progressRecords: ReadingProgress[],
+    year: number
+): number {
+    const completedBookIds = new Set(
+        books
+            .filter((book) => book.status === "completed")
+            .map((book) => book.id)
+    );
+
+    const countedBookIds = new Set<string>();
+
+    progressRecords.forEach((progress) => {
+        if (
+            !progress.completionDate ||
+            !completedBookIds.has(progress.bookId)
+        ) {
+            return;
+        }
+
+        const completionYear = new Date(
+            `${progress.completionDate}T00:00:00`
+        ).getFullYear();
+
+        if (completionYear === year) {
+            countedBookIds.add(progress.bookId);
+        }
+    });
+
+    return countedBookIds.size;
 }

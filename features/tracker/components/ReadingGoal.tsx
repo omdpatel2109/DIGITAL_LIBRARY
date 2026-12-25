@@ -6,10 +6,10 @@ interface ReadingGoalProps {
 }
 
 export default function ReadingGoal({completedBooks}: ReadingGoalProps) {
-    const { goal, isLoading, updateGoal } = useReadingGoal();
+
+    const {goal, isLoading, updateGoal} = useReadingGoal();
     const [target, setTarget] = useState("");
     const targetBooks = goal?.targetBooks ?? 0;
-
     const percentage = targetBooks > 0 ? Math.min(100, Math.round((completedBooks / targetBooks) * 100)) : 0;
     const remainingBooks = Math.max(0, targetBooks - completedBooks);
 
@@ -35,6 +35,7 @@ export default function ReadingGoal({completedBooks}: ReadingGoalProps) {
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                 Your reading target for {new Date().getFullYear()}.
             </p>
+
             <form onSubmit={handleSave} className="mt-4 flex flex-wrap gap-2">
                 <input type="number" min="1" step="1" value={target}
                     onChange={(event) => setTarget(event.target.value)}
@@ -45,6 +46,7 @@ export default function ReadingGoal({completedBooks}: ReadingGoalProps) {
                     className="rounded-lg bg-olive-700 px-4 py-2 text-sm font-medium text-white hover:bg-olive-800 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer">
                     {goal ? "Update Goal" : "Set Goal"}
                 </button>
+
             </form>
 
             {goal && (
@@ -68,8 +70,11 @@ export default function ReadingGoal({completedBooks}: ReadingGoalProps) {
                             ? `${remainingBooks} more books to reach your goal.`
                             : "Congratulations! You've reached your reading goal."}
                     </p>
+
                 </div>
+
             )}
+
         </section>
     );
 }

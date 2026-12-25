@@ -47,13 +47,13 @@ export default function ReadingNotes({bookId, notes, onAdd, onUpdate, onDelete}:
                     rows={3}
                     className="w-full rounded-lg border border-gray-300 bg-white p-3 text-sm outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white resize-none"/>
 
-                <button type="submit" disabled={!content.trim()}
+                {content && <button type="submit" disabled={!content.trim()}
                     className="rounded-lg bg-olive-700 px-4 py-2 text-sm font-medium text-white hover:bg-olive-800 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed">
                     Add Note
-                </button>
+                </button>}
             </form>
 
-            <div className="mt-4 space-y-3">
+            <div className="mt-2 space-y-3">
                 {bookNotes.length === 0 && (
                     <p className="text-sm text-gray-500 dark:text-gray-400">
                         No reading notes yet.
