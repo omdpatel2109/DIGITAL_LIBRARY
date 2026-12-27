@@ -4,8 +4,8 @@ import { getAuthorWorks } from "@/api/authorApi";
 
 export function useAuthorWorks(
     authorId: string,
-    limit: number = 20,
-    offset: number = 0
+    limit: number = 20, // 20 books fetched
+    offset: number = 0 // how many books to be skipped, offset = 20 so book fetch from 21st book
 ) {
     return useQuery({
         queryKey: ["authorWorks", authorId, limit, offset],

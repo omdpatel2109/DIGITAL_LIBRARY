@@ -29,7 +29,7 @@ export default function BookCard({id, title, authors = [], coverId, year, rating
             <Link href={`/books/${workId}`} className={`flex flex-1 ${
                     isListView ? "flex-row items-center" : "flex-col"
                 }`}>
-                {/* Book Cover */}
+                {/* Book Cover - aspect-[2/3] ration of width:hight*/}
                 <div className={`relative overflow-hidden bg-olive-100 ${ isListView
                         ? "aspect-[2/3] w-24 shrink-0 sm:w-32" : "aspect-[2/3] w-full"
                     }`}>
@@ -37,7 +37,7 @@ export default function BookCard({id, title, authors = [], coverId, year, rating
                         fill unoptimized sizes={ isListView ? "128px"
                             : "(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px"
                         } className="object-cover transition duration-300 group-hover:scale-105"
-                    />
+                    /> {/* unoptimize - take actual image dont resize or compress */}
 
                     {/* Action Buttons on Book Cover */}
                     <div className="absolute bottom-2 right-2 z-10 flex items-center gap-2">
@@ -79,11 +79,9 @@ export default function BookCard({id, title, authors = [], coverId, year, rating
 
                     <div className="mt-2 flex flex-wrap items-center gap-1 text-sm">
                         <Star size={15} className="fill-yellow-400 text-yellow-500"/>
-
                         <span className="font-medium text-primary">
                             {rating != null ? rating.toFixed(1) : "N/A"}
                         </span>
-
                         <span className="text-xs text-olive-500">
                             ({ratingsCount != null ? `${ratingsCount.toLocaleString()} ratings` : "No ratings"})
                         </span>

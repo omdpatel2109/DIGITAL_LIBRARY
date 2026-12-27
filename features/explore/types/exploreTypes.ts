@@ -1,9 +1,4 @@
-
-import type {
-    BookSearchResponse,
-    BookSearchType,
-    BookSortOption,
-} from "@/features/books/types/bookType";
+import type {BookSearchResponse, BookSearchType, BookSortOption} from "@/features/books/types/bookType";
 
 // Grid or List view
 export type ViewMode = "grid" | "list";

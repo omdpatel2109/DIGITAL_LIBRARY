@@ -24,7 +24,6 @@ export default function BookFavoriteButton({ id, title, authors = [], coverId, f
             addBook({ id, title, authors, coverId, firstPublishYear });
             return;
         }
-
         updateBook(id, { isFavorite: !isFavorite });
     };
 

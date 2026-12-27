@@ -34,9 +34,7 @@ export default function SideBar() {
                 {/* Collapse Button */}
                 <button type="button" onClick={() => setIsExpanded((previous) => !previous)}
                     title={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
-                    aria-label={
-                        isExpanded ? "Collapse sidebar" : "Expand sidebar"
-                    }
+                    aria-label={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
                     className="rounded-lg p-1 text-olive-500 transition hover:bg-olive-300 hover:text-olive-600 absolute -right-4 cursor-pointer">
                     {isExpanded ? (<PanelLeftClose className="h-6 w-6" />
                     ) : (<PanelLeftOpen className="h-6 w-6" />)}

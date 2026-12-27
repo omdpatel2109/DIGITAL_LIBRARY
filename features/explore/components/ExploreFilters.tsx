@@ -81,7 +81,6 @@ export default function ExploreFilters({ input, setInput, searchType, setSearchT
                 <select value={genre} onChange={(e) => setGenre(e.target.value)}
                     className="rounded-lg border border-olive-300 bg-white px-3 py-2 text-sm">
                     <option value="">All genres</option>
-
                     {GENRES.map((item) => (
                         <option key={item} value={item}>
                             {item.charAt(0).toUpperCase() + item.slice(1)}
@@ -93,7 +92,6 @@ export default function ExploreFilters({ input, setInput, searchType, setSearchT
                 <select value={language} onChange={(e) => setLanguage(e.target.value)}
                     className="rounded-lg border border-olive-300 bg-white px-3 py-2 text-sm">
                     <option value="">All languages</option>
-
                     {LANGUAGES.map((item) => (
                         <option key={item.value} value={item.value}>
                             {item.label}

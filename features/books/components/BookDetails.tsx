@@ -26,7 +26,6 @@ export default function BookDetails() {
     const { data: editions } = useBookEditions(workId);
 
     const firstEdition = editions?.entries?.[0];
-
     const description = typeof book?.description === "string" ? book.description 
         : book?.description?.value;
 
@@ -39,19 +38,18 @@ export default function BookDetails() {
     const ratingsCount = ratings?.summary?.count;
 
     const publicationYear = firstEdition?.publish_date
-        ? Number(firstEdition.publish_date.match(/\d{4}/)?.[0])
+        ? Number(firstEdition.publish_date.match(/\d{4}/)?.[0]) //where match with the any 4 digit return it
         : undefined;
 
-    // Save recently viewed book after author information has loaded
+    // Saved to recently viewed book after author information has loaded
     useEffect(() => {
-        if (!book?.title || !workId || authorsLoading) {
+        if(!book?.title || !workId || authorsLoading){
             return;
         }
-
         addRecentlyViewedBook({ id: workId, title: book.title, authors: JSON.parse(authorNamesKey) as string[], coverId, firstPublishYear: publicationYear, rating, ratingsCount });
     }, [ workId, book?.title, authorsLoading, authorNamesKey, coverId, publicationYear, rating, ratingsCount ]);
 
-    if (isLoading) {
+    if(isLoading){
         return <Loader />;
     }
 
@@ -59,19 +57,15 @@ export default function BookDetails() {
         return (
             <div>
                 <ErrorMessage message={"Failed to load book details."} />
-
-                <Link
-                    href="/home"
-                    className="mt-4 inline-block text-primary">
+                <Link href="/home" className="mt-4 inline-block text-primary">
                     Back to Home
                 </Link>
             </div>
         );
     }
-
+    //Converting language codes into language names 
     const languageNames = firstEdition?.languages?.map((language) => {
-            const code = language.key.split("/").pop() ?? "";
-
+            const code = language.key.split("/").pop() ?? ""; // /languages/eng covert to eng
             const commonLanguages: Record<string, string> = {
                 eng: "English",
                 hin: "Hindi",
@@ -88,8 +82,9 @@ export default function BookDetails() {
     const publishers = firstEdition?.publishers;
     const pageCount = firstEdition?.number_of_pages;
     const isbn = firstEdition?.isbn_13?.[0] ?? firstEdition?.isbn_10?.[0];
-
-    const archiveUrl = firstEdition?.ocaid
+    //OCAID - It is the Internet Archive identifier associated with an edition
+    //encodeURIComponent - It safely encodes a value so it can be used inside a URL
+    const archiveUrl = firstEdition?.ocaid 
         ? `https://archive.org/details/${encodeURIComponent(firstEdition.ocaid)}`
         : null;
 
@@ -139,32 +134,26 @@ export default function BookDetails() {
 
                     {/* Publication information */}
                     <div className="mt-5 grid grid-cols-1 gap-3 text-sm text-olive-600 sm:grid-cols-2">
-
                         <p>
                             <span className="font-medium text-primary"> Published: </span>{" "}
                             {publicationDate ?? "Not available"}
                         </p>
-
                         <p>
                             <span className="font-medium text-primary"> Publisher: </span>{" "}
                             {publishers?.length ? publishers.join(", ") : "Not available"}
                         </p>
-
                         <p>
                             <span className="font-medium text-primary"> Pages: </span>{" "}
                             {pageCount ?? "Not available"}
                         </p>
-
                         <p>
                             <span className="font-medium text-primary"> Language: </span>{" "}
                             {languageNames?.length ? languageNames.join(", ") : "Not available"}
                         </p>
-
                         <p>
                             <span className="font-medium text-primary"> Format: </span>{" "}
                             {firstEdition?.physical_format ?? "Not available"}
                         </p>
-
                         <p>
                             <span className="font-medium text-primary"> ISBN: </span>{" "}
                             {isbn ?? "Not available"}
@@ -182,7 +171,6 @@ export default function BookDetails() {
                         <h2 className="text-xl font-semibold text-primary">
                             Description
                         </h2>
-
                         <p className="mt-2 leading-7 text-olive-700">
                             {description?.trim() ? description : "Description is not available for this book."}
                         </p>
@@ -194,7 +182,6 @@ export default function BookDetails() {
                             <h2 className="text-xl font-semibold text-primary">
                                 Subjects
                             </h2>
-
                             <div className="mt-3 flex flex-wrap gap-2">
                                 {book.subjects.slice(0, 10).map((subject) => (
                                     <span key={subject} className="rounded-full bg-olive-100 px-3 py-1 text-sm text-olive-700">
@@ -208,7 +195,7 @@ export default function BookDetails() {
                     {/* External read / borrow link */}
                     {archiveUrl && (
                         <div className="mt-6">
-                            <a href={archiveUrl} target="_blank" rel="noopener noreferrer"
+                            <a href={archiveUrl} target="_blank" 
                                 className="inline-flex items-center gap-2 rounded-lg border border-olive-300 px-4 py-2 text-sm font-medium text-primary transition hover:bg-olive-100">
                                 View on Internet Archive
                                 <ExternalLink size={16} />

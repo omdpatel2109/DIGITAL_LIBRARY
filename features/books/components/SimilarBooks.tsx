@@ -12,7 +12,7 @@ interface SimilarBooksProps {
 export default function SimilarBooks({subjects, currentBookId }: SimilarBooksProps) {
     const { data, isLoading, isError } = useSimilarBooks(subjects);
     if (!subjects.length) return null;
-
+    //remove the selected book from the similar books
     const books = data?.works?.filter(
         (book) => book.key.split("/").pop() !== currentBookId
     ) ?? [];

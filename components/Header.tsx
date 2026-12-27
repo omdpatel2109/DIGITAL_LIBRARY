@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { Search, UserRound, LogOut, ChevronDown } from "lucide-react";
 import { getAuthenticatedUser } from "@/api/auth";
 import { logoutUser } from "@/features/auth/utils/logout";
@@ -48,12 +47,6 @@ export default function Header() {
 
             {/* Right Section */}
             <div className="flex items-center gap-4">
-
-                {/* Explore Button */}
-                {/* <Link href="/explore" className="flex items-center gap-2 rounded-lg bg-olive-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-olive-800">
-                    <Search size={18} />
-                    <span className="hidden sm:inline">Explore Books</span>
-                </Link> */}
 
                 {/* Profile Dropdown */}
                 <div className="relative">

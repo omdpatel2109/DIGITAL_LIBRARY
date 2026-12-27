@@ -14,36 +14,33 @@ export function useRecommendedBooks() {
         enabled: !isLibraryLoading,
 
         queryFn: async () => {
-            // Show popular books if the user has no reading interests.
+            // Show popular books if the user has no reading interests
             if(interests.length === 0){
                 const response = await getPopularBooks(10);
                 return response.docs;
             }
 
-            // Fetch books based on the user's interests.
+            // Fetch books based on the user's interests
             const responses = await Promise.all(
                 interests.map((genre) =>
-                    searchBooks({query: "", genre, sort: "rating", limit: 8,})
+                    searchBooks({query: "", genre, sort: "rating", limit: 8})
                 )
             );
 
             const savedIds = new Set(savedBookIds);
-            // Combine results from all interests.
+            // Combine results from all interests - flatMap gather all the data at one 
             const recommendedBooks = responses.flatMap((response) => response.docs)
                 .filter((book) => {
                     const workId = book.key.split("/").filter(Boolean).pop() ?? book.key;
-                    return !savedIds.has(workId);
+                    return !savedIds.has(workId); //remove duplicate
                 });
 
-            // Remove duplicate books.
+            // Remove duplicate books
             const uniqueBooks = Array.from(new Map(recommendedBooks.map((book) => [book.key, book])).values());
 
             // Sort by rating and return maximum 10 books.
             return uniqueBooks.sort(
-                (a, b) =>
-                    (b.ratings_average ?? 0) -
-                    (a.ratings_average ?? 0)
-                )
+                (a, b) => (b.ratings_average ?? 0) - (a.ratings_average ?? 0))
                 .slice(0, 10);
         },
     });

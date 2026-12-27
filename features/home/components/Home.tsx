@@ -1,6 +1,5 @@
 // First page after login
 "use client";
-
 import { useBooksBySubject } from "@/features/books/hooks/useBooksBySubject";
 import BookSection from "./BookSection";
 import ContinueReading from "./ContinueReading";

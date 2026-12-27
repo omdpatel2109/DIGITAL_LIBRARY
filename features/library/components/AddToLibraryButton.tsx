@@ -25,7 +25,7 @@ export default function AddToLibraryButton({id, title, authors = [], coverId, fi
 
         if(isSaved){
             removeBook(id);
-        } else {
+        }else{
             addBook({ id, title, authors, coverId, firstPublishYear, rating, ratingsCount, genres });
         }
     };

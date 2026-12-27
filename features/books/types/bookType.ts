@@ -5,7 +5,7 @@ export interface BookSearchItem {
     author_name?: string[];
     author_key?: string[];
     first_publish_year?: number;
-    cover_i?: number;
+    cover_i?: number; // book cover image id
     edition_count?: number;
     isbn?: string[];
     language?: string[];
@@ -17,9 +17,9 @@ export interface BookSearchItem {
 //Represents the complete search response
 export interface BookSearchResponse {
     numFound: number;
-    numFoundExact?: boolean;
-    start: number;
-    docs: BookSearchItem[];
+    numFoundExact?: boolean; //verify the found book's number is exact or not
+    start: number; //Starting position of the returned results
+    docs: BookSearchItem[]; //Array of books returned by the API
 }
 
 export interface BookAuthor {
@@ -45,7 +45,7 @@ export interface BookDetails {
     subject_people?: string[];
 }
 
-//BookEdition
+//BookEdition section book's interface
 export interface BookEdition {
     key: string;
     title: string;
@@ -60,17 +60,18 @@ export interface BookEdition {
     ocaid?: string;
 }
 
-
 export interface BookEditionsResponse {
     size: number;
-    entries: BookEdition[];
+    entries: BookEdition[]; //edition details of books
 }
 
+//search by subject/genre
 export interface SubjectBook {
     key: string;
     title: string;
     edition_count?: number;
     cover_id?: number;
+    first_publish_year?: number;
     authors?: {
         name: string;
         key: string;
@@ -87,14 +88,9 @@ export interface SubjectBooksResponse {
     works: SubjectBook[];
 }
 
-
 export type BookSearchType = "all" | "title" | "author" | "isbn";
 
-export type BookSortOption =
-    | "relevance"
-    | "rating"
-    | "newest"
-    | "oldest";
+export type BookSortOption = | "relevance" | "rating" | "newest" | "oldest";
 
 export interface BookSearchOptions {
     query: string;

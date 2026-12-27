@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { SlidersHorizontal } from "lucide-react";
 import { useBooks } from "@/features/books/hooks/useBooks";
 import ExploreFilters from "@/features/explore/components/ExploreFilters";
 import RecentSearches from "@/features/explore/components/RecentSearches";
@@ -112,7 +111,7 @@ export default function Explore() {
     }
 
     // Select a recent search
-    function handleSelectSearch(selectedSearch: string) {
+    function handleSelectSearch(selectedSearch: string){
         setInput(selectedSearch);
         setSearch(selectedSearch);
         setPage(1);

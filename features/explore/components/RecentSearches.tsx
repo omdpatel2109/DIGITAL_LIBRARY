@@ -24,7 +24,6 @@ export default function RecentSearches({recentSearches, onSelectSearch, onClearH
 
             <div className="flex flex-wrap gap-2">
                 {recentSearches.map((item) => (
-
                     <button key={item} type="button" onClick={() => onSelectSearch(item)}
                         className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-olive-300 bg-white px-2 py-1 text-sm text-primary hover:bg-olive-100">
                         <Clock size={13} />

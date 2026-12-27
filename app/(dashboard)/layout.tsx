@@ -6,9 +6,7 @@ export default function DashboardLayout({ children }: {children: React.ReactNode
     return (
         <div className="flex h-screen w-full bg-gray-100 dark:bg-slate-950 overflow-hidden">
             <div className="relative z-20">
-                <Suspense fallback={
-                      <div className="h-screen w-64 shrink-0 bg-olive-200" />
-                    }>
+                <Suspense fallback={<div className="h-screen w-64 shrink-0 bg-olive-200" />}>
                     <SideBar />
                 </Suspense>
             </div>

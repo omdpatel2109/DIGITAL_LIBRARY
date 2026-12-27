@@ -3,11 +3,7 @@ import Loader from "@/components/Loader";
 import BookCard from "@/features/books/components/BookCard";
 import type { AuthorWork } from "@/features/author/types/authorType";
 
-export type SortOption =
-    | "title-asc"
-    | "title-desc"
-    | "year-newest"
-    | "year-oldest";
+export type SortOption = | "title-asc" | "title-desc" | "year-newest" | "year-oldest";
 
 interface AuthorWorksProps {
     authorName: string;
@@ -40,8 +36,7 @@ export default function AuthorWorks({authorName, totalWorks, works, isLoading, i
 
             {/* Search and sorting */}
             <div className="mb-6 flex justify-between sm:flex-row">
-                <input type="text" value={search}
-                    onChange={(event) =>
+                <input type="text" value={search} onChange={(event) =>
                         onSearchChange(event.target.value)
                     } placeholder="Search author's books..."
                     className="w-[500px] rounded-lg border border-olive-300 bg-white px-4 py-2 text-sm outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white"/>

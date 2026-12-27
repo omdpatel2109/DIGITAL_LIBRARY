@@ -23,12 +23,10 @@ export default function LoginForm() {
         validationSchema,
         onSubmit: async (values, { setSubmitting }) => {
             setAlertText("");
-
             try{
                 // Login with username and password
                 const loginResponse = await loginUser(values);
                 localStorage.setItem("access_token", loginResponse.accessToken);
-
                 document.cookie = `access_token=${loginResponse.accessToken}; path=/; max-age=604800; SameSite=Lax`;
                 
                 const user = await getAuthenticatedUser();
@@ -53,16 +51,16 @@ export default function LoginForm() {
         <div className="grid w-full grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-12">
 
             <div className="relative min-h-[300px] w-full overflow-hidden md:min-h-screen">
-                <Image src={images} alt="Login Hero Image"
-                    fill priority
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                //fill-size as per parent div //priority-high priority when page load it render    
+                <Image src={images} alt="Login Hero Image" fill priority 
+                    sizes="(max-width: 768px) 100vw, 50vw"//if screen w<=768px then image occupy 100% view port otherwise 50% viewport 
                     className="object-cover object-center"
                     placeholder="blur"/>
             </div>
 
             {/* Login Form Section */}
             <div className="mx-auto w-full max-w-md ">
-                <div className="mb-8 flex items-center justify-center gap-2">
+                <div className="mb-6 flex items-center justify-center gap-2">
                     <BookOpen className="h-8 w-8 text-primary" />
                     <span className="text-5xl font-semibold text-primary">
                         <span className="text-olive-600">Book</span>Nest

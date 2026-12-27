@@ -20,11 +20,11 @@ export default function BookEditions({ workId }: BookEditionsProps) {
     const { data, isLoading, isError } = useBookEditions(workId);
     if (isLoading) return <Loader />;
 
-    if (isError) {
+    if(isError){
         return <ErrorMessage message="Unable to load editions." />;
     }
 
-    if (!data?.entries?.length) {
+    if(!data?.entries?.length){
         return (
             <section className="mt-8">
                 <h2 className="text-xl font-semibold text-primary">
@@ -42,50 +42,40 @@ export default function BookEditions({ workId }: BookEditionsProps) {
             <h2 className="text-xl font-semibold text-primary">
                 Editions ({data.size})
             </h2>
-
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {data.entries.slice(0, 5).map((edition) => {
+                {data.entries.slice(0, 6).map((edition) => {
                     const languages = edition.languages?.map((language) => {
                         const code = language.key.split("/").pop() ?? "";
-
                         return (
                             languageNames[code] ?? code.toUpperCase()
                         );
                     });
 
                     return (
-                        <div
-                            key={edition.key}
-                            className="rounded-xl border border-olive-300 p-4"
-                        >
+                        <div key={edition.key} className="rounded-xl border border-olive-300 p-4">
                             <h3 className="font-semibold text-primary">
                                 {edition.title || "Untitled edition"}
                             </h3>
-
                             <div className="mt-3 space-y-2 text-sm text-olive-600">
                                 <p>
                                     <span className="font-medium text-primary">
                                         Publisher:
                                     </span>{" "}
-                                    {edition.publishers?.length
-                                        ? edition.publishers.join(", ")
+                                    {edition.publishers?.length ? edition.publishers.join(", ")
                                         : "Not available"}
                                 </p>
-
                                 <p>
                                     <span className="font-medium text-primary">
                                         Published:
                                     </span>{" "}
                                     {edition.publish_date ?? "Not available"}
                                 </p>
-
                                 <p>
                                     <span className="font-medium text-primary">
                                         Pages:
                                     </span>{" "}
                                     {edition.number_of_pages ?? "Not available"}
                                 </p>
-
                                 <p>
                                     <span className="font-medium text-primary">
                                         Language:
@@ -94,14 +84,12 @@ export default function BookEditions({ workId }: BookEditionsProps) {
                                         ? languages.join(", ")
                                         : "Not available"}
                                 </p>
-
                                 <p>
                                     <span className="font-medium text-primary">
                                         Format:
                                     </span>{" "}
                                     {edition.physical_format ?? "Not available"}
                                 </p>
-
                                 {edition.isbn_13?.length ? (
                                     <p>
                                         <span className="font-medium text-primary">
@@ -110,7 +98,6 @@ export default function BookEditions({ workId }: BookEditionsProps) {
                                         {edition.isbn_13.join(", ")}
                                     </p>
                                 ) : null}
-
                                 {edition.isbn_10?.length ? (
                                     <p>
                                         <span className="font-medium text-primary">

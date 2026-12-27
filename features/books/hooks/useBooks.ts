@@ -1,4 +1,3 @@
-
 "use client";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { searchBooks } from "@/api/bookApi";
@@ -9,8 +8,7 @@ export function useBooks(options: BookSearchOptions) {
     const searchOptions = { ...options, query: searchQuery };
 
     const hasValidSearch = searchOptions.searchType === "isbn"
-        ? searchQuery.length >= 10
-        : searchQuery.length >= 2;
+        ? searchQuery.length >= 10 : searchQuery.length >= 2;
 
     const hasFilters = Boolean(
         searchOptions.genre ||
@@ -25,7 +23,7 @@ export function useBooks(options: BookSearchOptions) {
         queryKey: ["books", searchOptions],
         queryFn: () => searchBooks(searchOptions),
         enabled: hasValidSearch || hasFilters || hasSorting,
-        placeholderData: keepPreviousData,
+        placeholderData: keepPreviousData, //keep previous data when reload or pagination 
         retry: false,
     });
 }

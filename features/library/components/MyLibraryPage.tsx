@@ -23,12 +23,11 @@ export default function MyLibrary() {
 
     const filteredBooks = books.filter((book) => {
         const searchTerm = search.trim().toLowerCase();
-        const matchesSearch =
-            book.title.toLowerCase().includes(searchTerm) ||
+        const matchesSearch = book.title.toLowerCase().includes(searchTerm) ||
             book.authors.some((author) => author.toLowerCase().includes(searchTerm));
 
-        const matchesFilter = selectedFilter === "all"
-            ? true : selectedFilter === "favorites"
+        const matchesFilter = selectedFilter === "all" ? true 
+            : selectedFilter === "favorites"
             ? book.isFavorite : book.status === selectedFilter;
 
         return matchesSearch && matchesFilter;
@@ -38,7 +37,7 @@ export default function MyLibrary() {
     const startIndex = (currentPage - 1) * BOOKS_PER_PAGE;
     const currentBooks = filteredBooks.slice(startIndex, startIndex + BOOKS_PER_PAGE);
     const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
-    // Reset to page 1 if the current page becomes invalid.
+    // Reset to page 1 if the current page becomes invalid
     useEffect(() => {
         if(currentPage > Math.max(1, totalPages)){
             setCurrentPage(Math.max(1, totalPages));

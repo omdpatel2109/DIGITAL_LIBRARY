@@ -15,6 +15,7 @@ async function AuthorPageContent({ params }: AuthorPageProps) {
 
 export default function AuthorPage({ params }: AuthorPageProps) {
     return (
+        // till the main component is loading suspense render Loader component
         <Suspense fallback={<Loader />}>
             <AuthorPageContent params={params} />
         </Suspense>

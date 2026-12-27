@@ -20,24 +20,21 @@ export function useLibrary() {
         };
     }, []);
 
-    // Add a book.
-    const addBook = useCallback((
-        book: Omit<LibraryBook, "status" | "isFavorite" | "collectionIds" | "dateAdded">
-    ) => {
+    // Add a book
+    // useCallback :- It prevents React from creating a new function every time a component re-renders, unless one of its dependencies change
+    const addBook = useCallback((book: Omit<LibraryBook, "status" | "isFavorite" | "collectionIds" | "dateAdded">) => {
         const updatedBooks = addBookToLibrary(book);
         setBooks(updatedBooks);
     }, []);
 
-    // Remove a book.
+    // Remove a book
     const removeBook = useCallback((id: string) => {
         const updatedBooks = removeBookFromLibrary(id);
         setBooks(updatedBooks);
     }, []);
 
-    // Update a book.
-    const updateBook = useCallback((id: string,
-        updates: Partial<Pick<LibraryBook, "status" | "isFavorite" | "collectionIds">>
-    ) => {
+    // Update a book
+    const updateBook = useCallback((id: string, updates: Partial<Pick<LibraryBook, "status" | "isFavorite" | "collectionIds">>) => {
         const updatedBooks = updateLibraryBook(id, updates);
         setBooks(updatedBooks);
     }, []);
