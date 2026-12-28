@@ -19,7 +19,7 @@ export default function SimilarBooks({subjects, currentBookId }: SimilarBooksPro
 
     return (
         <section className="mt-10">
-            <h2 className="text-xl font-semibold text-primary">
+            <h2 className="text-xl font-semibold text-primary dark:text-white">
                 Similar Books
             </h2>
 
@@ -30,7 +30,7 @@ export default function SimilarBooks({subjects, currentBookId }: SimilarBooksPro
             )}
 
             {!isLoading && !isError && books.length === 0 && (
-                <p className="mt-3 text-sm text-olive-600">
+                <p className="mt-3 text-sm text-olive-600 dark:text-olive-300">
                     No similar books found.
                 </p>
             )}

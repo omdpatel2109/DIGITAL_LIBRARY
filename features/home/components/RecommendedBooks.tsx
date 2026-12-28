@@ -10,7 +10,7 @@ export default function RecommendedBooks() {
     if (isLibraryLoading || isLoading) {
         return (
             <section>
-                <h2 className="mb-5 text-xl font-semibold text-primary-hover">
+                <h2 className="mb-5 text-xl font-semibold text-primary-hover dark:text-olive-200">
                     Recommended for You
                 </h2>
 
@@ -24,7 +24,7 @@ export default function RecommendedBooks() {
     if (isError) {
         return (
             <section>
-                <h2 className="mb-5 text-xl font-semibold text-primary-hover">
+                <h2 className="mb-5 text-xl font-semibold text-primary-hover dark:text-olive-200">
                     Recommended for You
                 </h2>
 
@@ -40,11 +40,11 @@ export default function RecommendedBooks() {
     return (
         <section>
             <div className="mb-5">
-                <h2 className="text-xl font-semibold text-primary-hover">
+                <h2 className="text-xl font-semibold text-primary-hover dark:text-olive-200">
                     Recommended for You
                 </h2>
 
-                <p className="mt-1 text-sm text-olive-600">
+                <p className="mt-1 text-sm text-olive-600 dark:text-olive-400">
                     {interests.length > 0
                         ? `Based on your reading interests: ${interests.join(", ")}`
                         : "Popular books you might enjoy"}

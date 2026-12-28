@@ -13,12 +13,12 @@ export default function BookSection({title, query}: {
     return (
         <section>
             <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-primary-hover">
+                <h2 className="text-xl font-semibold text-primary-hover dark:text-olive-200">
                     {title}
                 </h2>
 
                 <Link href={`/explore?subject=${encodeURIComponent(title.toLowerCase().replaceAll(" ", "_"))}`}
-                    className="group inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    className="group inline-flex items-center gap-1 text-sm font-medium text-primary dark:text-olive-300">
                     <span className="hover:underline"> Explore more </span>
                     <ArrowRight size={15}/>
                 </Link>
@@ -35,7 +35,7 @@ export default function BookSection({title, query}: {
             )}
 
             {!isLoading && !isError && data?.docs?.length === 0 && (
-                <p className="py-5 text-sm text-olive-600">
+                <p className="py-5 text-sm text-olive-600 dark:text-olive-400">
                     No books found in this category.
                 </p>
             )}

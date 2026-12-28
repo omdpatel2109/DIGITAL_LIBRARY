@@ -9,6 +9,7 @@ import type {BookSearchType, BookSortOption} from "@/features/books/types/bookTy
 import type { ViewMode } from "@/features/explore/types/exploreTypes";
 import { getRecentSearches, saveRecentSearch, clearRecentSearches } from "@/features/explore/utils/recentSearchStorage";
 import EmptyState from "@/components/EmptyState";
+import SuccessMessage from "@/components/SuccessMessage";
 const BOOKS_PER_PAGE = 20;
 
 export default function Explore() {
@@ -36,6 +37,27 @@ export default function Explore() {
     const [viewMode, setViewMode] = useState<ViewMode>("grid");
     // Recent searches
     const [recentSearches, setRecentSearches] = useState<string[]>([]);
+    const [successMessage, setSuccessMessage] = useState("");
+    useEffect(() => {
+        const handleBookAdded = () => {
+            setSuccessMessage("Book added to your library successfully!");
+        };
+        const handleFavoriteAdded = () => {
+            setSuccessMessage("Book added to your favorites successfully!");
+        };
+        const handleCompareAdded = () => {
+            setSuccessMessage("Book added to compare successfully!");
+        };
+
+        window.addEventListener("book-added", handleBookAdded);
+        window.addEventListener("favorite-added", handleFavoriteAdded);
+        window.addEventListener("compare-added", handleCompareAdded);
+        return () => {
+            window.removeEventListener("book-added", handleBookAdded);
+            window.removeEventListener("favorite-added", handleFavoriteAdded);
+            window.removeEventListener("compare-added", handleCompareAdded);
+        };
+    }, []);
 
     // Load recent searches
     useEffect(() => {
@@ -130,12 +152,17 @@ export default function Explore() {
     return (
 
         <div className="space-y-5">
+            <SuccessMessage
+                message={successMessage}
+                isVisible={!!successMessage}
+                onClose={() => setSuccessMessage("")}
+            />
             {/* Page Heading */}
             <section>
-                <h1 className="text-3xl font-bold text-olive-800">
+                <h1 className="text-3xl font-bold text-olive-800 dark:text-olive-200">
                     Explore Books
                 </h1>
-                <p className="mt-2 text-olive-600">
+                <p className="mt-2 text-olive-600 dark:text-olive-400">
                     Search and discover your next favourite book.
                 </p>
             </section>

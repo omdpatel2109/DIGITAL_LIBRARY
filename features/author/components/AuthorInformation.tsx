@@ -18,12 +18,12 @@ export default function AuthorInformation({author, isFavorite, favoriteLoaded, o
         <section className="rounded-xl border border-olive-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-8">
             <div className="flex flex-col gap-6 sm:flex-row">
                 {/* Author image */}
-                <div className="relative h-48 w-40 shrink-0 overflow-hidden rounded-xl bg-olive-100">
+                <div className="relative h-48 w-40 shrink-0 overflow-hidden rounded-xl bg-olive-100 dark:bg-slate-800">
                     {authorImageUrl ? (
                         <img src={authorImageUrl} alt={`${author.name} portrait`}
                             className="h-full w-full object-cover"/>
                     ) : (
-                        <div className="flex h-full items-center justify-center text-5xl font-bold text-olive-600">
+                        <div className="flex h-full items-center justify-center text-5xl font-bold text-olive-600 dark:text-olive-300">
                             {author.name.charAt(0)}
                         </div>
                     )}
@@ -82,7 +82,7 @@ export default function AuthorInformation({author, isFavorite, favoriteLoaded, o
                             {author.links.slice(0, 4).map((link, index) => (
                                 <a key={`${link.url}-${index}`} href={link.url}
                                     target="_blank" rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
+                                    className="inline-flex items-center gap-1 text-sm text-primary hover:underline dark:text-olive-300">
                                     {link.title ?? "External link"}
                                     <ExternalLink size={14} />
                                 </a>

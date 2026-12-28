@@ -146,7 +146,7 @@ export default function AuthorProfile({ authorId }: AuthorProfileProps) {
         return (
             <div className="rounded-xl bg-white p-8 text-center dark:bg-slate-900">
                 <ErrorMessage message="Failed to load author information." />
-                <Link href="/explore" className="mt-4 inline-block text-primary hover:underline">
+                <Link href="/explore" className="mt-4 inline-block text-primary hover:underline dark:text-white">
                     Back to Explore
                 </Link>
             </div>
@@ -155,7 +155,7 @@ export default function AuthorProfile({ authorId }: AuthorProfileProps) {
 
     return (
         <div className="space-y-5">
-            <Link href="/explore" className="inline-flex items-center gap-2 text-primary hover:underline">
+            <Link href="/explore" className="inline-flex items-center gap-2 text-primary hover:underline dark:text-white">
                 <ArrowLeft size={18} />
                 Back to Explore
             </Link>

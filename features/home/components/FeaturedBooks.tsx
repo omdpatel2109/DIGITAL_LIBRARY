@@ -33,7 +33,7 @@ export default function FeaturedBooks() {
     if(isLoading){
         return (
             <section>
-                <h2 className="mb-5 text-2xl font-bold text-primary">
+                <h2 className="mb-5 text-2xl font-bold text-primary dark:text-olive-200">
                     Featured & Popular Books
                 </h2>
                 <div className="flex justify-center py-10">
@@ -46,7 +46,7 @@ export default function FeaturedBooks() {
     if(isError){
         return (
             <section>
-                <h2 className="mb-3 text-2xl font-bold text-primary">
+                <h2 className="mb-3 text-2xl font-bold text-primary dark:text-olive-200">
                     Featured & Popular Books
                 </h2>
                 <ErrorMessage message="Failed to load popular books. Please try again later." />
@@ -60,30 +60,30 @@ export default function FeaturedBooks() {
         <section>
             <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                    <h2 className="text-xl font-bold text-primary">
+                    <h2 className="text-xl font-bold text-primary dark:text-olive-200">
                         Featured & Popular Books
                     </h2>
-                    <p className="mt-1 text-sm text-primary">
+                    <p className="mt-1 text-sm text-primary dark:text-olive-400">
                         Discover books loved and rated by readers.
                     </p>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-3">
                     <Link href="/explore"
-                        className="text-sm font-medium text-primary hover:underline">
+                        className="text-sm font-medium text-primary hover:underline dark:text-olive-300">
                         Explore more
                     </Link>
 
                     <div className="flex gap-2">
                         <button type="button" onClick={() => scrollBooks("left")}
                             disabled={!canScrollLeft} aria-label="Scroll books left"
-                            className="rounded-full border border-olive-300 p-2 text-primary transition hover:bg-olive-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800 cursor-pointer">
+                            className="rounded-full border border-olive-300 p-2 text-primary transition hover:bg-olive-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-olive-200 dark:hover:bg-slate-800 cursor-pointer">
                             <ArrowLeft size={18} />
                         </button>
 
                         <button type="button" onClick={() => scrollBooks("right")}
                             disabled={!canScrollRight} aria-label="Scroll books right"
-                            className="rounded-full border border-olive-300 p-2 text-primary transition hover:bg-olive-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800 cursor-pointer">
+                            className="rounded-full border border-olive-300 p-2 text-primary transition hover:bg-olive-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-olive-200 dark:hover:bg-slate-800 cursor-pointer">
                             <ArrowRight size={18} />
                         </button>
                     </div>
@@ -91,7 +91,7 @@ export default function FeaturedBooks() {
             </div>
 
             {books.length === 0 ? (
-                <p className="py-6 text-center text-primary">
+                <p className="py-6 text-center text-primary dark:text-olive-400">
                     No popular books are available right now.
                 </p>
             ) : (

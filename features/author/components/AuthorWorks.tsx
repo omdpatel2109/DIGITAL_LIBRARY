@@ -39,20 +39,20 @@ export default function AuthorWorks({authorName, totalWorks, works, isLoading, i
                 <input type="text" value={search} onChange={(event) =>
                         onSearchChange(event.target.value)
                     } placeholder="Search author's books..."
-                    className="w-[500px] rounded-lg border border-olive-300 bg-white px-4 py-2 text-sm outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white"/>
+                    className="w-[500px] rounded-lg border border-olive-300 bg-white px-4 py-2 text-sm outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-olive-400"/>
                 <select value={sort} onChange={(event) =>
                         onSortChange(event.target.value as SortOption)
                     } className="rounded-lg border border-olive-300 bg-white px-4 py-2 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-white">
-                    <option value="title-asc">Title: A to Z</option>
-                    <option value="title-desc">Title: Z to A</option>
-                    <option value="year-newest">Newest first</option>
-                    <option value="year-oldest">Oldest first</option>
+                    <option value="title-asc" className="dark:bg-slate-800">Title: A to Z</option>
+                    <option value="title-desc" className="dark:bg-slate-800">Title: Z to A</option>
+                    <option value="year-newest" className="dark:bg-slate-800">Newest first</option>
+                    <option value="year-oldest" className="dark:bg-slate-800">Oldest first</option>
                 </select>
             </div>
 
             {/* Loading, error, empty and books states */}
             {isLoading ? ( <Loader /> ) : isError ? (
-                <p className="rounded-lg bg-white p-6 text-center text-red-600 dark:bg-slate-900">
+                <p className="rounded-lg bg-white p-6 text-center text-red-600 dark:bg-slate-900 dark:text-red-400">
                     Failed to load author's books.
                 </p>
             ) : works.length === 0 ? (
@@ -84,7 +84,7 @@ export default function AuthorWorks({authorName, totalWorks, works, isLoading, i
                         type="button"
                         onClick={() => onPageChange(page - 1)}
                         disabled={page === 1 || isLoading}
-                        className="cursor-pointer rounded-lg border border-olive-300 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-white"
+                        className="cursor-pointer rounded-lg border border-olive-300 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-white dark:hover:bg-slate-800"
                     >
                         Previous
                     </button>
@@ -97,7 +97,7 @@ export default function AuthorWorks({authorName, totalWorks, works, isLoading, i
                         type="button"
                         onClick={() => onPageChange(page + 1)}
                         disabled={page >= totalPages || isLoading}
-                        className="cursor-pointer rounded-lg border border-olive-300 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-white"
+                        className="cursor-pointer rounded-lg border border-olive-300 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-white dark:hover:bg-slate-800"
                     >
                         Next
                     </button>

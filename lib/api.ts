@@ -1,19 +1,8 @@
-// import axios from "axios";
-// const api = axios.create({
-//     baseURL: "https://openlibrary.org",
-//     timeout: 10000,
-//     headers: {
-//         "Content-Type": "application/json",
-//     },
-// });
-
-// export default api;
-
 import axios from "axios";
 
 const api = axios.create({
     baseURL: "/api/books",
-    timeout: 5000,
+    timeout: 15000,
     headers: {
         "Content-Type": "application/json",
     },

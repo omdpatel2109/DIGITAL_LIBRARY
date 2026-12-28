@@ -57,7 +57,7 @@ export default function BookDetails() {
         return (
             <div>
                 <ErrorMessage message={"Failed to load book details."} />
-                <Link href="/home" className="mt-4 inline-block text-primary">
+                <Link href="/home" className="mt-4 inline-block text-primary dark:text-white">
                     Back to Home
                 </Link>
             </div>
@@ -91,28 +91,28 @@ export default function BookDetails() {
     return (
         <div>
             {/* Back button */}
-            <Link href="/home" className="mb-2 inline-flex items-center gap-2 text-primary hover:underline">
+            <Link href="/home" className="mb-2 inline-flex items-center gap-2 text-primary hover:underline dark:text-white">
                 <ArrowLeft size={18} />
                 Back to Home
             </Link>
 
             {/* Book information */}
-            <div className="grid gap-8 md:grid-cols-[250px_1fr] rounded-xl border border-olive-200 bg-white p-5 shadow-sm ">
+            <div className="grid gap-8 md:grid-cols-[250px_1fr] rounded-xl border border-olive-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
 
                 {/* Book cover */}
-                <div className="relative aspect-[2/3] w-full max-w-[250px] overflow-hidden rounded-xl bg-olive-100">
+                <div className="relative aspect-[2/3] w-full max-w-[250px] overflow-hidden rounded-xl bg-olive-100 dark:bg-slate-800">
                     <Image src={getBookCoverUrl(coverId, "L")} alt={`${book.title} book cover`}
                         fill unoptimized sizes="250px" className="object-cover"/>
                 </div>
 
                 {/* Book details */}
                 <div>
-                    <h1 className="text-3xl font-bold text-primary">
+                    <h1 className="text-3xl font-bold text-primarydark:text-olive-300">
                         {book.title}
                     </h1>
 
                     {/* Authors */}
-                    <div className="mt-2 text-olive-600">
+                    <div className="mt-2 text-olive-600 dark:text-olive-300">
                         {authorsLoading ? (
                             <p>Loading authors...</p>
                         ) : authors.length > 0 ? (
@@ -120,7 +120,7 @@ export default function BookDetails() {
                                 By{" "}
                                 {authors.map((author, index) => (
                                     <span key={author.id}>
-                                        <Link href={`/authors/${author.id}`} className="font-medium text-primary hover:underline">
+                                        <Link href={`/authors/${author.id}`} className="font-medium text-primary hover:underline dark:text-olive-300">
                                             {author.name}
                                         </Link>
                                         {index < authors.length - 1 && ", "}
@@ -133,45 +133,45 @@ export default function BookDetails() {
                     </div>
 
                     {/* Publication information */}
-                    <div className="mt-5 grid grid-cols-1 gap-3 text-sm text-olive-600 sm:grid-cols-2">
+                    <div className="mt-5 grid grid-cols-1 gap-3 text-sm text-olive-600 dark:text-olive-300 sm:grid-cols-2">
                         <p>
-                            <span className="font-medium text-primary"> Published: </span>{" "}
+                            <span className="font-medium text-primary dark:text-olive-300"> Published: </span>{" "}
                             {publicationDate ?? "Not available"}
                         </p>
                         <p>
-                            <span className="font-medium text-primary"> Publisher: </span>{" "}
+                            <span className="font-medium text-primary dark:text-olive-300"> Publisher: </span>{" "}
                             {publishers?.length ? publishers.join(", ") : "Not available"}
                         </p>
                         <p>
-                            <span className="font-medium text-primary"> Pages: </span>{" "}
+                            <span className="font-medium text-primary dark:text-olive-300"> Pages: </span>{" "}
                             {pageCount ?? "Not available"}
                         </p>
                         <p>
-                            <span className="font-medium text-primary"> Language: </span>{" "}
+                            <span className="font-medium text-primary dark:text-olive-300"> Language: </span>{" "}
                             {languageNames?.length ? languageNames.join(", ") : "Not available"}
                         </p>
                         <p>
-                            <span className="font-medium text-primary"> Format: </span>{" "}
+                            <span className="font-medium text-primary dark:text-olive-300"> Format: </span>{" "}
                             {firstEdition?.physical_format ?? "Not available"}
                         </p>
                         <p>
-                            <span className="font-medium text-primary"> ISBN: </span>{" "}
+                            <span className="font-medium text-primary dark:text-olive-300"> ISBN: </span>{" "}
                             {isbn ?? "Not available"}
                         </p>
                     </div>
 
                     {/* Subjects count */}
-                    <p className="mt-4 text-sm text-olive-600">
+                    <p className="mt-4 text-sm text-olive-600 dark:text-olive-300">
                         {book.subjects?.length ? `${book.subjects.length} subjects available`
                             : "No subject information available"}
                     </p>
 
                     {/* Description */}
                     <div className="mt-6">
-                        <h2 className="text-xl font-semibold text-primary">
+                        <h2 className="text-xl font-semibold text-primary dark:text-olive-300">
                             Description
                         </h2>
-                        <p className="mt-2 leading-7 text-olive-700">
+                        <p className="mt-2 leading-7 text-olive-700 dark:text-olive-300">
                             {description?.trim() ? description : "Description is not available for this book."}
                         </p>
                     </div>
@@ -179,12 +179,12 @@ export default function BookDetails() {
                     {/* Subjects */}
                     {book.subjects?.length ? (
                         <div className="mt-6">
-                            <h2 className="text-xl font-semibold text-primary">
+                            <h2 className="text-xl font-semibold text-primary dark:text-olive-300">
                                 Subjects
                             </h2>
                             <div className="mt-3 flex flex-wrap gap-2">
                                 {book.subjects.slice(0, 10).map((subject) => (
-                                    <span key={subject} className="rounded-full bg-olive-100 px-3 py-1 text-sm text-olive-700">
+                                    <span key={subject} className="rounded-full bg-olive-100 px-3 py-1 text-sm text-olive-700 dark:bg-slate-800 dark:text-olive-300">
                                         {subject}
                                     </span>
                                 ))}
@@ -196,7 +196,7 @@ export default function BookDetails() {
                     {archiveUrl && (
                         <div className="mt-6">
                             <a href={archiveUrl} target="_blank" 
-                                className="inline-flex items-center gap-2 rounded-lg border border-olive-300 px-4 py-2 text-sm font-medium text-primary transition hover:bg-olive-100">
+                                className="inline-flex items-center gap-2 rounded-lg border border-olive-300 px-4 py-2 text-sm font-medium text-primary transition hover:bg-olive-100 dark:border-slate-600 dark:hover:bg-slate-800">
                                 View on Internet Archive
                                 <ExternalLink size={16} />
                             </a>

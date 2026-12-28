@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { useLibrary } from "@/features/library/hooks/useLibrary";
 import type { ReadingStatus } from "@/features/library/types/libraryType";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
@@ -10,6 +10,7 @@ import AddToLibraryButton from "@/features/library/components/AddToLibraryButton
 import BookFavoriteButton from "@/features/books/components/BookFavoriteButton";
 import { Star, X } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
+import SuccessMessage from "@/components/SuccessMessage";
 
 type LibraryFilter = "all" | "favorites" | ReadingStatus;
 
@@ -20,6 +21,18 @@ export default function MyLibrary() {
     const [currentPage, setCurrentPage] = useState(1);
     const [searchInput, setSearchInput] = useState("");
     const [search, setSearch] = useState("");
+    const [successMessage, setSuccessMessage] = useState("");
+
+    useEffect(() => {
+        const handleFavoriteAdded = () => {
+            setSuccessMessage("Book added to your favorites successfully!");
+        };
+
+        window.addEventListener("favorite-added", handleFavoriteAdded);
+        return () => {
+            window.removeEventListener("favorite-added", handleFavoriteAdded);
+        };
+    }, []);
 
     const filteredBooks = books.filter((book) => {
         const searchTerm = search.trim().toLowerCase();
@@ -60,6 +73,8 @@ export default function MyLibrary() {
 
     return (
         <div className="space-y-7">
+            <SuccessMessage message={successMessage} isVisible={!!successMessage}
+                onClose={() => setSuccessMessage("")}/>
             {/* Page heading */}
             <div className="mb-6 flex justify-between">
                 <div>

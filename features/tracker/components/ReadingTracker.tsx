@@ -9,11 +9,12 @@ import { useReadingTracker } from "@/features/tracker/hooks/useReadingTracker";
 import ReadingGoal from "@/features/tracker/components/ReadingGoal";
 import ReadingProgress from "@/features/tracker/components/ReadingProgress";
 import {createDefaultProgress, getCompletedBooksForYear, getLocalDateString} from "@/features/tracker/utils/trackerUtils";
+import ReadingStreak from "./ReadingStreak";
 
 export default function ReadingTracker() {
 
     const {books, isLoading: libraryLoading, updateBook} = useLibrary();
-    const {progressRecords, notes, reviews, isLoading: trackerLoading, saveProgress, createNote,editNote, removeNote, createReview, editReview, removeReview} = useReadingTracker();
+    const {progressRecords, notes, reviews, streak, isLoading: trackerLoading, saveProgress, createNote,editNote, removeNote, createReview, editReview, removeReview} = useReadingTracker();
     const [selectedBookId, setSelectedBookId] = useState("");
 
     if(libraryLoading || trackerLoading){
@@ -44,7 +45,7 @@ export default function ReadingTracker() {
     };
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-3">
 
             {/* Page heading */}
             <div>
@@ -56,12 +57,14 @@ export default function ReadingTracker() {
                 </p>
             </div>
 
+            <ReadingStreak streak={streak} />
+
             {/* Annual Reading Goal */}
             <ReadingGoal completedBooks={completedBooks} />
 
             {/* My Reading Progress */}
             <section>
-                <div className="mb-5">
+                <div className="mb-3">
                     <h2 className="text-xl font-semibold text-olive-800 dark:text-white">
                         My Reading Progress
                     </h2>

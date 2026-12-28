@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {Home, Search, Library, BookOpenCheck, ChartBar, PanelLeftClose, PanelLeftOpen,BookOpen} from "lucide-react";
+import {Home, Search, Library, BookOpenCheck, ChartBar, PanelLeftClose, PanelLeftOpen,BookOpen,GitCompareArrows} from "lucide-react";
 import { useState } from "react";
 
 const SIDEBAR_ITEMS = [
     { href: "/home", title: "Home", icon: Home, section: "DISCOVER" },
     { href: "/explore", title: "Explore Books", icon: Search, section: "DISCOVER" },
+    { href: "/compare", title: "Compare Books", icon: GitCompareArrows, section: "DISCOVER" },
     { href: "/mylibrary", title: "My Library", icon: Library, section: "MY READING" },
     { href: "/tracker", title: "Reading Tracker", icon: BookOpenCheck, section: "MY READING" },
     { href: "/analytics", title: "Reading Analytics", icon: ChartBar, section: "MY READING" },
@@ -17,16 +18,16 @@ export default function SideBar() {
     const [isExpanded, setIsExpanded] = useState(true);
 
     return (
-        <div className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-olive-300 bg-olive-200 transition-all duration-300 ${isExpanded ? "w-60" : "w-20"}`}>
+        <div className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-olive-300 bg-olive-200 transition-all duration-300 dark:border-slate-700 dark:bg-slate-900 ${isExpanded ? "w-60" : "w-20"}`}>
             {/* Logo Section */}
-            <div className={`flex min-h-20 items-center border-b border-olive-300 ${
+            <div className={`flex min-h-20 items-center border-b border-olive-300 dark:border-slate-700 ${
                 isExpanded ? "justify-between px-5" : "flex-row justify-center gap-2 py-3"}`}>
                 <Link href="/home" className="flex items-center gap-2.5"
                     title="BookNest Home">
-                    <BookOpen className="h-7 w-7 shrink-0 text-primary" />
+                    <BookOpen className="h-7 w-7 shrink-0 text-primary dark:text-olive-300" />
                     {isExpanded && (
-                        <span className="text-2xl font-bold text-primary">
-                            <span className="text-olive-500">Book</span>Nest
+                        <span className="text-2xl font-bold text-primary dark:text-olive-200">
+                            <span className="text-olive-500 dark:text-olive-400">Book</span>Nest
                         </span>
                     )}
                 </Link>
@@ -35,7 +36,7 @@ export default function SideBar() {
                 <button type="button" onClick={() => setIsExpanded((previous) => !previous)}
                     title={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
                     aria-label={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
-                    className="rounded-lg p-1 text-olive-500 transition hover:bg-olive-300 hover:text-olive-600 absolute -right-4 cursor-pointer">
+                    className="absolute -right-4 cursor-pointer rounded-lg p-1 text-olive-500 transition hover:bg-olive-300 hover:text-olive-600 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white">
                     {isExpanded ? (<PanelLeftClose className="h-6 w-6" />
                     ) : (<PanelLeftOpen className="h-6 w-6" />)}
                 </button>
@@ -53,7 +54,7 @@ export default function SideBar() {
 
                             {/* Section Heading */}
                             {isExpanded && (
-                                <p className="px-3 pb-1 text-sm font-semibold  text-primary">
+                                <p className="px-3 pb-1 text-sm font-semibold text-primary dark:text-olive-300">
                                     {section}
                                 </p>
                             )}
@@ -69,17 +70,17 @@ export default function SideBar() {
                                         title={!isExpanded ? item.title : undefined}
                                         aria-current={isActive ? "page" : undefined}
                                         className={`group relative flex items-center rounded-xl py-3 text-sm font-medium transition-all duration-200 ${ isExpanded ? "gap-3 px-3" : "justify-center px-0"} 
-                                        ${isActive ? "bg-olive-500/30 text-primary"
-                                            : "text-primary/80 hover:bg-olive-300 hover:text-primary"
+                                        ${isActive ? "bg-olive-500/30 text-primary dark:bg-olive-400/20 dark:text-olive-200"
+                                            : "text-primary/80 hover:bg-olive-300 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                                         }`}>
                                         {/* Active Indicator */}
                                         {isActive && (
-                                            <span className="absolute left-0 h-6 w-1 rounded-r-full bg-primary" />
+                                            <span className="absolute left-0 h-6 w-1 rounded-r-full bg-primary dark:bg-olive-300" />
                                         )}
 
                                         <Icon size={20}
                                             className={`shrink-0 ${ isActive
-                                            ? "text-primary" : "text-olive-500 group-hover:text-primary"
+                                            ? "text-primary dark:text-olive-300" : "text-olive-500 group-hover:text-primary dark:text-slate-400 dark:group-hover:text-olive-300"
                                             }`}
                                         />
 
