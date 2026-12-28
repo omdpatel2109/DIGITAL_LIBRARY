@@ -55,8 +55,7 @@ export default function AnalyticsDashboard() {
                 <GenreChart data={analytics.genreStats}/>
 
                 <ReadingGoalChart targetBooks={analytics.goal?.targetBooks ?? 0}
-                    completedBooks={analytics.goal
-                        ? analytics.goal.targetBooks - analytics.remainingBooks : 0
+                    completedBooks={analytics.goal ? analytics.goal.targetBooks - analytics.remainingBooks : 0
                     } progress={analytics.goalProgress}
                     remainingBooks={analytics.remainingBooks}/>
 

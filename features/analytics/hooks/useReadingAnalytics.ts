@@ -22,7 +22,7 @@ export function useReadingAnalytics() {
 
         loadAnalytics();
 
-        // Update analytics when app data changes
+        // Update analytics when app data changes so can use as the pop up success message
         window.addEventListener("booknest-data-updated", loadAnalytics);
         window.addEventListener("storage", loadAnalytics);
 

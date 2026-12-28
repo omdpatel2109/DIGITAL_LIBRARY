@@ -21,19 +21,24 @@ export default function CompletionTrends({ data }: CompletionTrendsProps) {
                     No reading completion trends available.
                 </div>
             ) : (
+                // convert chart into responsive
                 <ResponsiveContainer width="100%" height={280}>
+                    {/* create a line chart for the */}
                     <LineChart data={data}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                        {/* add grid lines in the chart */}
+                        <CartesianGrid strokeDasharray="3" vertical={false} />
 
-                        <XAxis dataKey="month" />
-                        <YAxis allowDecimals={false} />
+                        <XAxis dataKey="month" /> {/*X axis data */}
+                        <YAxis allowDecimals={false} /> {/* Y axis data */}
 
+                        {/* display data when hovering */}
                         <Tooltip />
 
+                        {/* Draws the actual line representing data */}
                         <Line type="monotone"
-                            dataKey="books"
+                            dataKey="books"//Tells Recharts which property contains the values for the line
                             name="Total Completed Books"
-                            stroke="#718B65"
+                            stroke="#718B65" //line color
                             strokeWidth={3}
                             dot={{ r: 4 }}
                             activeDot={{ r: 6 }}

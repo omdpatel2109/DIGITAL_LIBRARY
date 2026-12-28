@@ -89,7 +89,6 @@ export function deleteReadingNote(noteId: string): ReadingNote[] {
 }
 
 // REVIEWS 
-
 export function getBookReviews(): BookReview[] {
     return getStoredData<BookReview[]>(REVIEWS_KEY, []);
 }
@@ -131,7 +130,6 @@ export function deleteBookReview(reviewId: string): BookReview[] {
 }
 
 //ANNUAL GOAL 
-
 export function getReadingGoal(): ReadingGoal | null {
     return getStoredData<ReadingGoal | null>(GOAL_KEY, null);
 }

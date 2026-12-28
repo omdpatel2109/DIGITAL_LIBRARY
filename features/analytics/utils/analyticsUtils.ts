@@ -30,21 +30,21 @@ export function calculateAnalytics(books: LibraryBook[], progressRecords: Readin
     const currentlyReading = books.filter((book) => book.status === "currently-reading").length;
     const wantToRead = books.filter((book) => book.status === "want-to-read").length;
 
-    // Total pages read from page-based progress records only.
+    // Total pages read from page-based progress records only
     const totalPagesRead = progressRecords.reduce((total, progress) => {
         if(progress.progressType === "percentage"){
             return total;
         }
-            return total + Math.max(0, progress.currentPage);
+        return total + Math.max(0, progress.currentPage); //add the total page into final result 
         }, 0
     );
 
-    // Only count books that are currently marked as Completed.
+    // Only count books that are currently marked as Completed
     const completedBookIds = new Set(
         books.filter((book) => book.status === "completed").map((book) => book.id)
     );
 
-    // Store unique book IDs for each month.
+    // Store unique book IDs for each month Jan-0, Feb-1, March-2
     const monthlyBookIds = new Map<number, Set<string>>();
 
     progressRecords.forEach((progress) => {
@@ -61,15 +61,16 @@ export function calculateAnalytics(books: LibraryBook[], progressRecords: Readin
         if(!monthlyBookIds.has(month)){
             monthlyBookIds.set(month, new Set<string>());
         }
+        //If the same ID is added more than once, the Set keeps only one copy
         monthlyBookIds.get(month)!.add(progress.bookId);
     });
 
-    // Count completed books for each month.
+    // Count completed books for each month.index represent months from 0 to 11
     const monthlyCompletions = Array.from({ length: 12 }, (_, index) => {
             const count = monthlyBookIds.get(index)?.size ?? 0;
             return {
-                month: new Date(currentYear, index).toLocaleString("en", {
-                    month: "short",
+                month: new Date(currentYear, index).toLocaleString("en", { 
+                    month: "short", //convert month into short form january -> jan
                 }),
                 books: count,
             };
@@ -79,12 +80,10 @@ export function calculateAnalytics(books: LibraryBook[], progressRecords: Readin
     // Reading status distribution.
     const statusDistribution = (Object.keys(statusLabels) as ReadingStatus[]).map((status) => ({
         name: statusLabels[status],
-        value: books.filter(
-            (book) => book.status === status
-        ).length,
+        value: books.filter((book) => book.status === status).length,
     }));
 
-    // Favourite genres.
+    // Favourite genres and store the count
     const genreCounts: Record<string, number> = {};
     books.forEach((book) => {
         book.genres?.forEach((genre) => {
@@ -95,12 +94,12 @@ export function calculateAnalytics(books: LibraryBook[], progressRecords: Readin
         });
     });
 
-    const genreStats = Object.entries(genreCounts).map(([genre, count]) => ({
-            genre,
-            books: count,
-        })).sort((a, b) => b.books - a.books);
+    //Convert genre object into an array
+    const genreStats = Object.entries(genreCounts).map(([genre, count]) => ({genre, books: count,
+        })).sort((a, b) => b.books - a.books); //Sorts the array in descending order
 
-    // Cumulative completion trends.
+    // Cumulative completion trends
+    // this calculate like completed books in jan=3, Feb=5(3(Jan)+2), March=6(3+2+1)
     let cumulativeBooks = 0;
     const completionTrends = monthlyCompletions.map((item) => {
         cumulativeBooks += item.books;
@@ -110,14 +109,12 @@ export function calculateAnalytics(books: LibraryBook[], progressRecords: Readin
         };
     });
 
-    // Annual reading goal.
+    // Annual reading goal
     const validGoal = goal?.year === currentYear ? goal : null;
 
     const completedThisYear = getCompletedBooksForYear(books, progressRecords, currentYear);
     const goalProgress = validGoal && validGoal.targetBooks > 0
-            ? Math.min(100, Math.round(
-                    (completedThisYear / validGoal.targetBooks) * 100
-                )
+            ? Math.min(100, Math.round((completedThisYear / validGoal.targetBooks) * 100)
             ) : 0;
 
     const remainingBooks = validGoal ? Math.max(0, validGoal.targetBooks - completedThisYear):0;

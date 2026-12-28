@@ -9,6 +9,7 @@ interface ReadingGoalChartProps {
 }
 
 export default function ReadingGoalChart({targetBooks, completedBooks, progress, remainingBooks}: ReadingGoalChartProps) {
+    //This creates the data array required by Recharts
     const data = [{ name: "Goal Progress", value: progress }];
 
     return (
@@ -25,20 +26,23 @@ export default function ReadingGoalChart({targetBooks, completedBooks, progress,
                 <>
                     <div className="relative h-64">
                         <ResponsiveContainer width="100%" height="100%">
-                            <RadialBarChart data={data}
-                                cx="50%" cy="50%"
+                            <RadialBarChart data={data} //Passes the chart data
+                                cx="50%" cy="50%" //center placed on 50% height n width
                                 innerRadius="70%"
                                 outerRadius="100%"
-                                startAngle={90}
+                                startAngle={90} //starting angle start from 90 degree
                                 endAngle={-270}>
-                                <PolarAngleAxis
+                                {/* This configures the numerical scale of your radial chart */}
+                                <PolarAngleAxis //50% complete then show 50% for that
                                     type="number"
                                     domain={[0, 100]}
-                                    tick={false}/>
-
+                                    tick={false} //remove the 10 20 no. display around the circle
+                                /> 
+                                
+                                {/* This component actually draws the circular progress bar - completed bar */}
                                 <RadialBar
                                     dataKey="value"
-                                    cornerRadius={12}
+                                    cornerRadius={10}
                                     fill="#718B65"
                                     background/>
 
@@ -46,7 +50,7 @@ export default function ReadingGoalChart({targetBooks, completedBooks, progress,
                             </RadialBarChart>
                         </ResponsiveContainer>
 
-                        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                        <div className="absolute inset-0 flex flex-col items-center justify-center">
                             <span className="text-3xl font-bold text-olive-800 dark:text-white">
                                 {progress}%
                             </span>
@@ -61,8 +65,7 @@ export default function ReadingGoalChart({targetBooks, completedBooks, progress,
                         <p>
                             <strong>{completedBooks}</strong> of{" "}
                             <strong>{targetBooks}</strong> books completed
-                        </p>
-
+                        </p>    
                         <p>
                             {remainingBooks} books remaining
                         </p>

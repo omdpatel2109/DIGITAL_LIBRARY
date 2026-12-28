@@ -27,7 +27,7 @@ export default function GenreChart({ data }: GenreChartProps) {
                         data={topGenres}
                         layout="vertical"
                         margin={{ left: 10, right: 15 }}>
-                        <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                        <CartesianGrid strokeDasharray="3" horizontal={false} />
 
                         <XAxis type="number" allowDecimals={false} />
                         <YAxis type="category"
@@ -39,7 +39,7 @@ export default function GenreChart({ data }: GenreChartProps) {
                         <Bar dataKey="books"
                             name="Books"
                             fill="#89945E"
-                            radius={[0, 5, 5, 0]}/>
+                            />
                     </BarChart>
                 </ResponsiveContainer>
             )}

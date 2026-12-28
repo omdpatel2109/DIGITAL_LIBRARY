@@ -25,17 +25,20 @@ export default function ReadingStatusChart({ data }: ReadingStatusChartProps) {
                 </div>
             ) : (
                 <ResponsiveContainer width="100%" height={280}>
-                    <PieChart>
+                    <PieChart> {/* This creates the main pie chart area */}
+                        {/* it creates the actual pie chart */}
                         <Pie data={data} dataKey="value" nameKey="name"
                             cx="50%" cy="50%"
                             outerRadius={90} paddingAngle={3}>
+                            {/* create pie for the each status */}
                             {data.map((item, index) => (
                                 <Cell key={item.name}
-                                    fill={COLORS[index % COLORS.length]}/>
+                                    fill={COLORS[index]}/>
                             ))}
                         </Pie>
 
                         <Tooltip />
+                        {/* Legend displays the names of the reading status along with their colors */}
                         <Legend />
                     </PieChart>
                 </ResponsiveContainer>

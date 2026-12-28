@@ -24,7 +24,7 @@ export default function MonthlyCompletions({ data }: MonthlyCompletionsProps) {
             ) : (
                 <ResponsiveContainer width="100%" height={280}>
                     <BarChart data={data}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                        <CartesianGrid strokeDasharray="3" vertical={false} />
 
                         <XAxis dataKey="month" />
                         <YAxis allowDecimals={false} />
@@ -35,7 +35,7 @@ export default function MonthlyCompletions({ data }: MonthlyCompletionsProps) {
                             dataKey="books"
                             name="Completed Books"
                             fill="#718B65"
-                            radius={[5, 5, 0, 0]}
+                            radius={[5, 5, 0, 0]} //topLeft, topRight, bottomRight, bottomLeft
                         />
                     </BarChart>
                 </ResponsiveContainer>
