@@ -6,6 +6,7 @@ import { calculateAnalytics, type AnalyticsData } from "@/features/analytics/uti
 
 const emptyAnalytics: AnalyticsData = calculateAnalytics([], [], null);
 
+
 export function useReadingAnalytics() {
     const [analytics, setAnalytics] = useState<AnalyticsData>(emptyAnalytics);
     const [isLoading, setIsLoading] = useState(true);

@@ -83,20 +83,23 @@ export function calculateAnalytics(books: LibraryBook[], progressRecords: Readin
         value: books.filter((book) => book.status === status).length,
     }));
 
-    // Favourite genres and store the count
+    // Favourite genres and book counts
     const genreCounts: Record<string, number> = {};
     books.forEach((book) => {
-        book.genres?.forEach((genre) => {
-            const cleanedGenre = genre.trim();
-            if(cleanedGenre){
-                genreCounts[cleanedGenre] = (genreCounts[cleanedGenre] || 0) + 1;
-            }
-        });
-    });
+        const uniqueGenres = new Set(
+            (book.genres ?? []).map((genre) => genre.trim())
+                .filter(Boolean).map((genre) => genre.toLowerCase())
+        );
 
+        uniqueGenres.forEach((genre) => {genreCounts[genre] = (genreCounts[genre] ?? 0) + 1});
+    });
     //Convert genre object into an array
-    const genreStats = Object.entries(genreCounts).map(([genre, count]) => ({genre, books: count,
-        })).sort((a, b) => b.books - a.books); //Sorts the array in descending order
+    const genreStats = Object.entries(genreCounts)
+        .map(([genre, count]) => ({
+            genre: genre.charAt(0).toUpperCase() + genre.slice(1),
+            books: count,
+        }))
+        .sort((a, b) => b.books - a.books); //Sorts the array in descending order
 
     // Cumulative completion trends
     // this calculate like completed books in jan=3, Feb=5(3(Jan)+2), March=6(3+2+1)

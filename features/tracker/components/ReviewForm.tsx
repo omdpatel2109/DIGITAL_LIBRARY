@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Star } from "lucide-react";
 import type { BookReview } from "@/features/tracker/types/trackerType";
+import DeleteBox from "@/components/DeleteBox";
 interface ReviewFormProps {
     bookId: string;
     reviews: BookReview[];
@@ -16,6 +17,7 @@ export default function ReviewForm({bookId, reviews, onAdd, onUpdate, onDelete}:
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editRating, setEditRating] = useState("5");
     const [editReview, setEditReview] = useState("");
+    const [deleteId, setDeleteId] = useState<string | null>(null);
 
     const bookReviews = reviews.filter((item) => item.bookId === bookId);
 
@@ -140,11 +142,8 @@ export default function ReviewForm({bookId, reviews, onAdd, onUpdate, onDelete}:
                                         Edit
                                     </button>
 
-                                    <button type="button" onClick={() => {
-                                            if(window.confirm("Delete this review?")){
-                                                onDelete(item.id);
-                                            }
-                                        }} className="text-xs font-medium text-red-600 hover:underline cursor-pointer">
+                                    <button type="button" onClick={() => setDeleteId(item.id)}
+                                        className="text-xs font-medium text-red-600 hover:underline cursor-pointer">
                                         Delete
                                     </button>
                                 </div>
@@ -153,6 +152,15 @@ export default function ReviewForm({bookId, reviews, onAdd, onUpdate, onDelete}:
                     </div>
                 ))}
             </div>
+            <DeleteBox isOpen={Boolean(deleteId)} itemName="review"
+                onCancel={() => setDeleteId(null)}
+                onConfirm={() => {
+                    if(deleteId){
+                        onDelete(deleteId);
+                        setDeleteId(null);
+                    }
+                }}
+            />
         </section>
     );
 }

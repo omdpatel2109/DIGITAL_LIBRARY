@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
 import { useReadingGoal } from "@/features/tracker/hooks/useReadingGoal";
+
 interface ReadingGoalProps {
     completedBooks: number;
 }
 
 export default function ReadingGoal({completedBooks}: ReadingGoalProps) {
-
     const {goal, isLoading, updateGoal} = useReadingGoal();
     const [target, setTarget] = useState("");
     const targetBooks = goal?.targetBooks ?? 0;

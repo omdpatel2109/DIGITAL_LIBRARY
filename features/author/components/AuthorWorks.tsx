@@ -67,7 +67,7 @@ export default function AuthorWorks({authorName, totalWorks, works, isLoading, i
                             id={work.key}
                             title={work.title}
                             authors={[authorName]}
-                            coverId={work.cover_id}
+                            coverId={work.cover_id ?? work.covers?.[0]}
                             year={work.first_publish_year}
                             viewMode="grid"
                             rating={work.rating}

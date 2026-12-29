@@ -15,7 +15,7 @@ export function calculateRemainingPages(currentPage: number, totalPages: number)
     return Math.max(0, totalPages - currentPage);
 }
 
-// Create a default progress record
+// Create a default progress record - for initial progress
 export function createDefaultProgress(bookId: string): ReadingProgress {
     return { bookId, currentPage: 0,
         totalPages: 0, updatedAt: new Date().toISOString(),
@@ -30,7 +30,7 @@ export function formatReadingDate(date?: string): string {
     return new Date(`${date}T00:00:00`).toLocaleDateString();
 }
 
-// from here new
+// origress % count
 export function getProgressPercentage(progress: ReadingProgress): number {
     if(progress.progressType === "percentage"){
         return Math.min(100, Math.max(0, progress.percentage ?? 0));
@@ -39,6 +39,7 @@ export function getProgressPercentage(progress: ReadingProgress): number {
     return calculateReadingPercentage(progress.currentPage, progress.totalPages);
 }
 
+//Gets the current local date in YYYY-MM-DD format
 export function getLocalDateString(): string {
     const date = new Date();
     const year = date.getFullYear();
@@ -48,8 +49,9 @@ export function getLocalDateString(): string {
     return `${year}-${month}-${day}`;
 }
 
+//Counts the books that user completed in a particular year
 export function getCompletedBooksForYear(books: LibraryBook[], progressRecords: ReadingProgress[], year: number): number {
-    const completedBookIds = new Set(
+    const completedBookIds = new Set( //set-prevent from duplicate ID
         books.filter((book) => book.status === "completed")
             .map((book) => book.id)
     );
@@ -61,7 +63,7 @@ export function getCompletedBooksForYear(books: LibraryBook[], progressRecords: 
         }
 
         const completionYear = new Date(`${progress.completionDate}T00:00:00`).getFullYear();
-
+        //if year & completion year match then add the book into anual reading
         if(completionYear === year){
             countedBookIds.add(progress.bookId);
         }

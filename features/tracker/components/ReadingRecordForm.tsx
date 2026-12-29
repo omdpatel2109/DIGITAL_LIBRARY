@@ -43,20 +43,19 @@ export default function ReadingRecordForm({book, progress, onSave, onStatusChang
 
     // Save reading progress.
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-
         event.preventDefault();
         const current = Number(currentPage);
         const total = Number(totalPages);
         const percent = Number(percentage);
 
-        // Validate page-based progress.
+        // Validate page-based progress
         if(progressType === "pages"){
             if(!Number.isInteger(current) || !Number.isInteger(total) || current < 0 || total < 0 || current > total){
                 return;
             }
         }
 
-        // Validate percentage-based progress.
+        // Validate percentage-based progress
         if(progressType === "percentage"){
             if(percentage.trim() === "" || !Number.isFinite(percent) || percent < 0 || percent > 100){
                 return;
@@ -80,7 +79,7 @@ export default function ReadingRecordForm({book, progress, onSave, onStatusChang
     };
 
     // Automatically set or clear completion date
-    // when reading status changes.
+    // when reading status changes
     const handleStatusChange = (status: ReadingStatus) => {
         const nextCompletionDate = status === "completed"
             ? progress?.completionDate ?? getLocalDateString() : undefined;
@@ -162,14 +161,12 @@ export default function ReadingRecordForm({book, progress, onSave, onStatusChang
                             step="1" value={currentPage}
                             onChange={(event) => setCurrentPage(event.target.value)}
                             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white"/>
-
                     </div>
 
                     <div>
                         <label className="mb-1 block text-xs text-gray-600 dark:text-gray-400">
                             Total Pages
                         </label>
-
                         <input type="number" min="0" step="1" value={totalPages}
                             onChange={(event) => setTotalPages(event.target.value)}
                             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white"/>

@@ -46,8 +46,11 @@ export default function BookDetails() {
         if(!book?.title || !workId || authorsLoading){
             return;
         }
-        addRecentlyViewedBook({ id: workId, title: book.title, authors: JSON.parse(authorNamesKey) as string[], coverId, firstPublishYear: publicationYear, rating, ratingsCount });
-    }, [ workId, book?.title, authorsLoading, authorNamesKey, coverId, publicationYear, rating, ratingsCount ]);
+        addRecentlyViewedBook({id: workId, title: book.title, authors: authorNames,
+            coverId, firstPublishYear: publicationYear,
+            rating: rating ?? undefined, ratingsCount: ratingsCount ?? undefined
+        });
+    }, [ workId, book?.title, authorsLoading, coverId, publicationYear, rating, ratingsCount ]);
 
     if(isLoading){
         return <Loader />;
@@ -211,8 +214,8 @@ export default function BookDetails() {
                             authors={authorNames}
                             coverId={coverId}
                             firstPublishYear={publicationYear}
-                            rating={rating}
-                            ratingsCount={ratingsCount}
+                            rating={rating ?? undefined}
+                            ratingsCount={ratingsCount ?? undefined}
                         />
 
                         <BookFavoriteButton

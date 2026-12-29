@@ -8,26 +8,27 @@ interface BookFavoriteButtonProps {
     authors?: string[];
     coverId?: number;
     firstPublishYear?: number;
+    genres?: string[];
 }
 
-export default function BookFavoriteButton({id, title, authors = [], coverId, firstPublishYear}: BookFavoriteButtonProps) {
+export default function BookFavoriteButton({id, title, authors = [], coverId, firstPublishYear,genres = []}: BookFavoriteButtonProps) {
     const { books, isLoading, addBook, updateBook } = useLibrary();
-
     const savedBook = books.find((book) => book.id === id);
     const isFavorite = savedBook?.isFavorite ?? false;
-
     const handleFavorite = (event: React.MouseEvent<HTMLButtonElement>) => {
-        if (isLoading) return;
         event.preventDefault();
         event.stopPropagation();
+        if (isLoading) return;
+
         if(!savedBook){
-            addBook({ id, title, authors, coverId, firstPublishYear });
+            addBook({id, title, authors, coverId, firstPublishYear, genres,});
+            updateBook(id, { isFavorite: true });
             window.dispatchEvent(new Event("favorite-added"));
             return;
         }
         updateBook(id, { isFavorite: !isFavorite });
         if(!isFavorite){
-            window.dispatchEvent(new Event("favorite-added")); //for success message display
+            window.dispatchEvent(new Event("favorite-added"));
         }
     };
 
@@ -37,8 +38,7 @@ export default function BookFavoriteButton({id, title, authors = [], coverId, fi
             title={isFavorite ? "Remove from favorites" : "Add to favorites"}
             className={`flex h-8 w-8 items-center justify-center rounded-full border shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${
                 isFavorite ? "border-red-300 bg-red-100 text-red-600 hover:bg-red-100"
-                    : "border-red-300 bg-red-100 text-red-700 hover:bg-red-200"
-            }`}>
+                    : "border-red-300 bg-red-100 text-red-700 hover:bg-red-200"}`}>
             <Heart size={16} strokeWidth={2} fill={isFavorite ? "currentColor" : "none"}/>
         </button>
     );

@@ -52,6 +52,7 @@ export default function BookSection({title, query}: {
                         year={book.first_publish_year}
                         rating={book.ratings_average}
                         ratingsCount={book.ratings_count}
+                        genres={book.subject ?? []}
                     />
                 ))}
             </div>

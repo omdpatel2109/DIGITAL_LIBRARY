@@ -33,7 +33,8 @@ export default function ReadingStatusChart({ data }: ReadingStatusChartProps) {
                             {/* create pie for the each status */}
                             {data.map((item, index) => (
                                 <Cell key={item.name}
-                                    fill={COLORS[index]}/>
+                                    fill={COLORS[index]}
+                                    />
                             ))}
                         </Pie>
 

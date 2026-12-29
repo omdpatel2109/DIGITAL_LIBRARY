@@ -1,5 +1,4 @@
 "use client";
-
 import { Flame, Trophy, CalendarDays } from "lucide-react";
 import type { ReadingStreakSummary } from "@/features/tracker/utils/readingStreakStorage";
 

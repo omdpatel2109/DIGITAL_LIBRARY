@@ -52,6 +52,8 @@ export default function BookCard({id, title, authors = [], coverId, year, rating
                 title={title}
                 authors={authors}
                 coverId={coverId}
+                firstPublishYear={year}
+                genres={genres}
             />
         </>
     );
@@ -88,10 +90,12 @@ export default function BookCard({id, title, authors = [], coverId, year, rating
                 <div className="hidden items-center gap-1 text-sm sm:flex">
                     <Star size={14} className="shrink-0 fill-yellow-400 text-yellow-500"/>
                     <span className="font-medium text-primary dark:text-olive-200">
-                        {rating != null ? rating.toFixed(1) : "N/A"}
+                        {rating != null ? rating.toFixed(1) : "Not rated yet"}
                     </span>
                     <span className="text-xs text-olive-500 dark:text-slate-400">
-                        ({ratingsCount != null ? ratingsCount.toLocaleString() : 0})
+                        {ratingsCount != null && ratingsCount > 0
+                        ? `(${ratingsCount.toLocaleString()} ratings)`
+                        : "(No ratings yet)"}
                     </span>
                 </div>
 

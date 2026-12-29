@@ -3,7 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { Search, X, Trash2, GitCompareArrows } from "lucide-react";
+import { Search, X, Trash2 } from "lucide-react";
 import { searchBooks } from "@/api/bookApi";
 import { getBookCoverUrl } from "@/features/books/utils/bookUtils";
 import CompareBookButton from "./CompareBookButton";

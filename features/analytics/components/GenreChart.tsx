@@ -22,26 +22,30 @@ export default function GenreChart({ data }: GenreChartProps) {
                     No genre information available.
                 </div>
             ) : (
-                <ResponsiveContainer width="100%" height={280}>
-                    <BarChart
-                        data={topGenres}
-                        layout="vertical"
-                        margin={{ left: 10, right: 15 }}>
-                        <CartesianGrid strokeDasharray="3" horizontal={false} />
-
-                        <XAxis type="number" allowDecimals={false} />
-                        <YAxis type="category"
-                            dataKey="genre"
-                            width={100}/>
-
-                        <Tooltip />
-
-                        <Bar dataKey="books"
-                            name="Books"
-                            fill="#89945E"
+                <div className="min-w-0">
+                    <ResponsiveContainer width="100%" height={280}>
+                        <BarChart
+                            data={topGenres}
+                            layout="vertical"
+                            margin={{ left: 10, right: 15 }}
+                        >
+                            <CartesianGrid strokeDasharray="3" horizontal={false} />
+                            <XAxis type="number" allowDecimals={false} 
+                            tick={{ fontSize: 14 }} />
+                            <YAxis
+                                type="category"
+                                dataKey="genre"
+                                width={100} tick={{ fontSize: 14 }} 
                             />
-                    </BarChart>
-                </ResponsiveContainer>
+                            <Tooltip />
+                            <Bar
+                                dataKey="books"
+                                name="Books"
+                                fill="#89945E"
+                            />
+                        </BarChart>
+                    </ResponsiveContainer>
+                </div>
             )}
         </div>
     );

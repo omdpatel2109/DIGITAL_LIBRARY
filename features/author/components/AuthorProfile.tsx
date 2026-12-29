@@ -57,6 +57,15 @@ export default function AuthorProfile({ authorId }: AuthorProfileProps) {
         }),
     });
 
+    useEffect(() => {
+    ratingQueries.forEach((query, index) => {
+        console.log("Book:", authorEntries[index]?.title);
+        console.log("Rating data:", query.data);
+        console.log("Rating error:", query.error);
+        console.log("Loading:", query.isLoading);
+    });
+}, [ratingQueries, authorEntries]);
+
     // Fetch editions only when the author works response has no publication year
     const editionQueries = useQueries({
         queries: authorEntries.map((work) => {
@@ -65,7 +74,7 @@ export default function AuthorProfile({ authorId }: AuthorProfileProps) {
             return {
                 queryKey: ["bookEditions", workId],
                 queryFn: () => getBookEditions(workId),
-                enabled: Boolean(workId) && work.first_publish_year == null,
+                enabled: Boolean(workId) && work.first_publish_year == null || work.cover_id == null,
                 staleTime: 5 * 60 * 1000,
                 retry: false,
             };
@@ -77,12 +86,15 @@ export default function AuthorProfile({ authorId }: AuthorProfileProps) {
         return authorEntries.map((work, index) => {
             const ratingData = ratingQueries[index]?.data?.summary;
             const editionData = editionQueries[index]?.data;
-
             const editionYear = getPublicationYear(
                 editionData?.entries.map((edition) => edition.publish_date) ?? []
             );
 
-            return {...work, rating: ratingData?.average ?? work.rating,
+            // Get the first available cover from the editions
+            const editionCoverId = editionData?.entries.find((edition) => edition.covers?.length)?.covers?.[0];
+
+            return {...work, cover_id: work.cover_id ?? editionCoverId,
+                rating: ratingData?.average ?? work.rating,
                 ratingsCount: ratingData?.count ?? work.ratingsCount,
                 first_publish_year: work.first_publish_year ?? editionYear,
             };

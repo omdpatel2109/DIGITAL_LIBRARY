@@ -16,7 +16,7 @@ function generateId(): string {
 function getStoredData<T>(key: string, fallback: T): T {
     try{
         const data = localStorage.getItem(key);
-        return data ? JSON.parse(data) as T : fallback;
+        return data ? JSON.parse(data) as T : fallback; //convert into javascript value
     }catch(error){
         console.error(`Failed to read ${key}:`, error);
         return fallback;
@@ -38,7 +38,7 @@ export function getReadingProgress(): ReadingProgress[] {
 export function saveReadingProgress(progress: ReadingProgress): ReadingProgress[] {
     const records = getReadingProgress();
     const updatedRecords = records.some((item) => item.bookId === progress.bookId)
-        ? records.map((item) =>item.bookId === progress.bookId ? progress : item)
+        ? records.map((item) => item.bookId === progress.bookId ? progress : item)
         : [...records, progress];
     saveStoredData(PROGRESS_KEY, updatedRecords);
 
@@ -61,11 +61,7 @@ export function addReadingNote(bookId: string, content: string): ReadingNote[] {
     const now = new Date().toISOString();
 
     const newNote: ReadingNote = {
-        id: generateId(),
-        bookId,
-        content,
-        createdAt: now,
-        updatedAt: now,
+        id: generateId(), bookId, content, createdAt: now, updatedAt: now,
     };
 
     const updatedNotes = [...notes, newNote];
@@ -97,12 +93,7 @@ export function addBookReview(bookId: string, rating: number, review: string): B
     const reviews = getBookReviews();
     const now = new Date().toISOString();
     const newReview: BookReview = {
-        id: generateId(),
-        bookId,
-        rating,
-        review,
-        createdAt: now,
-        updatedAt: now,
+        id: generateId(), bookId, rating, review, createdAt: now, updatedAt: now,
     };
 
     const updatedReviews = [...reviews, newReview];
@@ -121,10 +112,7 @@ export function updateBookReview(reviewId: string,rating: number,review: string)
 }
 
 export function deleteBookReview(reviewId: string): BookReview[] {
-    const updatedReviews = getBookReviews().filter(
-        (item) => item.id !== reviewId
-    );
-
+    const updatedReviews = getBookReviews().filter((item) => item.id !== reviewId);
     saveStoredData(REVIEWS_KEY, updatedReviews);
     return updatedReviews;
 }

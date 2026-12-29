@@ -89,7 +89,6 @@ export default function ReadingProgress({book, progress, notes, reviews, onSaveP
                 onUpdate={onUpdateReview}
                 onDelete={onDeleteReview}
             />
-
         </div>
     );
 }

@@ -87,6 +87,7 @@ export default function ExploreBooks({
                                     year={book.first_publish_year}
                                     rating={book.ratings_average}
                                     ratingsCount={book.ratings_count}
+                                    genres={book.subject ?? []}
                                     viewMode={viewMode}
                                 />
                             );

@@ -26,8 +26,8 @@ export default function MonthlyCompletions({ data }: MonthlyCompletionsProps) {
                     <BarChart data={data}>
                         <CartesianGrid strokeDasharray="3" vertical={false} />
 
-                        <XAxis dataKey="month" />
-                        <YAxis allowDecimals={false} />
+                        <XAxis dataKey="month" tick={{ fontSize: 14 }} />
+                        <YAxis allowDecimals={false} tick={{ fontSize: 14 }} />
 
                         <Tooltip />
 

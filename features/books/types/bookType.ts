@@ -106,7 +106,7 @@ export interface BookSearchOptions {
 
 export interface BookRatingsResponse {
     summary: {
-        average?: number;
-        count?: number;
+        average?: number | null;
+        count?: number | null;
     };
 }

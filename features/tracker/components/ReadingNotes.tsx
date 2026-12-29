@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { ReadingNote } from "@/features/tracker/types/trackerType";
+import DeleteBox from "@/components/DeleteBox";
 interface ReadingNotesProps {
     bookId: string;
     notes: ReadingNote[];
@@ -13,6 +14,7 @@ export default function ReadingNotes({bookId, notes, onAdd, onUpdate, onDelete}:
     const [content, setContent] = useState("");
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editContent, setEditContent] = useState("");
+    const [deleteId, setDeleteId] = useState<string | null>(null);
     const bookNotes = notes.filter((note) => note.bookId === bookId);
 
     const handleAdd = (event: React.FormEvent<HTMLFormElement>) => {
@@ -20,7 +22,6 @@ export default function ReadingNotes({bookId, notes, onAdd, onUpdate, onDelete}:
         if(!content.trim()){
             return;
         }
-
         onAdd(bookId, content.trim());
         setContent("");
     };
@@ -61,8 +62,7 @@ export default function ReadingNotes({bookId, notes, onAdd, onUpdate, onDelete}:
                 )}
 
                 {bookNotes.map((note) => (
-                    <div key={note.id}
-                        className="rounded-lg bg-olive-50 p-3 dark:bg-slate-800">
+                    <div key={note.id} className="rounded-lg bg-olive-50 p-3 dark:bg-slate-800">
                         {editingId === note.id ? (
                             <form onSubmit={handleUpdate} className="space-y-2">
                                 <textarea value={editContent} onChange={(event) =>
@@ -76,7 +76,6 @@ export default function ReadingNotes({bookId, notes, onAdd, onUpdate, onDelete}:
                                         className="rounded-lg bg-olive-700 px-3 py-1.5 text-xs text-white cursor-pointer">
                                         Save
                                     </button>
-
                                     <button type="button" onClick={() => setEditingId(null)}
                                         className="rounded-lg bg-gray-200 px-3 py-1.5 text-xs text-gray-700 dark:bg-slate-700 dark:text-white cursor-pointer">
                                         Cancel
@@ -100,11 +99,8 @@ export default function ReadingNotes({bookId, notes, onAdd, onUpdate, onDelete}:
                                         Edit
                                     </button>
 
-                                    <button type="button" onClick={() => {
-                                            if(window.confirm("Delete this note?")){
-                                                onDelete(note.id);
-                                            }
-                                        }}
+                                    <button type="button"
+                                        onClick={() => setDeleteId(note.id)}
                                         className="text-xs font-medium text-red-600 hover:underline cursor-pointer">
                                         Delete
                                     </button>
@@ -114,6 +110,18 @@ export default function ReadingNotes({bookId, notes, onAdd, onUpdate, onDelete}:
                     </div>
                 ))}
             </div>
+
+            <DeleteBox
+                isOpen={Boolean(deleteId)}
+                itemName="reading note"
+                onCancel={() => setDeleteId(null)}
+                onConfirm={() => {
+                    if(deleteId){
+                        onDelete(deleteId);
+                        setDeleteId(null);
+                    }
+                }}
+            />
         </section>
     );
 }

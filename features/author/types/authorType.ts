@@ -31,6 +31,7 @@ export interface AuthorWork {
     title: string;
     edition_count?: number;
     cover_id?: number;
+    covers?: number[];
     first_publish_year?: number;
     rating?: number;
     ratingsCount?: number;

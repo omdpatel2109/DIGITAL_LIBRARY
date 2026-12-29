@@ -85,7 +85,7 @@ export async function getPopularBooks(limit: number = 10): Promise<BookSearchRes
             q: "ratings_count:[100 TO *]",
             sort: "rating desc",
             limit,
-            fields: "key,title,author_name,first_publish_year,cover_i,ratings_average,ratings_count",
+            fields: "key,title,author_name,first_publish_year,cover_i,ratings_average,ratings_count,subject",
         },
     });
 
