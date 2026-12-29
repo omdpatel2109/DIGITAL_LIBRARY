@@ -259,7 +259,6 @@ export default function CompareBooks() {
                 ) : books.length === 0 ? (
                         <EmptyState title={"No books selected"} 
                         description={"Search for books or use the compare button on a book card."}/>
-
                 ) : (
                     <>
                         {/* Selected book cards */}
@@ -285,8 +284,7 @@ export default function CompareBooks() {
                                     <p className="mt-1 line-clamp-1 text-center text-xs text-olive-600 dark:text-olive-300">
                                         {book.author_name?.join(", ") || "Unknown author"}
                                     </p>
-                                    <Link
-                                        href={`/books/${book.key.split("/").filter(Boolean).pop()}`}
+                                    <Link href={`/books/${book.key.split("/").filter(Boolean).pop()}`}
                                         className="mt-3 block text-center text-xs font-semibold text-olive-600 underline hover:text-primary dark:text-olive-300 dark:hover:text-white">
                                         View Details
                                     </Link>
@@ -333,11 +331,9 @@ export default function CompareBooks() {
                                             <th className="bg-olive-50 p-4 font-medium text-primary dark:bg-slate-800 dark:text-olive-100">
                                                 My Library
                                             </th>
-
                                             {books.map((book) => {
                                                 const workId = book.key.split("/")
                                                     .filter(Boolean).pop() ?? book.key;
-
                                                 const isSaved = libraryBooks.some(
                                                     (item) => item.id === workId
                                                 );

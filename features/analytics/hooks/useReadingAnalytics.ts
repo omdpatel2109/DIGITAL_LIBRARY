@@ -5,8 +5,6 @@ import { getReadingProgress, getReadingGoal } from "@/features/tracker/utils/tra
 import { calculateAnalytics, type AnalyticsData } from "@/features/analytics/utils/analyticsUtils";
 
 const emptyAnalytics: AnalyticsData = calculateAnalytics([], [], null);
-
-
 export function useReadingAnalytics() {
     const [analytics, setAnalytics] = useState<AnalyticsData>(emptyAnalytics);
     const [isLoading, setIsLoading] = useState(true);

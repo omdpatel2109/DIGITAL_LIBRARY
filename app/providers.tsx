@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+//QueryClient - Manages the query cache, API data, and query operations
+//QueryClientProvider - Makes the QueryClient available to components throughout the application
 
 interface ProvidersProps {
     children: React.ReactNode;

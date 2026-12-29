@@ -24,6 +24,6 @@ export function useBooks(options: BookSearchOptions) {
         queryFn: () => searchBooks(searchOptions),
         enabled: hasValidSearch || hasFilters || hasSorting,
         placeholderData: keepPreviousData, //keep previous data when reload or pagination 
-        retry: false,
+        retry: false, //disable automatic retry when api fails
     });
 }

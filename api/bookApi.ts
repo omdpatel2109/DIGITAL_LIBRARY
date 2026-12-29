@@ -67,7 +67,7 @@ export async function getBookEditions( workId: string ): Promise<BookEditionsRes
     return response.data;
 }
 
-// Get books by subject
+// Get books by subject => encodeURIComponent - convert space and special char into safe format (e.g. %20)
 export async function getBooksBySubject( subject: string, limit: number = 20): Promise<SubjectBooksResponse> {
     const response = await api.get<SubjectBooksResponse>(`/subjects/${encodeURIComponent(subject)}.json`,{
             params: {
@@ -88,7 +88,6 @@ export async function getPopularBooks(limit: number = 10): Promise<BookSearchRes
             fields: "key,title,author_name,first_publish_year,cover_i,ratings_average,ratings_count,subject",
         },
     });
-
     return response.data;
 }
 

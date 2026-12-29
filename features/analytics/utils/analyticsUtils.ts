@@ -35,7 +35,7 @@ export function calculateAnalytics(books: LibraryBook[], progressRecords: Readin
         if(progress.progressType === "percentage"){
             return total;
         }
-        return total + Math.max(0, progress.currentPage); //add the total page into final result 
+        return total + Math.max(0, progress.currentPage); //reduce - add the total page into final result 
         }, 0
     );
 
@@ -77,7 +77,7 @@ export function calculateAnalytics(books: LibraryBook[], progressRecords: Readin
         }
     );
 
-    // Reading status distribution.
+    // Reading status distribution
     const statusDistribution = (Object.keys(statusLabels) as ReadingStatus[]).map((status) => ({
         name: statusLabels[status],
         value: books.filter((book) => book.status === status).length,
