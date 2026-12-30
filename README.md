@@ -73,19 +73,15 @@ npm run lint
 - Open Library records may not contain all book or author details.
 - The supplied project does not include a configured automated test framework or test script.
 
-## AI-Assisted Work
-
-AI tools were used to help understand framework concepts, investigate errors, suggest code improvements, and assist with documentation. Suggested changes were reviewed against the project code; AI assistance does not mean the whole application was generated or automatically tested.
-
 ## Test Checklist
 
-- [ ] Install dependencies and run the app.
-- [ ] Test login, invalid credentials, and logout.
-- [ ] Search books and test filters, sorting, pagination, and clearing search.
-- [ ] Open book and author detail pages.
-- [ ] Add books to the library, change status, and mark favourites.
-- [ ] Test comparison add/remove and the four-book limit.
-- [ ] Save reading progress and test notes, reviews, and delete confirmation.
-- [ ] Set a reading goal and check analytics and streak updates.
-- [ ] Refresh the app and confirm local data persists.
-- [ ] Run `npm run lint` and `npm run build`.
+- Install dependencies and run the app.
+- Test login, invalid credentials, and logout.
+- Search books and test filters, sorting, pagination, and clearing search.
+- Open book and author detail pages.
+- Add books to the library, change status, and mark favourites.
+- Test comparison add/remove and the four-book limit.
+- Save reading progress and test notes, reviews, and delete confirmation.
+- Set a reading goal and check analytics and streak updates.
+- Refresh the app and confirm local data persists.
+- Run `npm run lint` and `npm run build`.
