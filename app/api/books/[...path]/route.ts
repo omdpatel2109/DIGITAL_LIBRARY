@@ -5,6 +5,7 @@ const DUMMY_JSON_URL = "https://dummyjson.com";
 
 // Handle GET requests
 export async function GET(request: NextRequest,
+    // This receives the dynamic route parameters from your Next.js route
     { params }: { params: Promise<{ path: string[] }> }
 ) {
     try {
@@ -34,9 +35,9 @@ export async function GET(request: NextRequest,
         }
 
         // Get requested Open Library endpoint
-        const { path } = await params;
+        const { path } = await params; //URL FROM FRONTEND
         const endpoint = path.join("/");
-        const searchParams = new URL(request.url).search;
+        const searchParams = new URL(request.url).search; //it take only search param from url
 
         // Request Open Library
         const openLibraryResponse = await fetch(
