@@ -75,7 +75,7 @@ npm run lint
 
 ## Test Checklist
 
-- Install dependencies and run the app.
+- Install dependencies and run the app
 - Test login, invalid credentials, and logout.
 - Search books and test filters, sorting, pagination, and clearing search.
 - Open book and author detail pages.

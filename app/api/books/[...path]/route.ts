@@ -5,7 +5,7 @@ const DUMMY_JSON_URL = "https://dummyjson.com";
 
 // Handle GET requests
 export async function GET(request: NextRequest,
-    // This receives the dynamic route parameters from your Next.js route
+    // This receives the dynamic route parameters from your Next.js route.
     { params }: { params: Promise<{ path: string[] }> }
 ) {
     try {
