@@ -61,20 +61,21 @@ export default function BookCard({id, title, authors = [], coverId, year, rating
     // Compact table-like List View
     if(isListView){
         return (
-            <div className="grid grid-cols-[44px_minmax(0,1.5fr)_minmax(0,1.2fr)] items-center gap-x-3 gap-y-1 rounded-lg border border-olive-200 bg-white px-3 py-2 transition hover:bg-olive-50 hover:shadow-sm sm:grid-cols-[48px_minmax(150px,1.6fr)_minmax(120px,1.2fr)_65px_110px_112px] sm:gap-x-4 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800">
+            <div className="grid grid-cols-3 items-center gap-3 rounded-lg border border-olive-200 bg-white px-3 py-2 transition hover:bg-olive-50 hover:shadow-sm sm:grid-cols-5 sm:gap-4 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800">
 
-                {/* Cover */}
-                <Link href={`/books/${workId}`} className="relative h-20 w-14 overflow-hidden rounded bg-olive-100 dark:bg-slate-800">
-                    <Image src={getBookCoverUrl(coverId, "M")} alt={`${title} book cover`}
-                        fill unoptimized sizes="40px" className="object-cover"/>
-                </Link>
+                {/* Cover + Title */}
+                <div className="flex min-w-0 items-center gap-2">
+                    <Link href={`/books/${workId}`} className="relative h-20 w-14 shrink-0 overflow-hidden rounded bg-olive-100 dark:bg-slate-800">
+                        <Image src={getBookCoverUrl(coverId, "M")} alt={`${title} book cover`}
+                            fill unoptimized sizes="40px" className="object-cover"/>
+                    </Link>
 
-                {/* Title */}
-                <Link href={`/books/${workId}`} className="min-w-0">
-                    <h3 className="line-clamp-2 text-sm font-semibold text-primary hover:text-olive-700 dark:text-olive-200 dark:hover:text-olive-100">
-                        {title}
-                    </h3>
-                </Link>
+                    <Link href={`/books/${workId}`} className="min-w-0">
+                        <h3 className="line-clamp-2 text-sm font-semibold text-primary hover:text-olive-700 dark:text-olive-200 dark:hover:text-olive-100">
+                            {title}
+                        </h3>
+                    </Link>
+                </div>
 
                 {/* Author */}
                 <p className="hidden truncate text-sm text-olive-600 sm:block dark:text-slate-300 font-semibold">

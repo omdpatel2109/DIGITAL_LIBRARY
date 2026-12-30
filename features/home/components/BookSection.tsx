@@ -72,7 +72,7 @@ export default function BookSection({title, query}:{title: string; query: Return
             )}
 
             {data?.docs && data.docs.length > 0 && (
-                <div ref={scrollRef} onScroll={handleScroll}
+                <div ref={scrollRef} onScroll={handleScroll} //overflow-x-auto–Allows horizontal scrolling
                     className="flex gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {data.docs.map((book) => (
                         <div key={book.key} className="w-[48%] shrink-0 sm:w-[30%] lg:w-[19%]">
