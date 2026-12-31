@@ -128,7 +128,7 @@ export default function CompareBooks() {
     };
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-4">
             {/* Page heading */}
             <div>
                 <div className="flex items-center gap-3">
