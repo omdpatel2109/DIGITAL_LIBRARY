@@ -2,13 +2,13 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {UserRound, LogOut, Sun, Moon, SlidersHorizontal, X, SunMoon} from "lucide-react";
+import { createPortal } from "react-dom";
 import { getAuthenticatedUser } from "@/api/auth";
 import { logoutUser } from "@/features/auth/utils/logout";
 import type { AuthUser } from "@/features/auth/types/authType";
-import { createPortal } from "react-dom";
 type Theme = "light" | "dark";
 
-export default function Header() {
+export default function Header(){
     const router = useRouter();
     const [user, setUser] = useState<AuthUser | null>(null);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
