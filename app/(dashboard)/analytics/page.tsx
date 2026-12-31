@@ -3,7 +3,7 @@ import AnalyticsDashboard from "@/features/analytics/components/AnalyticsDashboa
 
 export default function Analytics() {
     return (
-        <div className="space-y-10">
+        <div className="">
             <AnalyticsDashboard />
         </div>
     );
