@@ -62,3 +62,7 @@ export async function GET(request: NextRequest,
         );
     }
 }
+
+// username: omdpatel2109_db_user
+// password: pNeTTlKxhK525CGo
+// mongodb+srv://<db_username>:<db_password>@booknestcluster.ha9bkrt.mongodb.net/

@@ -216,11 +216,18 @@ export default function MyLibrary() {
                                         Reading Status
                                     </label>
 
-                                    <select value={book.status} onChange={(event) =>
-                                            updateBook(book.id, {
-                                                status: event.target.value as ReadingStatus,
-                                            })
-                                        } className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-gray-700 outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white cursor-pointer">
+                                    <select value={book.status}
+                                        onChange={async (event) => {
+                                            try {
+                                                await updateBook(book.id, {
+                                                    status: event.target.value as ReadingStatus,
+                                                });
+                                            } catch (error) {
+                                                console.error("Failed to update reading status:", error);
+                                            }
+                                        }}
+                                        className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-gray-700 outline-none focus:border-olive-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white cursor-pointer"
+                                    >
                                         <option value="want-to-read">Want to Read</option>
                                         <option value="currently-reading">Currently Reading</option>
                                         <option value="completed">Completed</option>
